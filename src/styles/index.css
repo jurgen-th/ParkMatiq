@@ -1180,14 +1180,20 @@ html[data-theme='dark'] .purpose-toggle .seg-opt-active {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  width: 100%;
   margin-top: 6px;
   padding: 7px 10px;
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--field);
   text-align: center;
+  font: inherit;
   font-size: 11.5px;
   color: var(--text);
+  cursor: pointer;
 }
+
+.cheaper-nearby:active { background: var(--pill-bg); }
 
 .cheaper-nearby strong { color: var(--green); }
 

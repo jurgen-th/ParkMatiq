@@ -6,6 +6,9 @@ import { loadZones, featureBBox } from '../../../utils/zones'
 // render nothing (the whole-country view would be thousands of polygons).
 const MIN_ZOOM = 12
 
+// A zone's identity. areaid alone will not do it: municipalities reuse ids.
+const zoneKey = p => `${p.areaid}|${p.municipality || ''}`
+
 // Colour ramp by peak hourly tariff (EUR/hour). Higher = warmer.
 function colorFor(eur) {
   if (eur == null)  return '#9AA3B8' // paid zone, tariff not resolvable
@@ -64,7 +67,12 @@ function styleFor(here) {
 //
 // "Parkeer hier" hands the same tapped spot to Home, which puts the pin there so
 // the driver can check the zone before starting.
-function bindZonePopup(feature, layer, onNavigate, onPark) {
+//
+// `getAt` returns the [lat, lon] the two buttons act on and closes the popup.
+// Tapping a zone acts on the tapped point; opening one from elsewhere (the
+// cheaper-neighbour hint) acts on the point nearest the driver. The content is
+// built the same way either way, so the two routes cannot drift apart.
+function zonePopupContent(feature, { onNavigate, onPark, getAt }) {
   const { desc, maxEurPerHour } = feature.properties
   const price = maxEurPerHour
     ? `tot €${maxEurPerHour.toFixed(2).replace('.', ',')}/uur`
@@ -88,11 +96,7 @@ function bindZonePopup(feature, layer, onNavigate, onPark) {
     const park = document.createElement('button')
     park.className = 'cp-nav-btn zone-park-btn'
     park.textContent = 'Parkeer hier'
-    park.onclick = () => {
-      const at = layer.getPopup().getLatLng()
-      layer.closePopup()
-      onPark([at.lat, at.lng])
-    }
+    park.onclick = () => onPark(getAt())
     content.append(park)
   }
   if (onNavigate) {
@@ -100,22 +104,33 @@ function bindZonePopup(feature, layer, onNavigate, onPark) {
     nav.className = 'cp-nav-btn'
     nav.textContent = 'Navigeer'
     nav.onclick = () => {
-      const at = layer.getPopup().getLatLng()
-      layer.closePopup()
-      onNavigate({ lat: at.lat, lon: at.lng, label: desc })
+      const [lat, lon] = getAt()
+      onNavigate({ lat, lon, label: desc })
     }
     content.append(nav)
   } else {
     content.append(document.createElement('br'))
   }
   content.append(note)
-  layer.bindPopup(content)
+  return content
+}
+
+function bindZonePopup(feature, layer, onNavigate, onPark) {
+  layer.bindPopup(zonePopupContent(feature, {
+    onNavigate,
+    onPark,
+    getAt: () => {
+      const at = layer.getPopup().getLatLng()
+      layer.closePopup()
+      return [at.lat, at.lng]
+    },
+  }))
 }
 
 // Renders only the zones intersecting the current viewport, above a zoom
 // threshold. With ~2.6k nationwide zones, drawing them all at once would choke
 // Leaflet on a phone; a bbox filter keeps only the local handful on screen.
-export default function ParkingZones({ onNavigate, onPark, here }) {
+export default function ParkingZones({ onNavigate, onPark, here, focus }) {
   const map = useMap()
   const [all, setAll] = useState(null)
   const [view, setView] = useState(null) // { fc, key }
@@ -134,6 +149,10 @@ export default function ParkingZones({ onNavigate, onPark, here }) {
       return !(maxLon < sw.lng || minLon > ne.lng || maxLat < sw.lat || minLat > ne.lat)
     })
     const c = map.getCenter()
+    // The registry is deliberately not cleared here: this runs on every map
+    // move, and when the computed key is unchanged no rebuild follows, so
+    // clearing would empty it and leave nothing to re-register. Entries are
+    // overwritten when layers are rebuilt, and map.hasLayer rejects the rest.
     setView({
       fc: { type: 'FeatureCollection', features: feats },
       // react-leaflet's GeoJSON ignores data changes after mount, so re-key it
@@ -141,6 +160,30 @@ export default function ParkingZones({ onNavigate, onPark, here }) {
       key: `${map.getZoom()}|${feats.length}|${c.lat.toFixed(3)},${c.lng.toFixed(3)}|${here?.zoneId ?? ''}`,
     })
   }, [all, map, here?.zoneId, here?.municipality])
+
+  // Asked to show a specific zone — the cheaper-neighbour hint taps through
+  // here. Frame it and open the same popup card that tapping it would give.
+  // The popup is opened on the map rather than on the zone's layer: that layer
+  // is rebuilt whenever the viewport changes, and framing the zone changes the
+  // viewport, so anything holding a reference to it is racing the rebuild.
+  useEffect(() => {
+    if (!focus || !all) return
+    const f = all.features.find(x => zoneKey(x.properties) === zoneKey(focus))
+    if (!f) return
+
+    const [minLon, minLat, maxLon, maxLat] = featureBBox(f)
+    map.fitBounds([[minLat, minLon], [maxLat, maxLon]], { padding: [40, 40], maxZoom: 17 })
+
+    const at = focus.target || [(minLat + maxLat) / 2, (minLon + maxLon) / 2]
+    map.openPopup(
+      zonePopupContent(f, {
+        onNavigate,
+        onPark,
+        getAt: () => { map.closePopup(); return at },
+      }),
+      at,
+    )
+  }, [focus, all, map, onNavigate, onPark])
 
   useEffect(() => { recompute() }, [recompute])
   // load/resize cover the first paint where the container sizes after mount.
@@ -154,6 +197,7 @@ export default function ParkingZones({ onNavigate, onPark, here }) {
       style={styleFor(here)}
       onEachFeature={(f, layer) => {
         bindZonePopup(f, layer, onNavigate, onPark)
+
         // Name the zone on the map itself. The start panel already says it in
         // words, but on a map the answer to "which one am I in" should be
         // readable without looking away from it.

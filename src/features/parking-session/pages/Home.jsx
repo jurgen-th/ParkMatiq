@@ -123,6 +123,7 @@ export default function Home() {
   // Where the driver says the car is, while pin mode is on (null otherwise).
   const [pinMode, setPinMode] = useState(false)
   const [pinPos, setPinPos] = useState(null)
+  const [focusZone, setFocusZone] = useState(null)
   const pinViewRef = useRef(null)
 
   // Show what parking costs here *before* the user starts, so a free spot is
@@ -317,6 +318,7 @@ export default function Home() {
             onNavigate={setNavDest}
             onPark={active ? null : startPinMode}
             here={tariffHere?.zoneId ? { zoneId: tariffHere.zoneId, municipality: tariffHere.municipality } : null}
+            focus={focusZone}
           />
           {showCharging && <ChargePoints onNavigate={setNavDest} />}
           <FlyToLocation position={location} />
@@ -460,6 +462,7 @@ export default function Home() {
               <CheaperNearby
                 lat={(pinMode && pinPos ? pinPos : location)?.[0]}
                 lon={(pinMode && pinPos ? pinPos : location)?.[1]}
+                onShow={setFocusZone}
               />
             )}
             {pinMode ? (

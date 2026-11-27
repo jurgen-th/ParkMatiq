@@ -53,7 +53,7 @@ export function featureBBox(f) {
 
 const EARTH_M_PER_DEG = 111320
 
-function ringsOf(geom) {
+export function ringsOf(geom) {
   if (!geom) return []
   if (geom.type === 'Polygon') return [geom.coordinates[0]]
   if (geom.type === 'MultiPolygon') return geom.coordinates.map(p => p[0])
@@ -115,3 +115,23 @@ export function neighboursOf(target, data, maxMeters = 150) {
   return out.sort((a, b) => a.metres - b.metres)
 }
 
+
+// The point of `feature` closest to [lat, lon] — a walking target for a zone
+// the driver is not standing in, and somewhere to anchor its popup. A vertex
+// on the boundary rather than the polygon's centre: an L-shaped zone's centre
+// can sit in the middle of the block it wraps around.
+export function nearestPointOn(feature, lat, lon) {
+  const rings = ringsOf(feature.geometry)
+  if (!rings.length) return null
+  const cosLat = Math.cos((lat * Math.PI) / 180)
+  let best = null, bestD = Infinity
+  for (const ring of rings) {
+    for (const [rLon, rLat] of ring) {
+      const dx = (rLon - lon) * EARTH_M_PER_DEG * cosLat
+      const dy = (rLat - lat) * EARTH_M_PER_DEG
+      const d = Math.hypot(dx, dy)
+      if (d < bestD) { bestD = d; best = [rLat, rLon] }
+    }
+  }
+  return best
+}

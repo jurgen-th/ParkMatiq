@@ -3,7 +3,7 @@
 // Every figure here is something the app measured. The app prompts and the
 // driver answers; it never starts or stops a session by itself, so nothing is
 // expressed as money saved against a stop that never happened.
-import { neighboursOf } from './zones'
+import { neighboursOf, nearestPointOn } from './zones'
 import { zoneForPoint, rateAt } from './tariff'
 
 // ── prompts ──────────────────────────────────────────────────────────────────
@@ -91,11 +91,18 @@ export function cheaperZoneAt(lat, lon, data, { when = new Date(), maxMeters = 1
     const rate = rateOf(feature, data, when)
     if (rate === null || rate >= hereRate) continue
     if (!best || rate < best.rate) {
-      best = { rate, metres, label: feature.properties.desc }
+      best = { rate, metres, label: feature.properties.desc, feature }
     }
   }
   if (!best) return null
-  return { ...best, hereRate }
+  return {
+    ...best,
+    hereRate,
+    // Enough to find the zone again on the map and point a route at it.
+    areaid: best.feature.properties.areaid,
+    municipality: best.feature.properties.municipality || '',
+    target: nearestPointOn(best.feature, lat, lon),
+  }
 }
 
 export function cheaperNeighbour(usage, data, opts = {}) {

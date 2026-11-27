@@ -11,7 +11,7 @@ import { cheaperZoneAt } from '../../../utils/insights'
 import { loadZones } from '../../../utils/zones'
 import { formatEuro } from '../../../services/tariffs'
 
-export default function CheaperNearby({ lat, lon }) {
+export default function CheaperNearby({ lat, lon, onShow }) {
   const [alt, setAlt] = useState(null)
 
   useEffect(() => {
@@ -32,13 +32,24 @@ export default function CheaperNearby({ lat, lon }) {
   const saving = alt.hereRate - alt.rate
   const walk = alt.metres === 0 ? 'grenst hieraan' : `${alt.metres} m verderop`
 
+  // Tapping hands the zone to the map, which frames it and opens its own
+  // popup — the same "Parkeer hier / Navigeer" any zone gives when tapped.
+  // Better one way of acting on a zone than two that drift apart.
   return (
-    <p className="cheaper-nearby">
-      <strong>{formatEuro(saving)}/uur goedkoper</strong> in {alt.label} — {walk}
+    <button
+      type="button"
+      className="cheaper-nearby"
+      // A fresh object each tap: the same reference would be treated as no
+      // change, and the popup would not reopen after being dismissed.
+      onClick={() => onShow?.({ ...alt, tappedAt: Date.now() })}
+    >
+      <span>
+        <strong>{formatEuro(saving)}/uur goedkoper</strong> in {alt.label} — {walk}
+      </span>
       <span className="cheaper-nearby-sub">
         {formatEuro(alt.rate)}/uur in plaats van {formatEuro(alt.hereRate)}/uur.
-        Buurzones kunnen andere betaalde tijden hebben.
+        Tik om de zone te zien.
       </span>
-    </p>
+    </button>
   )
 }
