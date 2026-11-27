@@ -1175,6 +1175,27 @@ html[data-theme='dark'] .purpose-toggle .seg-opt-active {
 /* Free / permit-covered spot: reassure before the user starts a session. */
 .start-hint.free { color: var(--green); font-weight: 600; }
 
+/* A cheaper zone next door, said while the driver can still walk to it. */
+.cheaper-nearby {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--field);
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text);
+}
+
+.cheaper-nearby strong { color: var(--green); }
+
+.cheaper-nearby-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
 /* ─── Scrollable content area ────────────────────────────────── */
 .content {
   flex: 1;
@@ -2241,4 +2262,28 @@ html[data-theme='dark'] .prompt-pct { color: var(--yellow); }
   display: flex; align-items: center; justify-content: center;
   background: rgba(45, 158, 90, 0.1);
   color: var(--green);
+}
+
+/* Month-as-CSV, under the budget card it describes. */
+.export-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.export-row .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  padding: 9px 16px;
+}
+
+.export-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
 }

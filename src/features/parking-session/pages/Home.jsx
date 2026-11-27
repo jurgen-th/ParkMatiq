@@ -12,7 +12,8 @@ import { TILE_URL, TILE_ATTRIBUTION, userIcon } from '../../../utils/map'
 import BottomNav from '../../../components/layout/BottomNav'
 import PlateBadge from '../../../components/common/PlateBadge'
 import ParkingZones from '../../parking-zones/components/ParkingZones'
-import ZonePicker from '../../parking-zones/components/ZonePicker'
+import ZonePicker from '../../parking-zones/components/ZonePicker'
+import CheaperNearby from '../../parking-zones/components/CheaperNearby'
 import ChargePoints from '../../charging/components/ChargePoints'
 import NavigateSheet from '../../../components/common/NavigateSheet'
 import PurposeToggle from '../components/PurposeToggle'
@@ -477,6 +478,15 @@ export default function Home() {
                 {(pickedZone || pinMode) && <span className="zone-picked-tag">{pinMode ? 'Pin' : 'Zelf gekozen'}</span>}
                 {tariffHint(tariffHere)}
               </p>
+            )}
+            {/* Only where a rate actually applies now: nothing to beat in a
+                permit zone, outside paid hours, or where the tariff is
+                unknown. */}
+            {tariffHere && !FREE_STATES.has(tariffHere.tariff) && tariffHere.rate > 0 && (
+              <CheaperNearby
+                lat={(pinMode && pinPos ? pinPos : location)?.[0]}
+                lon={(pinMode && pinPos ? pinPos : location)?.[1]}
+              />
             )}
             {pinMode ? (
               <div className="zone-pick-links">

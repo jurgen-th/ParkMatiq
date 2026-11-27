@@ -74,10 +74,13 @@ export function zoneUsage(sessions) {
 // parked here would have cost there instead. Null unless there is a real,
 // cheaper, adjacent zone — inventing one would send people on a walk for
 // nothing.
-export function cheaperNeighbour(usage, data, { when = new Date(), maxMeters = 150 } = {}) {
-  if (!data || usage?.lat == null) return null
+// The cheapest zone bordering the one at this point, or null when there is
+// none worth walking to. Used twice: before parking, to say where to stand
+// instead, and afterwards, to price what the walk would have been worth.
+export function cheaperZoneAt(lat, lon, data, { when = new Date(), maxMeters = 150 } = {}) {
+  if (!data || lat == null) return null
 
-  const here = featureAt(usage.lat, usage.lon, data)
+  const here = featureAt(lat, lon, data)
   if (!here) return null
 
   const hereRate = rateOf(here, data, when)
@@ -92,7 +95,15 @@ export function cheaperNeighbour(usage, data, { when = new Date(), maxMeters = 1
     }
   }
   if (!best) return null
+  return { ...best, hereRate }
+}
 
+export function cheaperNeighbour(usage, data, opts = {}) {
+  if (usage?.lat == null) return null
+  const best = cheaperZoneAt(usage.lat, usage.lon, data, opts)
+  if (!best) return null
+
+  const hereRate = best.hereRate
   const hours = (usage.minutes || 0) / 60
   return {
     label: best.label,
