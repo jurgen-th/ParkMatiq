@@ -2,8 +2,9 @@ import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from 'react-leaflet'
 import { getProfile, getActiveSession, getSettings, saveSettings } from '../../../services/storage'
-import { rateForSession, rateForZone, nearbyZones, zoneForPoint, formatEuro, formatWhen } from '../../../services/tariffs'
+import { rateForSession, rateForZone, nearbyZones, zoneForPoint, formatEuro } from '../../../services/tariffs'
 import { loadZones } from '../../../utils/zones'
+import { tariffHint } from '../../../utils/tariffText'
 import { searchZones } from '../../../utils/zoneSearch'
 import { chargePointsAvailable } from '../../../services/charging'
 import { geocode } from '../../../services/geolocation'
@@ -12,7 +13,7 @@ import { TILE_URL, TILE_ATTRIBUTION, userIcon } from '../../../utils/map'
 import BottomNav from '../../../components/layout/BottomNav'
 import PlateBadge from '../../../components/common/PlateBadge'
 import ParkingZones from '../../parking-zones/components/ParkingZones'
-import ZonePicker from '../../parking-zones/components/ZonePicker'
+import ZonePicker from '../../parking-zones/components/ZonePicker'
 import CheaperNearby from '../../parking-zones/components/CheaperNearby'
 import ChargePoints from '../../charging/components/ChargePoints'
 import NavigateSheet from '../../../components/common/NavigateSheet'
@@ -33,37 +34,6 @@ const PICKER_RADIUS_M = 150
 // States in which starting a session costs nothing (shown in green).
 const FREE_STATES = new Set(['permit', 'free', 'evening'])
 
-// What parking here costs *right now*, said plainly. Paid hours end in the
-// evening and on Sunday in most of the country, so a zone being paid at all is
-// not the same as it being paid at this moment.
-function tariffHint(t) {
-  switch (t.tariff) {
-    case 'paid':
-      return `${formatEuro(t.rate)}/uur · ${t.zoneDesc}` +
-        (t.paidUntil ? ` · gratis vanaf ${formatWhen(t.paidUntil)}` : '')
-    case 'permit':
-      return `Vergunning · gratis in ${t.zoneDesc}`
-    case 'evening':
-      return 'Gratis nu · betaalde zone' +
-        (t.nextPaid ? `, tarief vanaf ${formatWhen(t.nextPaid)}` : '')
-    case 'free':
-      return 'Gratis parkeren hier · geen betaalde zone'
-    default:
-      // Close enough to a paid zone that "gratis" would be a guess. Name the
-      // zone and its rate: the driver is standing next to the sign that settles
-      // it, and that is a better answer than anything we can infer from a fix.
-      if (t.nearZone) {
-        const rate = t.nearZone.maxRate
-          ? ` (tot ${formatEuro(t.nearZone.maxRate)}/uur)`
-          : ''
-        return `${t.nearZone.desc}${rate} ligt ${t.nearZone.distance} m verderop · ` +
-          'controleer het bord — we rekenen niets'
-      }
-      return t.zoneDesc
-        ? `Betaalde zone · tarief onbekend, we rekenen niets`
-        : 'Tarief onbekend · we rekenen niets'
-  }
-}
 
 // Resolves to { pos, accuracy } — the error radius travels with the fix because
 // the tariff lookup needs it to decide whether "no zone here" is trustworthy.

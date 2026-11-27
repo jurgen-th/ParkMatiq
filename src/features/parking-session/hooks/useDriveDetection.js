@@ -15,6 +15,17 @@ export function onZonePrompt(fn) {
 // Listeners for the in-app "Sessie stoppen?" prompt (StopPrompt). They get a
 // `decline` callback: "Nee" or no answer within a minute feeds back into the
 // detector, which asks once more and then goes quiet (train, bus...).
+// Listeners for the in-app "Parkeren starten?" sheet (StartPrompt). The
+// notification alone was not enough: on a phone it lands in the shade at the
+// top of the screen, behind whatever the app is already drawing there, and
+// tapping it does nothing useful while the app is open. The stop side has had
+// a sheet all along; this gives the start side the same one.
+const startPromptListeners = new Set()
+export function onStartPrompt(fn) {
+  startPromptListeners.add(fn)
+  return () => startPromptListeners.delete(fn)
+}
+
 const stopPromptListeners = new Set()
 export function onStopPrompt(fn) {
   stopPromptListeners.add(fn)
@@ -38,6 +49,9 @@ async function promptStart(lat, lon, accuracy, { reminder = false } = {}) {
       ? 'Nog geen sessie gestart. Kies je zone in ParkMatiq, of laat het — dan start er niets.'
       : 'Je locatie valt net buiten een parkeerzone — kies je zone in ParkMatiq.', '#/')
   } else {
+    // Sheet first, notification second: whichever the driver sees, the answer
+    // is one tap and the failsafe is unchanged — ignore both and nothing opens.
+    startPromptListeners.forEach(fn => fn({ pos: [lat, lon], t, reminder }))
     notify(title, reminder
       ? 'Nog geen sessie gestart. Tik om alsnog te starten, of laat het — dan start er niets.'
       : 'Je lijkt geparkeerd — tik om je parkeersessie te starten.', '#/')
