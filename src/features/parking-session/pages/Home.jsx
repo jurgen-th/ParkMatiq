@@ -343,7 +343,11 @@ export default function Home() {
           zoomControl={false}
         >
           <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
-          <ParkingZones onNavigate={setNavDest} onPark={active ? null : startPinMode} />
+          <ParkingZones
+            onNavigate={setNavDest}
+            onPark={active ? null : startPinMode}
+            here={tariffHere?.zoneId ? { zoneId: tariffHere.zoneId, municipality: tariffHere.municipality } : null}
+          />
           {showCharging && <ChargePoints onNavigate={setNavDest} />}
           <FlyToLocation position={location} />
           <MapController recenterRef={recenterRef} centerRef={centerRef} />

@@ -3,7 +3,7 @@
 Slim parkeren — a Dutch parking-session PWA. Start and stop a parking session,
 see an honest per-minute cost, keep your history, and download a receipt.
 
-Stack: React 18 + Vite 5, react-leaflet (CARTO Voyager tiles), jsPDF, PWA via
+Stack: React 18 + Vite 5, react-leaflet (Esri World Street tiles; override with VITE_TILE_URL), jsPDF, PWA via
 `vite-plugin-pwa`, Supabase for auth and cross-device sync. State persists in
 `localStorage` first and mirrors to the server in the background. Fonts are
 bundled (`@fontsource`), not hotlinked from Google. Set up for an Android/iOS

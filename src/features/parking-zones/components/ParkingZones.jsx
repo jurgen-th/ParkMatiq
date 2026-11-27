@@ -15,18 +15,40 @@ function colorFor(eur) {
   return '#E5484D'                    // city-centre premium
 }
 
-function style(feature) {
-  const eur = feature.properties.maxEurPerHour
-  const c = colorFor(eur)
-  return {
-    color: c,
-    weight: 2,
-    fillColor: c,
-    // Zones with an unresolved tariff are drawn fainter: they mark "check the
-    // sign here", not a priced zone.
-    fillOpacity: eur == null ? 0.18 : 0.35,
-    opacity: eur == null ? 0.6 : 0.95,
-    dashArray: eur == null ? '4 4' : undefined,
+// The colour says what a zone costs; it cannot also say which one you are
+// standing in, because every zone around you may share a price band. The zone
+// under the driver is therefore drawn with a dark outline and a stronger fill
+// — identity, not price.
+function styleFor(here) {
+  return feature => {
+    const eur = feature.properties.maxEurPerHour
+    const c = colorFor(eur)
+    const isHere = !!here &&
+      feature.properties.areaid === here.zoneId &&
+      (feature.properties.municipality || '') === (here.municipality || '')
+
+    if (isHere) {
+      // Identity comes from the outline, not from more paint: this is the one
+      // zone whose streets the driver needs to read, so it is filled *less*
+      // than its neighbours, not more.
+      return {
+        color: '#0A1F3D',
+        weight: 4,
+        fillColor: c,
+        fillOpacity: 0.12,
+        opacity: 1,
+      }
+    }
+    return {
+      color: c,
+      weight: 2,
+      fillColor: c,
+      // Zones with an unresolved tariff are drawn fainter: they mark "check the
+      // sign here", not a priced zone.
+      fillOpacity: eur == null ? 0.18 : 0.35,
+      opacity: eur == null ? 0.6 : 0.95,
+      dashArray: eur == null ? '4 4' : undefined,
+    }
   }
 }
 
@@ -93,7 +115,7 @@ function bindZonePopup(feature, layer, onNavigate, onPark) {
 // Renders only the zones intersecting the current viewport, above a zoom
 // threshold. With ~2.6k nationwide zones, drawing them all at once would choke
 // Leaflet on a phone; a bbox filter keeps only the local handful on screen.
-export default function ParkingZones({ onNavigate, onPark }) {
+export default function ParkingZones({ onNavigate, onPark, here }) {
   const map = useMap()
   const [all, setAll] = useState(null)
   const [view, setView] = useState(null) // { fc, key }
@@ -116,9 +138,9 @@ export default function ParkingZones({ onNavigate, onPark }) {
       fc: { type: 'FeatureCollection', features: feats },
       // react-leaflet's GeoJSON ignores data changes after mount, so re-key it
       // whenever the visible set moves to force a refresh.
-      key: `${map.getZoom()}|${feats.length}|${c.lat.toFixed(3)},${c.lng.toFixed(3)}`,
+      key: `${map.getZoom()}|${feats.length}|${c.lat.toFixed(3)},${c.lng.toFixed(3)}|${here?.zoneId ?? ''}`,
     })
-  }, [all, map])
+  }, [all, map, here?.zoneId, here?.municipality])
 
   useEffect(() => { recompute() }, [recompute])
   // load/resize cover the first paint where the container sizes after mount.
@@ -129,8 +151,21 @@ export default function ParkingZones({ onNavigate, onPark }) {
     <GeoJSON
       key={view.key}
       data={view.fc}
-      style={style}
-      onEachFeature={(f, layer) => bindZonePopup(f, layer, onNavigate, onPark)}
+      style={styleFor(here)}
+      onEachFeature={(f, layer) => {
+        bindZonePopup(f, layer, onNavigate, onPark)
+        // Name the zone on the map itself. The start panel already says it in
+        // words, but on a map the answer to "which one am I in" should be
+        // readable without looking away from it.
+        const isHere = !!here &&
+          f.properties.areaid === here.zoneId &&
+          (f.properties.municipality || '') === (here.municipality || '')
+        if (isHere && f.properties.desc) {
+          layer.bindTooltip(f.properties.desc, {
+            permanent: true, direction: 'center', className: 'zone-here-label',
+          })
+        }
+      }}
     />
   )
 }
