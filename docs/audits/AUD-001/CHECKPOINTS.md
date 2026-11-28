@@ -27,3 +27,14 @@ Use templates/PHASE-CHECKPOINT.md. Preserve earlier entries.
 - Next exact action: write phases/P01.md and expand COVERAGE.csv.
 - State/registers saved: STATE.json, ACCESS.md, inventory.csv.
 - Commit/push outcome: local commit 0e944e7 created; push blocked (HTTP 403, Claude GitHub App lacks write access). Recorded in ACCESS A01.
+
+## P01–P03 — 2026-11-28T09:20Z (UTC)
+
+- Phase and status: P01 complete; P02 complete; P03 complete with 13 blocked checks.
+- Baseline/branch and git status: baseline unchanged; only docs/audits/AUD-001/** modified.
+- Work completed: phases/P01.md–P03.md; findings/AUD-001-F001…F022; evidence/AUD-001-E001…E021; COVERAGE.csv (100 checks: 70 verified, 17 partial, 13 blocked); evidence/test-log.csv (130 rows); reports/FINDINGS.csv; reports/REMEDIATION-BACKLOG.csv; screenshots in reports/source/screens/.
+- Checks executed: tariff (3 TZ), zone data, real-data permit/insight, sync (fake backend), browser E2E, accessibility, performance — see test-log.csv.
+- Findings: 22 validated (High 4, Medium 12, Low 5, Informational 1; 8 release blockers); rejected R1–R9; unverified U1–U3.
+- Blockers: A01 push 403; A03; A04; A05; A07.
+- Next exact action: P04 technical report and readiness gates.
+- Commit/push outcome: local commit (below); push blocked (A01).
