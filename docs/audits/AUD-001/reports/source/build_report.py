@@ -44,7 +44,7 @@ def field(par, instr):
     r2 = par.add_run(); t = OxmlElement("w:instrText"); t.set(qn("xml:space"), "preserve"); t.text = instr; r2._r.append(t)
     r3 = par.add_run(); s = OxmlElement("w:fldChar"); s.set(qn("w:fldCharType"), "separate"); r3._r.append(s)
     r4 = par.add_run("1"); r5 = par.add_run(); e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), "end"); r5._r.append(e)
-fp = sec.footer.paragraphs[0]; fp.text = "ParkMatiq · AUD-001 · baseline c49bdea · independent review pending · page "
+fp = sec.footer.paragraphs[0]; fp.text = "ParkMatiq · AUD-001 (revised) · baseline c49bdea · re-review pending · page "
 field(fp, "PAGE"); fp.runs[0].font.size = Pt(9); fp.runs[0].font.color.rgb = SLATE
 sec.different_first_page_header_footer = True
 
@@ -82,163 +82,171 @@ def bullets(items):
 H = doc.add_heading
 SEVCOL = {"High": RED, "Medium": RGBColor(0xA1, 0x5C, 0x07), "Low": SLATE, "Informational": SLATE}
 
+# ── CP1 data ────────────────────────────────────────────────────────────────
+import collections
+REL = ["demo", "public", "account", "native", "paid"]
+RN = {"demo": "Informed closed demo (no accounts)", "public": "Public price/timing assistant (no accounts, no payment)", "account": "Public with accounts and sync", "native": "App-store apps (Android/iOS)", "paid": "Paid parking service"}
+sid = lambda f: f["id"].replace("AUD-001-", "")
+Bk = {r: [sid(f) for f in F if f[f"gate_{r}"].startswith("B")] for r in REL}
+Rk = {r: [sid(f) for f in F if f[f"gate_{r}"].startswith("R")] for r in REL}
+conf = collections.Counter(f["confidence"] for f in F); ecl = collections.Counter(f["evidence_class"] for f in F)
+def para(text, size=None, color=None, bold=False, italic=False):
+    p = doc.add_paragraph(); r = p.add_run(text); r.bold = bold; r.italic = italic
+    if size: r.font.size = Pt(size)
+    if color: r.font.color.rgb = color
+    return p
+def ev(text): return para(text, 9.5, SLATE)
+
 # ── Cover ───────────────────────────────────────────────────────────────────
-for _ in range(1): doc.add_paragraph()
-t = doc.add_paragraph("ParkMatiq audit", style="Title")
-sub = doc.add_paragraph(); r = sub.add_run("Is the app ready for drivers? Partner report"); r.font.size = Pt(18); r.font.color.rgb = SLATE
+doc.add_paragraph()
+doc.add_paragraph("ParkMatiq audit", style="Title")
+para("Is the app ready for drivers? Partner report — revised", 18, SLATE)
 doc.add_paragraph()
 table(["Item", "Detail"], [
-    ["Audit", "AUD-001 — technical audit of the ParkMatiq app"],
+    ["Audit", "AUD-001 — technical audit of the ParkMatiq app (revised after an independent quality review)"],
     ["Date", "28 November 2026"],
-    ["Code version (baseline)", "c49bdea6589d56bb5939662ae4930303526c5da9 (main)"],
-    ["What was done", "Code read in full and tested on a local copy with synthetic data. Nothing in the app was changed or fixed."],
-    ["Limits of the evidence", "No live database, no real phones, no provider contracts, no payment provider, no legal review. Those checks are marked blocked."],
-    ["Status", "Independent quality review pending. Fixes need owner approval."],
-], [4.5, 12])
-p = doc.add_paragraph(); r = p.add_run("Technical source of truth: reports/TECHNICAL-REPORT.md, findings/, evidence/. Finding IDs (F###) and evidence IDs (E###) in this report refer to AUD-001-F### and AUD-001-E### records."); r.font.size = Pt(9.5); r.font.color.rgb = SLATE
-
-# ── Contents ────────────────────────────────────────────────────────────────
+    ["Code version", "c49bdea6589d56bb5939662ae4930303526c5da9 (main)"],
+    ["What was done", "Code read in full and tested on a local copy with invented test data. Nothing in the app was changed or fixed."],
+    ["Limits", "No live database, no real phones, no provider contracts, no payment provider, no legal review. Those checks are marked blocked."],
+    ["Status", "Revised audit ready for independent re-review. Fixes need owner approval."],
+], [4, 12.5], font=10.5)
+ev("Technical source of truth: reports/TECHNICAL-REPORT.md. Finding IDs (F###) and evidence IDs (E###) refer to AUD-001-F### and AUD-001-E### records. The earlier version of this report is kept in reports/history/.")
 H("Contents", 2)
-for line in ["1. Executive summary", "2. What already works well", "3. How the app works", "4. The most important risks in everyday language", "5. What was covered and what was not", "6. Proposed priorities", "7. Release gates and readiness", "8. Decisions and access needed from partners", "Appendix A — Method · B — Glossary · C — Full finding register · D — Evidence references"]:
+for line in ["1. Executive summary", "2. What works, and how far that goes", "3. How the app works", "4. The most important risks", "5. What was covered and what was not", "6. Proposed priorities", "7. Release gates", "8. Decisions needed from partners", "Appendices: method · glossary · finding register with evidence references"]:
     doc.add_paragraph(line, style="List Bullet")
 doc.add_page_break()
 
 # ── 1 Executive summary ─────────────────────────────────────────────────────
 H("1. Executive summary", 1)
-doc.add_paragraph("ParkMatiq is a phone app (a web app that can be installed) that shows what street parking costs in the Netherlands, times a parking stay per minute, keeps a history and produces a PDF receipt. Accounts with cloud sync are optional.")
-doc.add_paragraph(f"The price engine itself works well. But the app is not ready for a public or paid launch. The audit found {len(F)} issues ('findings'): {sev('High')} High, {sev('Medium')} Medium, {sev('Low')} Low and {sev('Informational')} Informational. {len(blockers)} of them block at least one type of release.")
+doc.add_paragraph("ParkMatiq is a phone app (a web app that can be installed) that shows what street parking costs in the Netherlands, times a parking stay per minute, keeps a history and produces a PDF receipt. Accounts with cloud sync are optional. The app does not pay for parking: amounts it shows are estimates based on open data.")
+doc.add_paragraph(f"The audit found {len(F)} issues ('findings'): {sev('High')} High, {sev('Medium')} Medium, {sev('Low')} Low and {sev('Informational')} Informational. "
+                  f"Whether an issue blocks a release depends on the kind of release: none blocks a closed demo with informed testers, {len(Bk['public'])} block a public version without accounts, and {len(Bk['paid'])} block a paid parking service.")
 H("What partners need to know", 2)
-bullets([("Nothing is paid. ", "The app looks like a paid parking app (a 'Parkeerbewijs' with a total amount, a sample bank card in the set-up screens), but no money goes to any municipality. Drivers could be fined (F001)."),
-         ("Some 'free' messages are wrong. ", "A resident permit is accepted in the wrong city (F002), and places without data can be shown as free (F004)."),
-         ("Offline use with accounts can corrupt sessions. ", "A stopped session can come back, or a running one can disappear, after the phone was offline (F003)."),
-         ("Several checks could not be done. ", f"{cov('blocked')} of {len(COV)} checks need access we did not have: a test database, real phones, provider terms.")])
+bullets([("Nothing is paid. ", "The app and its PDF look like paid parking ('Parkeerbewijs', 'Totaalbedrag', a sample bank card during set-up), but no money goes to any municipality. Drivers could be fined (F001)."),
+         ("Some 'free' messages are wrong. ", "A resident permit is accepted in other municipalities with the same zone code (F002), and places without price data can be shown as free (F004)."),
+         ("Accounts and offline use do not mix safely yet. ", "In a simulation of the online database, a stopped session came back and a running one disappeared after the phone had been offline (F003). This still needs confirming on a real test database."),
+         ("Some checks need access we did not have. ", f"{cov('blocked')} of {len(COV)} checks are blocked: a test database, real phones, provider terms, a screen reader and other browsers.")])
 H("What partners need to decide", 2)
-bullets(["Is ParkMatiq a price helper, or a product that pays for parking? (drives F001 and the choice of a licensed partner)",
+bullets(["Is ParkMatiq a price helper, or a product that pays for parking? (F001)",
          "What may the app say where it has no data: 'free' or 'check the sign'? (F004)",
-         "Who provides a test database and test phones so the blocked checks can be completed?"])
+         "Which remaining risks you accept for the release you choose (section 7), and who provides test access."])
 
 # ── 2 What works ────────────────────────────────────────────────────────────
-H("2. What already works well", 1)
-doc.add_paragraph("These strengths were verified by tests, not just by reading the code. Evidence IDs are listed so they can be checked.")
-table(["Strength", "Why it matters", "Evidence"], [
-    ["Per-minute prices are correct in Dutch time, including at midnight, New Year and the clock changes", "The core promise ('pay only the minutes you use') is calculated correctly", "E006"],
-    ["Live cost, summary and receipt agree (€3,21 for 30 minutes at €6,42 per hour)", "Drivers see one consistent amount", "E013"],
-    ["If price data cannot load, the app says 'tarief onbekend' (unknown), not 'free'", "Avoids one way of giving a wrong free verdict", "E013"],
-    ["Zone names from outside data cannot inject code into the app", "Protects against a common web attack", "E001, E008"],
-    ["Database rules (as written) let each user see only their own data; the delete function is safe", "Basis for privacy between accounts (live check still pending)", "E010"],
-    ["On a shared phone, a new account does not silently take over the previous user's history", "Protects a previous user's plate and locations", "E011"],
-    ["No hidden trackers; fonts are bundled; only map tiles were requested from outside", "Less data shared with third parties", "E013, E016"],
-], [6.2, 7.3, 3])
+H("2. What works, and how far that goes", 1)
+doc.add_paragraph("Each strength below says exactly what was tested. Where something was only read in the code, or only tried against a simulation, that is stated.")
+strengths = [
+ ("Per-minute prices are calculated correctly when the phone is set to Dutch time.", "Tested at minute boundaries, midnight, New Year and both clock changes. Not true for phones set to another time zone (F005) or for two Oss zones with duplicated data (F006).", "E023"),
+ ("A running session survives closing the app, reopening it offline and an app update.", "Start time, price basis and cost stay the same. Tested in Chrome on a local copy.", "E026, E027"),
+ ("Old sessions keep the price they started with when price data changes.", "Tested by changing the price data mid-session; the new data was shown for new sessions only.", "E026"),
+ ("If the price file cannot be loaded, the app says 'tarief onbekend' (unknown).", "This covers a failed download only. Where the file loads but has no zone near you, the app can still say 'free' (F004).", "E026, E024"),
+ ("If the driver refuses location access, the app says the price is unknown and charges nothing.", "Tested in the browser; not on phones.", "E026"),
+ ("The database rules written in the code keep each user's data separate.", "This is what the repository says. The live database was not available to test.", "E010"),
+ ("On a shared phone, a second account does not see the previous user's history.", "Tested against a simulation of the online database, not the real one.", "E025"),
+ ("No advertising or tracking software was found.", "Fonts are bundled. In our test journeys only map tiles were requested from outside. Address search (sends the typed text to OpenStreetMap) and the charging-point layer were not exercised.", "E001, E026"),
+]
+for head, scope, e in strengths:
+    p = doc.add_paragraph(style="List Bullet"); r = p.add_run(head + " "); r.bold = True; p.add_run(scope + " "); r2 = p.add_run(f"({e})"); r2.font.color.rgb = SLATE
 
 # ── 3 Journey and system ────────────────────────────────────────────────────
 H("3. How the app works", 1)
 H("The driver journey", 2)
-doc.add_paragraph("A driver opens the map, sees the price at their location, starts a session, stops it when leaving, gets a receipt and can look back at their history. The red boxes show where the most important risks sit.")
+doc.add_paragraph("A driver opens the map, sees the price, starts a session, stops it, gets a receipt and can look back at their history. The red boxes show where the main risks sit.")
 picture(f"{A}/reports/source/diagrams/journey.png", 16.5, "Six-step driver journey: find spot, see price, start, stop, receipt, history. Risk boxes: at see price, free may be a guess and permit in wrong city (F004, F002); at start, offline use can revive or delete a session (F003, F009); at receipt, looks like paid parking (F001, F021); at history, savings can be negative (F008).", "Figure 1 — Driver journey and where the main risks sit")
 H("The system in one picture", 2)
-doc.add_paragraph("ParkMatiq has no server of its own. The app runs on the phone and stores the history there first. Prices come from a copy of national RDW open data from 2 August 2026 that is shipped inside the app. Optional accounts copy data to Supabase, a hosted database. Maps, address search and EV charge points come from outside providers. There is no connection to any payment provider.")
-picture(f"{A}/reports/source/diagrams/arch.png", 16.5, "System diagram: the driver's phone runs the app, stores history locally and contains a copy of RDW price data from 2 August 2026. It connects to optional Supabase accounts and sync, and to map, address search and EV charge point providers. Payment to a municipality or licensed provider is not built.", "Figure 2 — Simple system and data-flow diagram")
+doc.add_paragraph("ParkMatiq has no server of its own. The app runs on the phone and stores the history there first. Prices come from a copy of national RDW open data from 2 August 2026, shipped inside the app. Optional accounts copy data to Supabase, a hosted database. Maps, address search and EV charge points come from outside providers. There is no connection to any payment provider.")
+picture(f"{A}/reports/source/diagrams/arch.png", 15.5, "System diagram: the driver's phone runs the app, stores history locally and contains a copy of RDW price data from 2 August 2026. It connects to optional Supabase accounts and sync, and to map, address search and EV charge point providers. Payment to a municipality or licensed provider is not built.", "Figure 2 — Simple system and data-flow diagram")
 
 # ── 4 Main risks ────────────────────────────────────────────────────────────
-H("4. The most important risks in everyday language", 1)
-plain = {
- "F001": ("Drivers can think they have paid when they have not.", "Fines for drivers, complaints and reputational damage; possible consumer-law questions (not assessed)."),
- "F002": ("A resident permit for one city is accepted in another city with the same zone code.", "A permit holder is told parking is free and can be fined. 48 city pairs are affected in the data."),
- "F003": ("With accounts on, being offline can make a stopped session restart, delete a running one, or undo settings.", "Wrong running costs and lost records; hard to explain to customers."),
- "F004": ("Where the app has no price data, it can say 'free parking here'. Special event and shopping-Sunday hours are ignored.", "Drivers rely on a 'free' message that is really a gap in the data."),
- "F005": ("Prices are worked out in the phone's own time zone, not Dutch time.", "A phone set to another time zone gets the wrong paid/free answer."),
- "F006": ("The price data is not checked before release: two Oss zones charge double, test data from RDW is included, the data is four months old with no warning.", "Wrong amounts in specific zones; outdated prices go unnoticed."),
- "F007": ("A driver's own 'maximum per day' lowers the price the app records.", "Receipts can show less than the municipality really charges."),
- "F008": ("'Had je kunnen besparen' (you could have saved) can show a negative amount.", "Undermines trust in the insights."),
- "F009": ("Sessions can be lost when logging out offline, when phone storage is full, or with two browser tabs open.", "Lost records of stays, with no warning."),
- "F010": ("The native app versions are not ready and use a library version with a known critical security issue.", "Blocks app-store release until fixed and tested on phones."),
- "F013": ("Some text has too little contrast and animations ignore 'reduce motion'.", "Harder to read for some drivers, especially in sunlight."),
- "F014": ("'Download everything' and 'delete all data' miss a small activity log.", "The privacy promises in the app are not fully true."),
- "F016": ("There are almost no automated tests and every change goes live without them.", "Mistakes reach users unchecked."),
- "F017": ("There is no evidence of monitoring, backups or a restore procedure.", "Problems may go unnoticed; data recovery is untested."),
- "F018": ("Exact parking locations are kept indefinitely and the privacy text has not had a legal review.", "Privacy and regulatory exposure (legal review needed)."),
- "F019": ("On a slow connection the first price took about 20 seconds.", "Drivers may start without seeing a price."),
-}
-rows = []
-for f in F:
-    k = f["id"].replace("AUD-001-", "")
-    if k in plain:
-        rows.append([k, plain[k][0], plain[k][1], (f["severity"], SEVCOL[f["severity"]]), f["confidence"], "Yes" if f["release_blocker"] == "yes" else "No"])
-table(["ID", "What happens", "Impact for drivers and business", "Severity", "Confidence", "Blocks release"], rows, [1.2, 5.6, 5.0, 1.8, 1.9, 1.5], font=9)
-doc.add_paragraph(f"The remaining {len(F) - len(rows)} findings (F011, F012, F015, F020, F021, F022) are lower-impact technical items; see Appendix C. 'Confidence' says how sure we are: confirmed = reproduced in a test; probable = strong evidence but a live check is missing; unverified = could not be checked.")
+H("4. The most important risks", 1)
+highs = [
+ ("F001", "Drivers can think they have paid when they have not.", "The set-up screens show a sample bank card and say the app can pay the meter; the PDF is titled 'Parkeerbewijs' with a total amount. Nothing is paid. Risk: fines and complaints."),
+ ("F002", "A resident permit is accepted in the wrong municipality.", "Zone codes like 'C' repeat across municipalities, and the app matches on the code alone. Checking every combination in the price data found 465 such cases across 147 pairs of municipalities. Risk: a permit holder is told parking is free and is fined."),
+ ("F003", "With accounts, offline use can bring back a stopped session or delete a running one.", "Shown in a simulation of the online database; settings changed offline were also undone. Still to be confirmed on a real test database. Risk: wrong running costs and lost records."),
+ ("F004", "'Free parking here' can mean 'we have no data here'.", "Where no zone is near, the app says free. Special event and shopping-Sunday hours are ignored. How complete the national data is could not be checked. Risk: drivers rely on a gap in the data."),
+]
+for k, head, body in highs:
+    H(f"{k} — {head}", 3); doc.add_paragraph(body)
+H("Other significant risks", 2)
+mids = [
+ ("F005", "Prices are worked out in the phone's own time zone, not Dutch time; a phone set to another zone can get paid/free wrong."),
+ ("F006", "Price data is not checked before release: two Oss zones show double cost, RDW test data is included, and the data is from August with no age warning."),
+ ("F007", "A driver's own 'maximum per day' lowers the price the app records. Whether it should warn, stop or cap is your decision."),
+ ("F009", "Sessions can be lost without warning: when logging out offline, when phone storage is full, or with two browser tabs."),
+ ("F010", "The Android/iOS versions are not ready and use a library version with a known critical security issue."),
+ ("F016", "There are almost no automated tests, and changes go live without them."),
+ ("F017", "There is no evidence of monitoring, backups or a restore procedure."),
+ ("F018", "Exact parking locations are kept indefinitely; the privacy text has not had a legal review."),
+ ("F019", "On a slow connection the first price took about 22 seconds locally, or about 7 seconds with compression (measured locally, not on the live site)."),
+]
+table(["ID", "What happens"], [[k, t] for k, t in mids], [1.4, 15.1], font=10.5)
+ev("Lower-impact items (F008, F011–F015, F020–F023) are listed in Appendix C. Confidence: 'confirmed' = shown by a test or by the code itself; 'probable' = strong evidence but a live check is missing; 'unverified' = could not be checked.")
 
 # ── 5 Coverage ──────────────────────────────────────────────────────────────
 H("5. What was covered and what was not", 1)
-doc.add_paragraph(f"The 15 required audit areas were split into {len(COV)} specific checks. {cov('verified')} were answered with evidence, {cov('partial')} only partly, and {cov('blocked')} were blocked because access was missing.")
-picture(f"{A}/reports/source/diagrams/coverage.png", 16.5, f"Bar chart of checks per area: verified, partial and blocked. Totals {cov('verified')} verified, {cov('partial')} partial, {cov('blocked')} blocked. Native app has the most blocked checks (3 of 5).", "Figure 3 — Checks per area by status")
-H("Main unknowns", 2)
-table(["What we could not check", "Why", "What is needed"], [
-    ["The live Supabase database: access rules, login and password reset, deletion, backups", "No test project was provided", "A disposable test project with two test accounts"],
-    ["Behaviour on real Android and iPhone devices", "No phones or build tools", "Test phones and a native build"],
-    ["Provider terms for maps, address search and EV data; completeness of RDW data", "Provider pages unreachable from the audit network; no contracts", "Owner confirms terms and plans"],
-    ["Security headers of the live website", "Live site not in scope", "Owner checks live headers"],
-    ["Screen-reader use; Safari and Firefox", "Not available in the audit environment", "Manual accessibility test on devices"],
-], [6, 5, 5.5])
+doc.add_paragraph(f"The 15 audit areas were split into {len(COV)} specific checks. {cov('verified')} were answered with evidence, {cov('partial')} only partly and {cov('blocked')} were blocked because access was missing. After the independent review some checks were split so that tested and untested behaviour are no longer mixed, and a few were downgraded where only the code had been read.")
+picture(f"{A}/reports/source/diagrams/coverage.png", 15.5, f"Bar chart of checks per area: verified, partial and blocked. Totals {cov('verified')} verified, {cov('partial')} partial, {cov('blocked')} blocked. Native app has the most blocked checks.", "Figure 3 — Checks per area by status")
+H("What could not be checked yet", 2)
+bullets([("Live database: ", "access rules, login, password reset, deletion, backups — needs a disposable test project."),
+         ("Phones: ", "Android and iPhone behaviour — needs test devices and build tools."),
+         ("Providers: ", "terms for maps, address search and EV data, and how complete the national price data is — needs owner confirmation."),
+         ("Live website: ", "security headers and real loading speed — needs your permission to inspect it."),
+         ("People and browsers: ", "screen-reader use, Safari and Firefox — needs a manual test.")])
 
 # ── 6 Roadmap ───────────────────────────────────────────────────────────────
 H("6. Proposed priorities", 1)
-doc.add_paragraph("These are proposals only; none has been approved or started. Effort ranges are rough orders of magnitude for one experienced developer and are not cost or date estimates. Every item has an acceptance test in reports/REMEDIATION-BACKLOG.csv so the fix can be checked independently.")
-pr = {"P0": "Before any public use", "P1": "Before a wider or account-based launch", "P2": "Quality improvements", "P3": "Polish and defence in depth"}
-rows = []
-for p_, lbl in pr.items():
-    ids = [k for k, v in BL.items() if v["priority"] == p_]
-    rows.append([(p_, NAVY), lbl, ", ".join(i.replace("AUD-001-", "") for i in ids)])
-table(["Priority", "When", "Findings"], rows, [2.2, 6, 8.3])
-H("P0 in detail", 2)
-for k, v in BL.items():
-    if v["priority"] != "P0": continue
-    p = doc.add_paragraph(style="List Bullet"); r = p.add_run(k.replace("AUD-001-", "") + ": "); r.bold = True
-    p.add_run(v["proposed_action"].split(";")[0].rstrip(".") + ". "); r2 = p.add_run("Owner: " + v["owner_role"] + "; effort: " + v["effort_range_and_assumptions"].split(";")[0] + "."); r2.font.color.rgb = SLATE
+doc.add_paragraph("These are proposals only; none has been approved or started. Every item has a precise acceptance test in reports/REMEDIATION-BACKLOG.csv, so a fix can be checked independently. Effort ranges are rough and are not cost or date estimates.")
+themes = [("P0 — before any public use", "Honest wording about payment, the permit fix, safe offline sync, no 'free' from missing data, and tests that must pass before every release."),
+          ("P1 — before a wider launch", "Dutch-time pricing, checked price data, your decision on the personal day maximum, no silent data loss, native readiness, operations and privacy retention."),
+          ("P2 — quality", "Savings insight, library updates, accessibility, complete export and deletion, loading speed, provider terms."),
+          ("P3 — polish", "Browser security policy, login details, documentation, receipt rate line, number parsing and rounding rules.")]
+for h_, t_ in themes:
+    p = doc.add_paragraph(style="List Bullet"); r = p.add_run(h_ + ": "); r.bold = True; p.add_run(t_)
 
 # ── 7 Release gates ─────────────────────────────────────────────────────────
-H("7. Release gates and readiness", 1)
-doc.add_paragraph("Readiness depends on how the app is released. A successful build is not evidence of readiness. Each gate is met only when the listed findings pass their acceptance tests.")
-table(["Type of release", "Readiness today", "Gates to meet"], [
-    ["Closed demo with informed testers (no accounts)", ("Acceptable with conditions", RGBColor(0x1E, 0x7B, 0x34)), "Testers told nothing is paid; F001 wording fixed"],
-    ["Public web app, no accounts, no payment", ("Not ready", RED), "F001, F002, F004, F016, F018 (privacy notice, retention, legal review)"],
-    ["Public with accounts and sync", ("Not ready", RED), "All above + F003, F017 and live database tests"],
-    ["App-store release (Android/iOS)", ("Not ready", RED), "All above + F010 with tests on real phones"],
-    ["Paid parking service", ("Not ready", RED), "All above + licensed payment partner, F005, F006, F007, F021, F022, legal review"],
-], [5.2, 3.8, 7.5])
+H("7. Release gates", 1)
+doc.add_paragraph("Readiness depends on the kind of release. A release is ready only when its blocking findings pass their acceptance tests and someone with the authority to do so has explicitly accepted each remaining risk. The audit accepts no risk on your behalf.")
+picture(f"{A}/reports/source/diagrams/gates.png", 16, "Release readiness by type: informed closed demo only with conditions (no blocking findings); public assistant not ready (5 blocking); with accounts not ready (8 blocking); app-store apps not ready (9 blocking); paid parking service not ready (16 blocking).", "Figure 4 — Readiness by type of release")
+rows = []
+extra = {"demo": "Testers told in writing that nothing is paid", "public": "Legal review of the privacy text", "account": "Tests on a real test database", "native": "Tests on real phones", "paid": "A licensed payment partner, legal review, rounding rules and everything above"}
+for r in REL: rows.append([RN[r], ", ".join(Bk[r]) or "none", extra[r]])
+table(["Release type", "Blocking findings", "Also needed"], rows, [5.3, 6.2, 5], font=10)
+H("Three risks to weigh carefully", 2)
+bullets([("Time zone (F005): ", "blocks a paid service. For other releases it is a remaining risk for phones not set to Dutch time; the product owner must accept it or have it fixed."),
+         ("Price data checks (F006): ", "blocks a paid service. For other releases the product owner and data owner must accept double prices in two Oss zones, test zones and data age."),
+         ("Silent data loss (F009): ", "blocks account, app-store and paid releases. For a demo or the no-accounts version it is a rarer remaining risk the product owner must accept.")])
 
 # ── 8 Decisions ─────────────────────────────────────────────────────────────
-H("8. Decisions and access needed from partners", 1)
-for i, d in enumerate([
-    "Product scope: is ParkMatiq a price and timing assistant, or will it pay for parking through a licensed provider? (F001)",
-    "Wording where data is missing: 'free' or 'check the sign'? (F004)",
-    "Personal day maximum: a warning, or a cap on the recorded price? (F007)",
-    "Retention: how long to keep exact parking locations, and whether to store them on the server at all. Requires legal advice. (F018)",
-    "Access: a disposable Supabase test project and Android/iPhone test devices to complete blocked checks.",
-    "Ownership: who runs monitoring, backups and incident response? (F017)",
-    "Providers: confirm terms or paid plans for map tiles, address search and EV data. (F022)"], 1):
-    p = doc.add_paragraph(style="List Number"); p.add_run(d)
+H("8. Decisions needed from partners", 1)
+for d in ["Product scope: price and timing helper, or paying for parking through a licensed provider? (F001)",
+          "Wording where data is missing: 'free' or 'check the sign'? (F004)",
+          "Personal day maximum: a warning, stopping the session, or a cap on the recorded price? (F007)",
+          "Rounding of amounts and the longest allowed session. (F023)",
+          "How long to keep exact parking locations. Requires legal advice. (F018)",
+          "Which remaining risks you accept for the release you choose. (section 7)",
+          "Access: a disposable test database, test phones, provider terms; an operations owner (F017); the loading-time target (F019)."]:
+    doc.add_paragraph(d, style="List Number")
 
 # ── Appendices ──────────────────────────────────────────────────────────────
 H("Appendix A — Method", 1)
-doc.add_paragraph("The audit followed the AUD-001 framework (SCOPE.md, METHOD.md) in seven phases, P00 to P06. All 81 application files were read. Tests ran only on a local copy with invented ('synthetic') drivers, number plates and locations. The browser used for tests was blocked from contacting any outside service. Existing tests were run, plus purpose-built test scripts kept in the audit folder (evidence/harnesses); the app's own code was not modified. Severity and confidence were judged separately. Tools: Node.js 22, Chromium 158 with Playwright, axe-core 4.10.3 for accessibility, Python 3.13. Every test is listed in evidence/test-log.csv.")
+doc.add_paragraph("The audit followed the AUD-001 framework in phases P00–P06, followed by a correction pass after the independent review. All 81 application files were read. Tests ran only on a local copy with invented drivers, plates and locations; the test browser could not reach any outside service. Purpose-built test scripts in the audit folder (evidence/harnesses) now stop with an error when the app behaves differently from what is expected, so they can be reused as regression tests. The app's own code was not modified. Tools: Node.js 22, Chromium 158 with Playwright, axe-core 4.10.3, Python 3.13.")
+doc.add_paragraph(f"How findings are supported: {ecl['exec']} by tests on the app itself, {ecl['sim']} by a test against a simulated online database, {ecl['tool']} by tool output or build inspection, {ecl['static']} by reading the code only, and {ecl['external']} by outside sources only.")
 H("Appendix B — Glossary", 1)
 table(["Term", "Meaning"], [
     ["RDW open data", "National Dutch dataset of parking zones and tariffs that the app copies"],
     ["Supabase", "Hosted database and login service used for optional accounts"],
+    ["Simulated database", "A stand-in for Supabase used in tests; it behaves like the real one in the ways described in the audit, but is not the real service"],
     ["Sync", "Copying data between the phone and the online database"],
-    ["PWA", "Progressive web app: a website that can be installed and work offline"],
-    ["Capacitor", "Toolkit to package the web app as Android/iOS apps"],
+    ["PWA", "A website that can be installed and work offline"],
     ["Release blocker", "A finding that must be fixed before a given type of release"],
-    ["Confirmed / probable / unverified", "Reproduced in a test / strong evidence but live check missing / could not be checked"],
-    ["Synthetic data", "Invented test data; no real person's information"],
+    ["Remaining risk", "A known problem that does not block a release but must be explicitly accepted by a named person"],
     ["Parkeerbewijs, Totaalbedrag", "Dutch app/receipt labels: 'parking proof/receipt', 'total amount'"],
     ["Tarief onbekend, Gratis", "Dutch app labels: 'tariff unknown', 'free'"],
-], [5, 11.5])
-H("Appendix C — Full finding register", 1)
-table(["ID", "Title", "Severity", "Confidence", "Blocker", "Owner role"],
-      [[f["id"].replace("AUD-001-", ""), f["title"], (f["severity"], SEVCOL[f["severity"]]), f["confidence"], f["release_blocker"], f["recommended_owner_role"]] for f in F],
-      [1.2, 6.3, 2.6, 2.0, 1.4, 3.5], font=9)
-H("Appendix D — Evidence references", 1)
-doc.add_paragraph("Evidence records are in evidence/AUD-001-E###.md with exact commands, environment, expected and actual results. Raw logs are in evidence/logs/.")
-table(["Finding", "Evidence records"], [[f["id"].replace("AUD-001-", ""), f["evidence_ids"].replace("AUD-001-", "").replace(";", ", ")] for f in F], [2.5, 14])
+], [4.5, 12], font=10)
+doc.add_page_break()
+H("Appendix C — Finding register and evidence references", 1)
+doc.add_paragraph("Evidence records are in evidence/AUD-001-E###.md with exact commands, environment, expected and actual results; raw logs are in evidence/logs/ and evidence/logs/cp1/.")
+table(["ID", "Title", "Severity", "Confidence", "Evidence"],
+      [[sid(f), f["title"], (f["severity"], SEVCOL[f["severity"]]), f["confidence"], f["evidence_ids"].replace("AUD-001-", "").replace(";", ", ")] for f in F],
+      [1.2, 8.0, 2.4, 2.1, 2.8], font=9.5)
+
 out = f"{A}/reports/ParkMatiq-AUD-001-Partner-Report.docx"; doc.save(out); print("wrote", out)
