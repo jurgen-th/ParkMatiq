@@ -1,101 +1,115 @@
-domain_id,domain,check_id,check_description,status,method,evidence_ids,finding_ids,limitations,next_action
-D01,Product and user journeys,D01-C01,Guest registration and onboarding journey,verified,browser E2E,AUD-001-E013;AUD-001-E020,,Chromium only,—
-D01,Product and user journeys,D01-C02,Account registration/login/reset journeys against Supabase,blocked,static review,AUD-001-E001,AUD-001-F015,A03 no disposable Supabase project,Run with disposable project
-D01,Product and user journeys,D01-C03,"Price before start, start, live cost, stop, summary",verified,browser E2E with controlled clock,AUD-001-E013,,Synthetic Rotterdam point only,—
-D01,Product and user journeys,D01-C04,"Distinguish demo vs implemented vs external behaviour (payment, Bluetooth, auto start/stop)",verified,static review + screenshots,AUD-001-E001;AUD-001-E020,AUD-001-F001,—,—
-D01,Product and user journeys,D01-C05,"History, budget and insights screens",verified,browser E2E + harness,AUD-001-E013;AUD-001-E009,AUD-001-F008,—,—
-D01,Product and user journeys,D01-C06,Receipt content and wording,verified,PDF generation + pdftotext,AUD-001-E007,AUD-001-F001;AUD-001-F021,—,—
-D01,Product and user journeys,D01-C07,"Settings: vehicles, permits, caps, export, deletion",verified,browser E2E + static,AUD-001-E013;AUD-001-E001,AUD-001-F007;AUD-001-F014,—,—
-D02,Architecture and maintainability,D02-C01,Feature/service boundaries vs documented rules,verified,static comparison,AUD-001-E021,AUD-001-F020,—,—
-D02,Architecture and maintainability,D02-C02,Duplicate/second money logic outside tariff.js,verified,static review,AUD-001-E001;AUD-001-E009,AUD-001-F008;AUD-001-F020,—,—
-D02,Architecture and maintainability,D02-C03,Dead code and documented features without implementation,verified,static review (grep usage),AUD-001-E021,AUD-001-F020,—,—
-D02,Architecture and maintainability,D02-C04,"State ownership, async error handling, cross-tab coordination",verified,static + browser E2E,AUD-001-E001;AUD-001-E013,AUD-001-F009,—,—
-D02,Architecture and maintainability,D02-C05,Extension seams for backend/provider swap,partial,static review,AUD-001-E001,AUD-001-F020,"Seam quality judged, not exercised",—
-D03,Parking and money correctness,D03-C01,Per-minute billing inside paid windows; minute boundaries,verified,tariff harness,AUD-001-E006,,—,—
-D03,Parking and money correctness,D03-C02,"Cross-midnight, multi-day, week and year boundaries",verified,tariff harness,AUD-001-E006,,—,—
-D03,Parking and money correctness,D03-C03,Europe/Amsterdam DST spring/autumn,verified,tariff harness TZ=Europe/Amsterdam,AUD-001-E006,,—,—
-D03,Parking and money correctness,D03-C04,Zone day caps and user daily maximum,verified,tariff harness + static,AUD-001-E006,AUD-001-F007,—,—
-D03,Parking and money correctness,D03-C05,Device time zone independence,verified,tariff harness 3 TZs + browser,AUD-001-E006;AUD-001-E013,AUD-001-F005,—,—
-D03,Parking and money correctness,D03-C06,Displayed times (paid until / next paid) correctness,verified,tariff harness + browser,AUD-001-E006;AUD-001-E013,AUD-001-F005,—,—
-D03,Parking and money correctness,D03-C07,Resident permit matching,verified,real-data harness,AUD-001-E009,AUD-001-F002,—,—
-D03,Parking and money correctness,D03-C08,Snapshot immutability of stored sessions; receipt basis,verified,static + PDF,AUD-001-E001;AUD-001-E007,AUD-001-F021,—,—
-D03,Parking and money correctness,D03-C09,Overlapping windows / invalid tariff data effects on cost,verified,data + tariff harness,AUD-001-E008;AUD-001-E006,AUD-001-F006,—,—
-D03,Parking and money correctness,D03-C10,Holiday/event/shopping-Sunday tariffs,verified,static review of build script,AUD-001-E001,AUD-001-F004,Not tested against live RDW data (A05),Fixture test after remediation
-D03,Parking and money correctness,D03-C11,"Invalid inputs (NaN, reversed times, amount parsing, rounding)",verified,tariff harness,AUD-001-E006,,"Minor: parseAmount('1.000,50')=1, formatEuro half-cent rounding, >400-day sessions truncated — recorded in E006, judged negligible",—
-D03,Parking and money correctness,D03-C12,Timer recovery after reload and duplicate start/stop,verified,browser E2E + sync harness,AUD-001-E013;AUD-001-E011,AUD-001-F003;AUD-001-F009,—,—
-D04,Zones and external data,D04-C01,"RDW snapshot structure, provenance and freshness",verified,data harness,AUD-001-E008,AUD-001-F006,—,—
-D04,Zones and external data,D04-C02,Zone identity across municipalities,verified,data harness,AUD-001-E008;AUD-001-E009,AUD-001-F002,—,—
-D04,Zones and external data,D04-C03,Boundary and missing-location behaviour (free vs unknown),verified,harness + browser,AUD-001-E009;AUD-001-E013,AUD-001-F004,Ground truth at kerbside not available,—
-D04,Zones and external data,D04-C04,Coverage of municipalities with paid parking,partial,data harness,AUD-001-E008,AUD-001-F004,Completeness of RDW coverage unverifiable offline (A05),Owner/provider confirmation
-D04,Zones and external data,D04-C05,Overlapping priced polygons,partial,sampled harness,AUD-001-E009,AUD-001-F006,"Sample of centroids, not exhaustive",Exhaustive scan in remediation
-D04,Zones and external data,D04-C06,"Map tiles, geocoding and EV provider failure handling",verified,browser E2E (all external hosts blocked) + static,AUD-001-E013;AUD-001-E001,,Live provider behaviour not exercised,—
-D04,Zones and external data,D04-C07,Provider quota and licence constraints,blocked,external sources,AUD-001-E019,AUD-001-F022,Terms pages unreachable (A05),Owner confirms terms
-D04,Zones and external data,D04-C08,Savings/insight claims and comparable periods,verified,harness + existing tests,AUD-001-E009;AUD-001-E003,AUD-001-F008,—,—
-D05,Persistence and synchronization,D05-C01,"Local storage schema, corruption and quota",verified,browser E2E,AUD-001-E013,AUD-001-F009,Chromium quota only,—
-D05,Persistence and synchronization,D05-C02,Offline writes and retries,verified,sync harness (fake backend),AUD-001-E011,AUD-001-F003,Fake backend,Live test on disposable project
-D05,Persistence and synchronization,D05-C03,Conflict resolution / ordering,verified,sync harness,AUD-001-E011,AUD-001-F003,Simulated latency,—
-D05,Persistence and synchronization,D05-C04,Multi-device concurrency,verified,sync harness,AUD-001-E011,AUD-001-F003,—,—
-D05,Persistence and synchronization,D05-C05,"Account switching, logout, guest migration",verified,sync harness,AUD-001-E011,AUD-001-F009,—,—
-D05,Persistence and synchronization,D05-C06,Multi-tab concurrency,verified,browser E2E,AUD-001-E013,AUD-001-F009,—,—
-D05,Persistence and synchronization,D05-C07,Deletion propagation and partial-failure recovery,partial,static + harness,AUD-001-E010;AUD-001-E011,AUD-001-F009;AUD-001-F014,Live deletion untested (A03),Live test
-D05,Persistence and synchronization,D05-C08,Sync against real Supabase,blocked,—,,AUD-001-F003,A03,Provide disposable project
-D06,Authentication and authorization,D06-C01,Local-only mode credential handling,verified,browser E2E,AUD-001-E013,AUD-001-F015,—,—
-D06,Authentication and authorization,D06-C02,Supabase session lifecycle and expiry,blocked,static review,AUD-001-E001,,A03,Live test
-D06,Authentication and authorization,D06-C03,Password reset/recovery redirect with HashRouter,blocked,static review,AUD-001-E001,,A03; hypothesis U1,Live test
-D06,Authentication and authorization,D06-C04,Account enumeration and password policy,partial,static review,AUD-001-E001,AUD-001-F015,Depends on Supabase settings (A03),Export auth settings
-D06,Authentication and authorization,D06-C05,Server-side authorization separate from client controls,partial,static review of RLS,AUD-001-E010,,Deployed policies unverified (A03),Live cross-user test
-D06,Authentication and authorization,D06-C06,Route guards and data access per route,verified,static review,AUD-001-E001,,No server routes; client guards only redirect,—
-D07,Supabase and database,D07-C01,"Schema, constraints and indexes",verified,static review,AUD-001-E010,AUD-001-F018,—,—
-D07,Supabase and database,D07-C02,RLS for every table and operation (repository),verified,static review,AUD-001-E010,,Repository version only,—
-D07,Supabase and database,D07-C03,Cross-user isolation (live),blocked,—,,,A03,Two synthetic users on disposable project
-D07,Supabase and database,D07-C04,Delete cascade and delete_user function,partial,static review,AUD-001-E010,,Live cascade unverified (A03),Live test
-D07,Supabase and database,D07-C05,Service-role isolation (no service key client-side),verified,bundle scan + static,AUD-001-E016;AUD-001-E001,,—,—
-D07,Supabase and database,D07-C06,Grants for anon/authenticated,verified,static review,AUD-001-E010,,Repository version,—
-D07,Supabase and database,D07-C07,Deployed vs repository drift,blocked,—,,,A03,Owner exports deployed schema
-D07,Supabase and database,D07-C08,Migration management,verified,static review,AUD-001-E010;AUD-001-E014,AUD-001-F017,—,—
-D08,Application security,D08-C01,Threat model and trust boundaries,verified,static analysis,AUD-001-E001,,—,—
-D08,Application security,D08-C02,Injection/XSS sinks and unsafe URLs,verified,static review + data,AUD-001-E001;AUD-001-E008,,Rejected R1,—
-D08,Application security,D08-C03,Client storage exposure,verified,static review,AUD-001-E001;AUD-001-E018,AUD-001-F012,—,—
-D08,Application security,D08-C04,Secrets in repository/bundle,verified,pattern scan + .gitignore review,AUD-001-E016,,"Pattern scan, not exhaustive",—
-D08,Application security,D08-C05,Dependency advisories and supply chain,verified,npm audit + lifecycle review,AUD-001-E005;AUD-001-E002,AUD-001-F011;AUD-001-F010,—,—
-D08,Application security,D08-C06,CSP and security headers,partial,dist inspection,AUD-001-E016,AUD-001-F012,Deployed headers not checked (A07),Owner checks live headers
-D08,Application security,D08-C07,"Abuse of public keys (anon, OCM)",partial,static review,AUD-001-E001;AUD-001-E010,AUD-001-F022,No live abuse testing (not authorised),—
-D09,Privacy and retention,D09-C01,Inventory of personal data and purposes,verified,static trace,AUD-001-E018,AUD-001-F018,—,—
-D09,Privacy and retention,D09-C02,Third-party sharing,verified,static + network log,AUD-001-E018;AUD-001-E013,AUD-001-F018;AUD-001-F022,—,—
-D09,Privacy and retention,D09-C03,Retention and minimisation,verified,static review,AUD-001-E018,AUD-001-F018,—,—
-D09,Privacy and retention,D09-C04,Export (access/portability),verified,browser E2E,AUD-001-E013,AUD-001-F014,—,—
-D09,Privacy and retention,D09-C05,Deletion (local and server),partial,browser E2E + static,AUD-001-E013;AUD-001-E010,AUD-001-F014,Server deletion untested (A03),Live test
-D09,Privacy and retention,D09-C06,Consent and legal basis,partial,static review,AUD-001-E018,AUD-001-F018,Legal assessment out of scope,Legal review
-D10,UX and accessibility,D10-C01,Automated WCAG 2.2 A/AA checks (light),verified,axe-core,AUD-001-E015,AUD-001-F013,Automated subset only,—
-D10,UX and accessibility,D10-C02,Dark mode contrast,verified,axe-core,AUD-001-E015,AUD-001-F013,—,—
-D10,UX and accessibility,D10-C03,Keyboard focus and zoom,verified,Playwright keyboard probe,AUD-001-E015,,Partial screen coverage,—
-D10,UX and accessibility,D10-C04,Screen reader manual pass,blocked,—,,AUD-001-F013,No screen reader in audit environment,Manual VoiceOver/TalkBack pass
-D10,UX and accessibility,D10-C05,Reduced motion,verified,Playwright reducedMotion,AUD-001-E015,AUD-001-F013,—,—
-D10,UX and accessibility,D10-C06,Error/loading/empty states and Dutch copy,partial,browser E2E + static,AUD-001-E013;AUD-001-E001,AUD-001-F001;AUD-001-F019,Not every state rendered,—
-D11,PWA and offline behavior,D11-C01,Manifest and installability metadata,verified,dist inspection,AUD-001-E016,,manifest lang 'en' noted,—
-D11,PWA and offline behavior,D11-C02,Service worker caching and update strategy,verified,dist inspection,AUD-001-E016,,U2 hypothesis unverified,—
-D11,PWA and offline behavior,D11-C03,Offline relaunch and pricing,verified,browser E2E offline,AUD-001-E013,,Chromium only,Test iOS Safari
-D11,PWA and offline behavior,D11-C04,Reconnect behaviour of data,verified,sync harness,AUD-001-E011,AUD-001-F003,—,—
-D11,PWA and offline behavior,D11-C05,Browser support matrix (Safari/Firefox),blocked,—,,,Only Chromium available,Run on Safari/Firefox
-D12,Native and device behavior,D12-C01,Capacitor configuration and plugins,verified,static review,AUD-001-E012,AUD-001-F010,—,—
-D12,Native and device behavior,D12-C02,Native build prerequisites,blocked,—,AUD-001-E012,AUD-001-F010,A04,Build on Android Studio/Xcode
-D12,Native and device behavior,D12-C03,"Permissions, geolocation denial and accuracy on device",blocked,—,,AUD-001-F010,A04,Device test plan
-D12,Native and device behavior,D12-C04,Notifications/reminders on device,blocked,—,,AUD-001-F010,A04,Device test plan
-D12,Native and device behavior,D12-C05,Foreground/background limits and drive detection,partial,static review of state machine,AUD-001-E001,,No device; drive detection logic not executed with GPS traces,Replay synthetic traces
-D13,Performance and scalability,D13-C01,Bundle and asset size,verified,build output,AUD-001-E004,AUD-001-F019,—,—
-D13,Performance and scalability,D13-C02,Zone loading under throttling,verified,Playwright CDP throttling,AUD-001-E017,AUD-001-F019,"Single run, no compression",—
-D13,Performance and scalability,D13-C03,Zone lookup cost,verified,Node timing,AUD-001-E017,,—,—
-D13,Performance and scalability,D13-C04,Memory,verified,performance.memory,AUD-001-E017,,Chromium only,—
-D13,Performance and scalability,D13-C05,Sync/query volume growth,partial,static review,AUD-001-E001,,No load test,—
-D14,Testing and engineering quality,D14-C01,Discover and run existing tests,verified,node --test,AUD-001-E003,AUD-001-F016,—,—
-D14,Testing and engineering quality,D14-C02,Coverage gaps for core logic,verified,static review,AUD-001-E014,AUD-001-F016,—,—
-D14,Testing and engineering quality,D14-C03,Build reproducibility and runtime compatibility,partial,npm ci + build on Node 22,AUD-001-E002;AUD-001-E004,AUD-001-F016,CI uses Node 24,Build on Node 24
-D14,Testing and engineering quality,D14-C04,Dependency freshness,verified,npm outdated,AUD-001-E005,AUD-001-F011,—,—
-D14,Testing and engineering quality,D14-C05,Isolated audit harnesses without app changes,verified,loader-based harnesses,AUD-001-E006;AUD-001-E011,,—,—
-D15,Delivery operations and commercial readiness,D15-C01,CI/CD and deployment gating,verified,static review,AUD-001-E014,AUD-001-F016,—,—
-D15,Delivery operations and commercial readiness,D15-C02,Environments and config management,verified,static review,AUD-001-E014,AUD-001-F017,—,—
-D15,Delivery operations and commercial readiness,D15-C03,Observability and incident handling,partial,static review,AUD-001-E014,AUD-001-F017,Outside-repo tooling unknown (A07),Owner confirms
-D15,Delivery operations and commercial readiness,D15-C04,Backup/restore evidence,blocked,—,,AUD-001-F017,A03,Restore test
-D15,Delivery operations and commercial readiness,D15-C05,Rollback process,verified,static review,AUD-001-E014,AUD-001-F017,—,—
-D15,Delivery operations and commercial readiness,D15-C06,Provider dependencies and ownership,partial,static + external,AUD-001-E019,AUD-001-F022,A05,Owner decisions
-D15,Delivery operations and commercial readiness,D15-C07,Payment provider dependency and commercial readiness,verified,static review,AUD-001-E001,AUD-001-F001,—,Partner decision
+domain_id,domain,check_id,check_description,status,method,evidence_ids,finding_ids,limitations,next_action,cp1_change
+D01,Product and user journeys,D01-C01,Guest registration and onboarding journey,verified,browser E2E,AUD-001-E013;AUD-001-E026,,Chromium only,—,CP1: rerun E026
+D01,Product and user journeys,D01-C02,Account registration/login/reset journeys against Supabase,blocked,static review,AUD-001-E001,AUD-001-F015,A03 no disposable Supabase project,Run with disposable project,
+D01,Product and user journeys,D01-C03,"Price before start, start, live cost, stop, summary",verified,browser E2E with controlled clock,AUD-001-E013;AUD-001-E026,,Synthetic Rotterdam point only,—,CP1: cost assertion now derived from stored start time (no wall-clock dependence)
+D01,Product and user journeys,D01-C04,"Distinguish demo vs implemented vs external behaviour (payment, Bluetooth, auto start/stop)",verified,static review + screenshots,AUD-001-E001;AUD-001-E020,AUD-001-F001,—,—,
+D01,Product and user journeys,D01-C05,History list and insights screens,verified,browser E2E + harness,AUD-001-E013;AUD-001-E026;AUD-001-E024,AUD-001-F008,—,—,CP1: narrowed; budget display split to D01-C08
+D01,Product and user journeys,D01-C06,Receipt content and wording,verified,PDF generation + pdftotext,AUD-001-E007,AUD-001-F001;AUD-001-F021,—,—,
+D01,Product and user journeys,D01-C07,"Settings: vehicles, permit picker and caps UI",partial,static review,AUD-001-E001,AUD-001-F007;AUD-001-F014,UI flows for vehicles/permits/caps not executed in the browser,Script these UI flows,CP1: narrowed and downgraded (only export/deletion were executed; see D01-C09)
+D01,Product and user journeys,D01-C08,Monthly budget display and over-budget warning,partial,static review,AUD-001-E001,,Not executed in browser,Script budget scenario,CP1: split from D01-C05
+D01,Product and user journeys,D01-C09,Data export and deletion from Settings (UI),verified,browser E2E,AUD-001-E026,AUD-001-F014,—,—,CP1: split from D01-C07
+D02,Architecture and maintainability,D02-C01,Feature/service boundaries vs documented rules,verified,static comparison,AUD-001-E021,AUD-001-F020,—,—,
+D02,Architecture and maintainability,D02-C02,Duplicate/second money logic outside tariff.js,verified,static review,AUD-001-E001;AUD-001-E009,AUD-001-F008;AUD-001-F020,—,—,
+D02,Architecture and maintainability,D02-C03,Dead code and documented features without implementation,verified,static review (grep usage),AUD-001-E021,AUD-001-F020,—,—,
+D02,Architecture and maintainability,D02-C04,"State ownership, async error handling, cross-tab coordination",verified,static + browser E2E,AUD-001-E001;AUD-001-E026,AUD-001-F009,—,—,CP1: two-tab evidence corrected
+D02,Architecture and maintainability,D02-C05,Extension seams for backend/provider swap,partial,static review,AUD-001-E001,AUD-001-F020,"Seam quality judged, not exercised",—,
+D03,Parking and money correctness,D03-C01,Per-minute billing inside paid windows; minute boundaries (Amsterdam device TZ),verified,tariff harness,AUD-001-E006;AUD-001-E023,,—,—,CP1: scoped to Amsterdam device TZ; other TZs under D03-C05
+D03,Parking and money correctness,D03-C02,"Cross-midnight, multi-day, week and year boundaries (Amsterdam device TZ)",verified,tariff harness,AUD-001-E006;AUD-001-E023,,—,—,CP1: scoped
+D03,Parking and money correctness,D03-C03,"Europe/Amsterdam DST spring/autumn, incl. paid windows spanning the switch (Amsterdam device TZ)",verified,tariff harness TZ=Europe/Amsterdam,AUD-001-E006;AUD-001-E023,,Autumn repeated hour (02:00–03:00 twice) not tested,—,CP1: T03-22..25 added
+D03,Parking and money correctness,D03-C04,Zone day caps and user daily maximum,verified,tariff harness + static,AUD-001-E006,AUD-001-F007,—,—,
+D03,Parking and money correctness,D03-C05,Device time zone independence,verified,tariff harness 3 TZs + browser,AUD-001-E006;AUD-001-E023;AUD-001-E026,AUD-001-F005,—,—,
+D03,Parking and money correctness,D03-C06,Displayed times (paid until / next paid) correctness,verified,tariff harness + browser,AUD-001-E006;AUD-001-E023;AUD-001-E026,AUD-001-F005,—,—,
+D03,Parking and money correctness,D03-C07,Resident permit matching,verified,real-data harness,AUD-001-E009,AUD-001-F002,—,—,
+D03,Parking and money correctness,D03-C08,Snapshot immutability: active and completed sessions keep their recorded tariff basis after tariff data changes,verified,browser E2E with modified zone data + positive control,AUD-001-E026,,—,—,"CP1: runtime test added (T07-17a–d, 17p); receipt basis split to D03-C13"
+D03,Parking and money correctness,D03-C09,Overlapping windows / invalid tariff data effects on cost,verified,data + tariff harness,AUD-001-E008;AUD-001-E006,AUD-001-F006,—,—,
+D03,Parking and money correctness,D03-C10,Holiday/event/shopping-Sunday tariffs,partial,static review of build script,AUD-001-E001,AUD-001-F004,Special-day rows are skipped at build time (code fact); runtime behaviour with special-day data not executed,Fixture test after remediation,CP1: downgraded verified→partial (no execution)
+D03,Parking and money correctness,D03-C11,"Invalid inputs (NaN, reversed times, amount parsing, rounding)",verified,tariff harness,AUD-001-E006;AUD-001-E023,AUD-001-F023,Dispositions in F023 (parsing defect; rounding and session bound need product decisions),—,CP1: minor results given dispositions
+D03,Parking and money correctness,D03-C12,"Active-session recovery after reload (start time, stored tariff basis, elapsed time, cost)",verified,browser E2E (T07-16a–d),AUD-001-E026,,Chromium only,—,CP1: narrowed to reload recovery; duplicate start/stop split to D03-C14/C15
+D03,Parking and money correctness,D03-C13,Receipt tariff basis line,verified,PDF generation + pdftotext,AUD-001-E007;AUD-001-E030,AUD-001-F021,—,—,CP1: split from D03-C08
+D03,Parking and money correctness,D03-C14,Duplicate start across two tabs of one browser,verified,browser E2E with captured session + clock control,AUD-001-E026,AUD-001-F009,Chromium only,—,CP1: split from D03-C12
+D03,Parking and money correctness,D03-C15,"Duplicate stop on two devices (client logic, simulated backend)",verified,sync harness S8/S8b,AUD-001-E025,,Real service unverified (A03),Live test,CP1: split from D03-C12
+D04,Zones and external data,D04-C01,"RDW snapshot structure, provenance and freshness",verified,data harness,AUD-001-E008,AUD-001-F006,—,—,
+D04,Zones and external data,D04-C02,Zone identity across municipalities,verified,data harness,AUD-001-E008;AUD-001-E009,AUD-001-F002,—,—,
+D04,Zones and external data,D04-C03,Boundary and missing-location behaviour (free vs unknown),verified,harness + browser,AUD-001-E009;AUD-001-E013;AUD-001-E024;AUD-001-E026,AUD-001-F004,Ground truth at kerbside not available,—,CP1: incl. geolocation denial (T07-18)
+D04,Zones and external data,D04-C04,Coverage of municipalities with paid parking,partial,data harness,AUD-001-E008,AUD-001-F004,Completeness of RDW coverage unverifiable offline (A05),Owner/provider confirmation,
+D04,Zones and external data,D04-C05,Overlapping priced polygons,partial,sampled harness,AUD-001-E009;AUD-001-E024,AUD-001-F006,"Sample: 103 of 2,008 sampled points conflict (bbox-centre sample, not exhaustive)",Exhaustive scan in remediation,CP1: count corrected
+D04,Zones and external data,D04-C06,Map tile provider unavailable,verified,browser E2E with all external hosts unresolvable,AUD-001-E026;AUD-001-E027,,Live provider behaviour not exercised,—,CP1: narrowed; geocoding/EV split to D04-C09
+D04,Zones and external data,D04-C07,Provider quota and licence constraints,blocked,external sources,AUD-001-E019,AUD-001-F022,Terms pages unreachable (A05),Owner confirms terms,
+D04,Zones and external data,D04-C08,Savings/insight claims and comparable periods,verified,harness + existing tests,AUD-001-E009;AUD-001-E003,AUD-001-F008,—,—,
+D04,Zones and external data,D04-C09,Address search and EV charge-point layer failure handling,partial,static review,AUD-001-E001,,Search failure and EV layer (needs key) not executed,Execute with mocked provider responses,CP1: split from D04-C06
+D05,Persistence and synchronization,D05-C01,"Local storage schema, corruption and quota",verified,browser E2E,AUD-001-E013;AUD-001-E026,AUD-001-F009,Chromium quota only,—,
+D05,Persistence and synchronization,D05-C02,"Offline writes and retries (client logic, simulated backend)",verified,sync harness (fake backend),AUD-001-E011;AUD-001-E025,AUD-001-F003,Fake backend,Live test on disposable project,
+D05,Persistence and synchronization,D05-C03,"Conflict resolution / ordering (client logic, simulated backend)",verified,sync harness,AUD-001-E011;AUD-001-E025,AUD-001-F003,Simulated latency,—,
+D05,Persistence and synchronization,D05-C04,"Multi-device concurrency (client logic, simulated backend)",verified,sync harness,AUD-001-E011;AUD-001-E025,AUD-001-F003,—,—,
+D05,Persistence and synchronization,D05-C05,"Account switching, logout, guest migration (client logic, simulated backend)",verified,sync harness,AUD-001-E011;AUD-001-E025,AUD-001-F009,—,—,
+D05,Persistence and synchronization,D05-C06,Multi-tab concurrency,verified,browser E2E,AUD-001-E013;AUD-001-E026,AUD-001-F009,—,—,CP1: test now compares tab A's captured session; control T07-11c
+D05,Persistence and synchronization,D05-C07,Deletion propagation and partial-failure recovery,partial,static + harness,AUD-001-E010;AUD-001-E011,AUD-001-F009;AUD-001-F014,Live deletion untested (A03),Live test,
+D05,Persistence and synchronization,D05-C08,Sync against real Supabase,blocked,—,,AUD-001-F003,A03,Provide disposable project,
+D06,Authentication and authorization,D06-C01,Local-only mode credential handling,verified,browser E2E,AUD-001-E013;AUD-001-E026,AUD-001-F015,—,—,
+D06,Authentication and authorization,D06-C02,Supabase session lifecycle and expiry,blocked,static review,AUD-001-E001,,A03,Live test,
+D06,Authentication and authorization,D06-C03,Password reset/recovery redirect with HashRouter,blocked,static review,AUD-001-E001,,A03; hypothesis U1,Live test,
+D06,Authentication and authorization,D06-C04,Account enumeration and password policy,partial,static review,AUD-001-E001,AUD-001-F015,Depends on Supabase settings (A03),Export auth settings,
+D06,Authentication and authorization,D06-C05,Server-side authorization separate from client controls,partial,static review of RLS,AUD-001-E010,,Deployed policies unverified (A03),Live cross-user test,
+D06,Authentication and authorization,D06-C06,Route guards and data access per route,verified,static review,AUD-001-E001,,No server routes; client guards only redirect,—,
+D07,Supabase and database,D07-C01,"Schema, constraints and indexes (repository schema.sql)",verified,static review,AUD-001-E010,AUD-001-F018,—,—,CP1: scope wording made explicit (static/repository)
+D07,Supabase and database,D07-C02,RLS for every table and operation (repository),verified,static review,AUD-001-E010,,Repository version only,—,
+D07,Supabase and database,D07-C03,Cross-user isolation (live),blocked,—,,,A03,Two synthetic users on disposable project,
+D07,Supabase and database,D07-C04,Delete cascade and delete_user function,partial,static review,AUD-001-E010,,Live cascade unverified (A03),Live test,
+D07,Supabase and database,D07-C05,Service-role isolation (no service key client-side),verified,bundle scan + static,AUD-001-E016;AUD-001-E001,,—,—,
+D07,Supabase and database,D07-C06,Grants for anon/authenticated (repository schema.sql),verified,static review,AUD-001-E010,,Repository version,—,CP1: scope wording made explicit (static/repository)
+D07,Supabase and database,D07-C07,Deployed vs repository drift,blocked,—,,,A03,Owner exports deployed schema,
+D07,Supabase and database,D07-C08,Migration management,verified,static review,AUD-001-E010;AUD-001-E014,AUD-001-F017,—,—,
+D08,Application security,D08-C01,Threat model and trust boundaries,verified,static analysis,AUD-001-E001,,—,—,
+D08,Application security,D08-C02,Injection/XSS sinks and unsafe URLs,verified,static review + data,AUD-001-E001;AUD-001-E008,,Rejected R1,—,
+D08,Application security,D08-C03,Client storage exposure,verified,static review,AUD-001-E001;AUD-001-E018,AUD-001-F012,—,—,
+D08,Application security,D08-C04,Secrets in repository/bundle,verified,pattern scan + .gitignore review,AUD-001-E016,,"Pattern scan, not exhaustive",—,
+D08,Application security,D08-C05,Dependency advisories and supply chain,verified,npm audit + lifecycle review,AUD-001-E005;AUD-001-E002,AUD-001-F011;AUD-001-F010,—,—,
+D08,Application security,D08-C06,CSP and security headers,partial,dist inspection,AUD-001-E016,AUD-001-F012,Deployed headers not checked (A07),Owner checks live headers,
+D08,Application security,D08-C07,"Abuse of public keys (anon, OCM)",partial,static review,AUD-001-E001;AUD-001-E010,AUD-001-F022,No live abuse testing (not authorised),—,
+D09,Privacy and retention,D09-C01,Inventory of personal data and purposes (code trace),verified,static trace,AUD-001-E018,AUD-001-F018,—,—,CP1: scope wording made explicit (static/repository)
+D09,Privacy and retention,D09-C02,Third-party sharing,verified,static + network log,AUD-001-E018;AUD-001-E013,AUD-001-F018;AUD-001-F022,—,—,
+D09,Privacy and retention,D09-C03,Retention and minimisation (code and schema),verified,static review,AUD-001-E018,AUD-001-F018,—,—,CP1: scope wording made explicit (static/repository)
+D09,Privacy and retention,D09-C04,Export (access/portability),verified,browser E2E,AUD-001-E013;AUD-001-E026,AUD-001-F014,—,—,
+D09,Privacy and retention,D09-C05,Deletion (local and server),partial,browser E2E + static,AUD-001-E013;AUD-001-E026;AUD-001-E010,AUD-001-F014,Server deletion untested (A03),Live test,
+D09,Privacy and retention,D09-C06,Consent and legal basis,partial,static review,AUD-001-E018,AUD-001-F018,Legal assessment out of scope,Legal review,
+D10,UX and accessibility,D10-C01,Automated WCAG 2.2 A/AA checks (light),verified,axe-core,AUD-001-E015;AUD-001-E026;AUD-001-E029,AUD-001-F013,Automated subset only,—,
+D10,UX and accessibility,D10-C02,Dark mode contrast,verified,axe-core,AUD-001-E015;AUD-001-E029,AUD-001-F013,—,—,
+D10,UX and accessibility,D10-C03,Keyboard focus indicators,partial,Playwright keyboard probe (first 12 Tab stops of Settings),AUD-001-E015;AUD-001-E029,,Only Settings probed; other screens not,Probe all screens,CP1: narrowed and downgraded; journey and reflow/zoom split to D10-C07/C08/C09
+D10,UX and accessibility,D10-C04,Screen reader manual pass,blocked,—,,AUD-001-F013,No screen reader in audit environment,Manual VoiceOver/TalkBack pass,
+D10,UX and accessibility,D10-C05,Reduced motion,verified,Playwright reducedMotion,AUD-001-E015;AUD-001-E029,AUD-001-F013,—,—,
+D10,UX and accessibility,D10-C06,Error/loading/empty states and Dutch copy,partial,browser E2E + static,AUD-001-E013;AUD-001-E001,AUD-001-F001;AUD-001-F019,Not every state rendered,—,
+D10,UX and accessibility,D10-C07,Keyboard-only start and stop of a session,verified,browser E2E (T07-20),AUD-001-E026,,Chromium only,—,CP1: new
+D10,UX and accessibility,D10-C08,Reflow at 320 CSS px on main screens (WCAG 1.4.10),verified,browser E2E (T07-21),AUD-001-E026,,Five screens; Chromium,—,CP1: new
+D10,UX and accessibility,D10-C09,Pinch-zoom not blocked by the viewport meta,verified,static check (T08-zoom),AUD-001-E015;AUD-001-E029,,200 % text-resize not tested,Manual resize test,CP1: split from D10-C03
+D11,PWA and offline behavior,D11-C01,Manifest and installability metadata,verified,dist inspection,AUD-001-E016,,manifest lang 'en' noted,—,
+D11,PWA and offline behavior,D11-C02,Service-worker caching and update configuration (static),verified,dist inspection,AUD-001-E016,,U2 hypothesis unverified,—,CP1: narrowed to configuration; executed transition is D11-C06
+D11,PWA and offline behavior,D11-C03,Offline relaunch and pricing,verified,browser E2E offline,AUD-001-E013;AUD-001-E026,,Chromium only; immediately-after-install case priced via browser HTTP cache (T07-14b),Test iOS Safari,CP1: T07-14a/b separate IDs
+D11,PWA and offline behavior,D11-C04,"Reconnect behaviour of synced data (client logic, simulated backend)",verified,sync harness,AUD-001-E011;AUD-001-E025,AUD-001-F003,—,—,
+D11,PWA and offline behavior,D11-C05,Browser support matrix (Safari/Firefox),blocked,—,,,Only Chromium available,Run on Safari/Firefox,
+D11,PWA and offline behavior,D11-C06,Service-worker version transition during an active session,verified,local switchable server (T11-01a–d),AUD-001-E027,,Renamed lazy chunks (U2) not tested,Test with renamed chunks,CP1: new (was implied by D11-C02)
+D11,PWA and offline behavior,D11-C07,Interrupted session: app reopened offline while a session runs,verified,browser E2E with SW (T07-19),AUD-001-E026,,Chromium only,—,CP1: new
+D12,Native and device behavior,D12-C01,Capacitor configuration and plugins,verified,static review,AUD-001-E012,AUD-001-F010,—,—,
+D12,Native and device behavior,D12-C02,Native build prerequisites,blocked,—,AUD-001-E012,AUD-001-F010,A04,Build on Android Studio/Xcode,
+D12,Native and device behavior,D12-C03,"Permissions, geolocation denial and accuracy on device",blocked,—,,AUD-001-F010,A04,Device test plan,
+D12,Native and device behavior,D12-C04,Notifications/reminders on device,blocked,—,,AUD-001-F010,A04,Device test plan,
+D12,Native and device behavior,D12-C05,Foreground/background limits and drive detection,partial,static review of state machine,AUD-001-E001,,No device; drive detection logic not executed with GPS traces,Replay synthetic traces,
+D12,Native and device behavior,D12-C06,Geolocation permission denied (browser),verified,browser E2E (T07-18),AUD-001-E026,,Native permission flows unverified (A04),Device test,CP1: new
+D13,Performance and scalability,D13-C01,Bundle and asset size,verified,build output,AUD-001-E004,AUD-001-F019,—,—,
+D13,Performance and scalability,D13-C02,"Zone loading under throttling (local, uncompressed vs gzip, 5 runs each)",verified,Playwright CDP throttling,AUD-001-E017;AUD-001-E028,AUD-001-F019,Local servers only; deployed host not measured (A07),—,CP1: repeated measurements
+D13,Performance and scalability,D13-C03,Zone lookup cost,verified,Node timing,AUD-001-E017,,—,—,
+D13,Performance and scalability,D13-C04,Memory,verified,performance.memory,AUD-001-E017,,Chromium; single sample,—,
+D13,Performance and scalability,D13-C05,Sync/query volume growth,partial,static review,AUD-001-E001,,No load test,—,
+D13,Performance and scalability,D13-C06,Deployed-site load performance,blocked,—,,AUD-001-F019,Deployed target not authorised (A07),Owner-authorised measurement,CP1: new
+D14,Testing and engineering quality,D14-C01,Discover and run existing tests,verified,node --test,AUD-001-E003,AUD-001-F016,—,—,
+D14,Testing and engineering quality,D14-C02,Coverage gaps for core logic,verified,static review,AUD-001-E014,AUD-001-F016,—,—,
+D14,Testing and engineering quality,D14-C03,Build reproducibility and runtime compatibility,partial,npm ci + build on Node 22,AUD-001-E002;AUD-001-E004,AUD-001-F016,CI uses Node 24,Build on Node 24,
+D14,Testing and engineering quality,D14-C04,Dependency freshness,verified,npm outdated,AUD-001-E005,AUD-001-F011,—,—,
+D14,Testing and engineering quality,D14-C05,Isolated audit harnesses without app changes,verified,loader-based harnesses,AUD-001-E006;AUD-001-E011;AUD-001-E023;AUD-001-E025;AUD-001-E026,,—,—,
+D14,Testing and engineering quality,D14-C06,"Audit harness reliability: exit codes, assertions vs observations, stable IDs",verified,rerun of all harnesses,AUD-001-E023;AUD-001-E024;AUD-001-E025;AUD-001-E026;AUD-001-E027;AUD-001-E029;AUD-001-E030,,—,—,CP1: new
+D15,Delivery operations and commercial readiness,D15-C01,CI/CD and deployment gating (repository workflow),verified,static review,AUD-001-E014,AUD-001-F016,—,—,CP1: scope wording made explicit (static/repository)
+D15,Delivery operations and commercial readiness,D15-C02,Environments and config management (repository),verified,static review,AUD-001-E014,AUD-001-F017,—,—,CP1: scope wording made explicit (static/repository)
+D15,Delivery operations and commercial readiness,D15-C03,Observability and incident handling,partial,static review,AUD-001-E014,AUD-001-F017,Outside-repo tooling unknown (A07),Owner confirms,
+D15,Delivery operations and commercial readiness,D15-C04,Backup/restore evidence,blocked,—,,AUD-001-F017,A03,Restore test,
+D15,Delivery operations and commercial readiness,D15-C05,Rollback process (as documented in repository),verified,static review,AUD-001-E014,AUD-001-F017,—,—,CP1: scope wording made explicit (static/repository)
+D15,Delivery operations and commercial readiness,D15-C06,Provider dependencies and ownership,partial,static + external,AUD-001-E019,AUD-001-F022,A05,Owner decisions,
+D15,Delivery operations and commercial readiness,D15-C07,Payment provider dependency and commercial readiness,verified,static review,AUD-001-E001,AUD-001-F001,—,Partner decision,

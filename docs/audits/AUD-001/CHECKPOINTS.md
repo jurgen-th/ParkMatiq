@@ -85,3 +85,11 @@ Use templates/PHASE-CHECKPOINT.md. Preserve earlier entries.
 
 - Reran: tariff (3 TZ, exit 1 each: app failures only), zone (exit 1: F002, F008), sync (exit 1: F003/F009), e2e (exit 1: 14/38 app failures, 0 harness errors), a11y (exit 1), receipt (exit 1), SW update (exit 0), perf (observation, exit 0). Logs: evidence/logs/cp1/.
 - Next: registers overlay and reports.
+
+## CP1-C02 — registers — 2026-11-28 (UTC)
+
+- registers_cp1.py overlay applied by build_registers.py: 23 findings (new F023), evidence E023–E031, coverage 114 checks (78 verified / 22 partial / 14 blocked), gate matrix per finding, evidence classes.
+- test-log.csv rebuilt: 301 rows (original 130 + CP1 171).
+- inventory.csv fixed to defined 95-row snapshot.
+- Originals archived: reports/history/.
+- Next: technical report and partner files.

@@ -168,9 +168,13 @@
       "C3 harnesses: exit codes 0/1/2, assert vs observe, stable IDs (tariff, zone, sync, e2e, a11y, receipt)",
       "C2 new runtime checks: reload recovery, snapshot immutability, geolocation denial, keyboard journey, reflow, offline interruption, SW transition",
       "C6 perf repeated 5x U/G",
-      "C6 permit exhaustive count 465 ordered / 147 municipality pairs"
+      "C6 permit exhaustive count 465 ordered / 147 municipality pairs",
+      "Registers overlay registers_cp1.py; 23 findings, 31 evidence, 114 checks",
+      "test-log rebuilt (original + CP1 rows)",
+      "inventory snapshot fixed to 95 rows",
+      "originals archived in reports/history/"
     ],
-    "next": "Write evidence/harnesses/registers_cp1.py overlay; regenerate registers; reports",
+    "next": "Rewrite TECHNICAL-REPORT.md (CP1), partner sources, renders",
     "cp1_logs": "evidence/logs/cp1/"
   }
 }
