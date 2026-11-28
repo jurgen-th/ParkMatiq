@@ -1,0 +1,12 @@
+DOCX paragraphs 79 tables 9 headings 19
+heading styles used ['Heading 1', 'Heading 2', 'Title']
+images 3 with descr 3
+footer PAGE field True
+DOCX finding IDs referenced 22 unknown set() missing set()
+DOCX mentions baseline True True True True
+PPTX slides 14 size 13.333333333333334 x 7.5 layouts ['DEFAULT', 'DARK', 'CONTENT']
+chart on slide 9 COLUMN_CLUSTERED (51) [[4.0, 12.0, 5.0, 1.0]]
+chart on slide 10 BAR_STACKED (58) [[6.0, 4.0, 12.0, 5.0, 6.0, 2.0, 5.0, 5.0, 4.0, 4.0, 4.0, 1.0, 4.0, 4.0, 4.0], [0.0, 1.0, 0.0, 2.0, 1.0, 2.0, 1.0, 2.0, 2.0, 1.0, 0.0, 1.0, 1.0, 1.0, 2.0], [1.0, 0.0, 0.0, 1.0, 1.0, 2.0, 2.0, 0.0, 0.0, 1.0, 1.0, 3.0, 0.0, 0.0, 1.0]]
+slides with notes 14
+PPTX finding IDs referenced 22 unknown set()
+PPTX says 22 findings, 8 block True

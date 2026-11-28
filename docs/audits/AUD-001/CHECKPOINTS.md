@@ -46,3 +46,12 @@ Use templates/PHASE-CHECKPOINT.md. Preserve earlier entries.
 - Findings: unchanged (22).
 - Next exact action: P05 partner DOCX/PPTX with rendering and visual QA.
 - Commit/push: local commit; push blocked (A01).
+
+## P05 — 2026-11-28T10:05Z (UTC)
+
+- Phase and status: P05 complete.
+- Work: partner DOCX (9 pages) and PPTX (14 slides) with editable sources, previews, VISUAL-QA.md, evidence AUD-001-E022.
+- Checks: all pages/slides rendered and inspected, two fix rounds each; PPTX validator passed; ID/count cross-check passed.
+- Unresolved: some slides above ~35 words (IDs); LibreOffice-only rendering.
+- Next exact action: P06 self-check, manifest, handoff.
+- Commit/push: local commit; push blocked (A01).

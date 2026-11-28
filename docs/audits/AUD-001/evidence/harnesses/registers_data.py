@@ -90,6 +90,10 @@ EVIDENCE = [
       fixture="none", steps="List each claim; locate implementing code", expected="claims hold",
       actual="Hold: single money module for session cost, unknown≠free on load failure, fonts self-hosted, HashRouter. Do not hold: features never touch browser APIs (navigator.geolocation in 5 feature files); 'never silently loses a session' (E011, E013); savings vs. meter shown in history (code unused); native geolocation/notification plugins 'installed' but unused",
       artifact="phases/P01.md §2", source="docs/architecture/README.md; docs/product/README.md", conclusion="observed fact", limits="—"),
+ dict(id="E022", title="Partner DOCX/PPTX structural reparse and cross-check", method="executable test", env="python-docx 1.2.0, python-pptx 1.0.2, LibreOffice 24.2.7.2, pdftoppm 24.02, pptx skill validate.py", target="reports/ParkMatiq-AUD-001-Partner-Report.docx, reports/ParkMatiq-AUD-001-Partner-Briefing.pptx",
+      fixture="generated files", steps="python3 reports/source/build_report.py; node reports/source/build_deck.cjs; validate.py; LibreOffice → PDF → pdftoppm; reparse script (see log)", expected="valid, editable files whose IDs/counts match FINDINGS.csv",
+      actual="DOCX: 9 pages, Title/Heading 1/Heading 2 styles, 9 tables, 3 images all with alt text, PAGE field in footer, all 22 finding IDs referenced, no unknown IDs. PPTX: 14 slides 13.33×7.5 in, 2 layouts, native charts (values 4/12/5/1 and per-domain coverage), notes on all 14 slides, validate.py passed",
+      artifact="evidence/logs/E022-office-structure.txt; reports/VISUAL-QA.md; reports/previews/", source="reports/source/*", conclusion="observed fact", limits="Rendering via LibreOffice, not Microsoft Office; Calibri substituted by metric-compatible Carlito"),
 ]
 
 def F(**k): return k
