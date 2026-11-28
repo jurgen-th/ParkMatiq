@@ -1,0 +1,160 @@
+{
+ "metadata": {
+  "source": "RDW Open Data Parkeren (opendata.rdw.nl), all Dutch municipalities",
+  "license": "open data, free to use",
+  "generated": "20260802",
+  "note": "Tarieven indicatief / demo - weekly paid windows per zone; sched null = paid zone with an unresolved tariff"
+ },
+ "features": 3050,
+ "schedules": 629,
+ "geometry_types": {
+  "Polygon": 3012,
+  "MultiPolygon": 38
+ },
+ "unknown_tariff_features": 694,
+ "priced_features": 2356,
+ "municipalities": 135,
+ "municipalities_all_unknown": [
+  "Barneveld",
+  "Bergen op Zoom",
+  "Bloemendaal",
+  "Dronten",
+  "Edam-Volendam",
+  "Enkhuizen",
+  "Gouda",
+  "Haaksbergen",
+  "Harlingen",
+  "Hellendoorn",
+  "Hoogeveen",
+  "IJsselstein",
+  "Lelystad",
+  "Maastricht",
+  "Meerssen",
+  "Muiden",
+  "Schouwen-Duiveland",
+  "Terneuzen",
+  "Valkenburg aan de Geul",
+  "Veldhoven",
+  "Voorne aan Zee"
+ ],
+ "features_with_dayCap": 2356,
+ "invalid_or_overlapping_windows": 12,
+ "invalid_examples": [
+  [
+   "s536",
+   "overlap",
+   1,
+   [
+    540,
+    1200,
+    3.0
+   ],
+   [
+    540,
+    1320,
+    3.0
+   ]
+  ],
+  [
+   "s536",
+   "overlap",
+   2,
+   [
+    540,
+    1200,
+    3.0
+   ],
+   [
+    540,
+    1320,
+    3.0
+   ]
+  ],
+  [
+   "s536",
+   "overlap",
+   3,
+   [
+    540,
+    1200,
+    3.0
+   ],
+   [
+    540,
+    1320,
+    3.0
+   ]
+  ],
+  [
+   "s536",
+   "overlap",
+   4,
+   [
+    540,
+    1200,
+    3.0
+   ],
+   [
+    540,
+    1320,
+    3.0
+   ]
+  ],
+  [
+   "s536",
+   "overlap",
+   5,
+   [
+    540,
+    1200,
+    3.0
+   ],
+   [
+    540,
+    1320,
+    3.0
+   ]
+  ]
+ ],
+ "rate_min_max": [
+  0.04,
+  9.5
+ ],
+ "rates_with_more_than_2_decimals": 0,
+ "areaids_total": 1930,
+ "areaids_reused_across_municipalities": 70,
+ "most_reused_examples": [
+  [
+   "B",
+   10
+  ],
+  [
+   "CENTRUM",
+   10
+  ],
+  [
+   "2",
+   8
+  ],
+  [
+   "1",
+   7
+  ],
+  [
+   "3",
+   7
+  ]
+ ],
+ "desc_with_lt_or_amp": 15,
+ "desc_with_script_like": 0,
+ "open_rings": 0,
+ "rings_lt_4_points": 0,
+ "bbox": [
+  2.790026,
+  50.768311,
+  7.043795,
+  53.328392
+ ],
+ "coords_outside_NL_box": 44,
+ "holes_features": 255
+}

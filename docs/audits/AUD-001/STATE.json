@@ -9,7 +9,7 @@
   "setup_date": "2026-11-28",
   "last_updated": "2026-11-28",
   "current_phase": "P01",
-  "current_task": "Product/architecture map, data-flow and threat model; expand COVERAGE.csv",
+  "current_task": "P01 docs + coverage expansion; early P03 harness runs E006/E008/E009/E011 already logged",
   "phases": {
     "P00": "complete",
     "P01": "in_progress",
@@ -24,7 +24,8 @@
     "P00: remote/branch/baseline verified; 0 application files differ from baseline",
     "P00: inventory of 95 tracked files (evidence/inventory.csv)",
     "P00: npm ci, existing tests (8/8), build, npm audit executed and logged",
-    "P00: ACCESS.md updated; test plan T01-T10 in phases/P00.md"
+    "P00: ACCESS.md updated; test plan T01-T10 in phases/P00.md",
+    "Early validation: tariff harness E006 (3 TZs), zone data E008, zone/permit/insights E009, sync harness E011 executed and logged (results to be registered in P02/P03)"
   ],
   "next_actions": [
     "P01: write phases/P01.md with architecture/data-flow/threat model",
@@ -62,7 +63,11 @@
     "npm run build",
     "npm audit --json",
     "npm outdated",
-    "python3 -I docs/audits/AUD-001/evidence/harnesses/make_inventory.py"
+    "python3 -I docs/audits/AUD-001/evidence/harnesses/make_inventory.py",
+    "TZ={Europe/Amsterdam,UTC,America/New_York} node --import ./docs/audits/AUD-001/evidence/harnesses/register.mjs docs/audits/AUD-001/evidence/harnesses/tariff_cases.mjs",
+    "python3 -I docs/audits/AUD-001/evidence/harnesses/zone_data_check.py src/data/nl-parking-zones.geojson",
+    "TZ=Europe/Amsterdam node --import ./docs/audits/AUD-001/evidence/harnesses/register.mjs docs/audits/AUD-001/evidence/harnesses/zone_cases.mjs",
+    "AUDIT_FAKE_SUPABASE=1 TZ=Europe/Amsterdam node --import ./docs/audits/AUD-001/evidence/harnesses/register.mjs docs/audits/AUD-001/evidence/harnesses/sync_cases.mjs"
   ],
   "independent_review": "pending",
   "remediation_approval": "not_requested",
@@ -73,6 +78,12 @@
     "E002": "environment+npm ci",
     "E003": "existing periods tests",
     "E004": "build",
-    "E005": "npm audit/outdated"
+    "E005": "npm audit/outdated",
+    "E006": "tariff cases",
+    "E007": "reserved: receipt text",
+    "E008": "zone data structure",
+    "E009": "zone/permit/insights cases",
+    "E010": "reserved",
+    "E011": "sync cases"
   }
 }

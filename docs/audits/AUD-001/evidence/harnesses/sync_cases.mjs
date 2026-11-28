@@ -1,0 +1,100 @@
+// T06: local-first sync scenarios against baseline storage/sync/session modules.
+// AUDIT_FAKE_SUPABASE=1 TZ=Europe/Amsterdam node --import ./docs/audits/AUD-001/evidence/harnesses/register.mjs \
+//   docs/audits/AUD-001/evidence/harnesses/sync_cases.mjs
+// Synthetic users/plates only. No network: fake-supabase.mjs is in-memory.
+class MemStorage { constructor() { this.m = new Map() } getItem(k) { return this.m.has(k) ? this.m.get(k) : null } setItem(k, v) { this.m.set(k, String(v)) } removeItem(k) { this.m.delete(k) } }
+globalThis.window = globalThis
+const devices = { A: new MemStorage(), B: new MemStorage() }
+globalThis.localStorage = devices.A
+const fake = await import('./fake-supabase.mjs')
+const storage = await import('../../../../../src/services/storage/index.js')
+const sync = await import('../../../../../src/services/backend/sync.js')
+const { startSession } = await import('../../../../../src/features/parking-session/startSession.js')
+const { stopSession } = await import('../../../../../src/features/parking-session/stopSession.js')
+const settle = () => new Promise(r => setTimeout(r, 60))
+const USER = { user: { id: '00000000-0000-4000-8000-000000000001', email: 'driver1@example.invalid' } }
+const T = { tariff: 'paid', rate: 3, windows: [[1, 540, 1080, 3]], zoneDesc: 'Testzone', zoneId: 'T1', zoneDayCap: null }
+const results = []
+const rec = (id, desc, expected, actual) => results.push({ id, desc, expected, actual, pass: JSON.stringify(expected) === JSON.stringify(actual) })
+function fresh() {
+  fake.server.profiles.clear(); fake.server.sessions.clear(); fake.net.online = true; fake.net.latency = () => 0
+  devices.A = new MemStorage(); devices.B = new MemStorage(); globalThis.localStorage = devices.A
+  fake.auth.current = USER
+  storage.saveProfile({ name: 'Test Driver', plate: 'XX999X' }); storage.saveSettings({ onboardingDone: true })
+}
+async function signedInSetup() { fresh(); await sync.pushAll(); await settle() }
+
+// S1 stop while offline, reopen online → stopped session must not come back
+await signedInSetup()
+startSession({ plate: 'XX999X', purpose: 'personal', pos: [52.0, 4.0], t: T }); await settle()
+fake.net.online = false
+const done = stopSession(); await settle()
+fake.net.online = true
+await sync.pullAll({ adopt: true }); await settle()   // what App.jsx runs on next start
+rec('T06-S1', 'Offline stop then app restart online: active session after pull', null, storage.getActiveSession() ? 'resurrected' : null)
+rec('T06-S1b', 'Offline stop then restart: completed session kept in history', 1, storage.getSessions().filter(s => s.id === done.id).length)
+
+// S2 start while offline, reopen online → running session must survive
+await signedInSetup()
+fake.net.online = false
+startSession({ plate: 'XX999X', purpose: 'personal', pos: [52.0, 4.0], t: T }); await settle()
+fake.net.online = true
+await sync.pullAll({ adopt: true }); await settle()
+rec('T06-S2', 'Offline start then app restart online: running session still present', 'present', storage.getActiveSession() ? 'present' : 'deleted')
+
+// S3 settings edited offline (permit zone added), reopen online
+await signedInSetup()
+fake.net.online = false
+storage.saveSettings({ permitZones: [{ areaid: 'P1', desc: 'Vergunning Testwijk', municipality: 'Testgemeente' }] }); await settle()
+fake.net.online = true
+await sync.pullAll({ adopt: true }); await settle()
+rec('T06-S3', 'Offline settings change survives next pull', 1, storage.getSettings().permitZones.length)
+
+// S4 logout while a completed session is unsynced
+await signedInSetup()
+startSession({ plate: 'XX999X', purpose: 'personal', pos: [52.0, 4.0], t: T }); await settle()
+fake.net.online = false
+const s4 = stopSession(); await settle()
+await sync.logout(); storage.clearAllData()           // Settings › Uitloggen while offline
+fake.net.online = true; fake.auth.current = USER
+await sync.pullAll({ adopt: false }); await settle()
+rec('T06-S4', 'Unsynced session after offline logout + re-login', 'kept', storage.getSessions().some(s => s.id === s4.id) ? 'kept' : 'lost')
+
+// S5 out-of-order delivery: slow "set active" lands after fast "clear active"
+await signedInSetup()
+fake.net.latency = (tbl, row) => (tbl === 'profiles' && row.active_session ? 150 : 5)
+startSession({ plate: 'XX999X', purpose: 'personal', pos: [52.0, 4.0], t: T })
+await new Promise(r => setTimeout(r, 20)); stopSession()
+await new Promise(r => setTimeout(r, 300)); fake.net.latency = () => 0
+rec('T06-S5', 'Quick start→stop with variable latency: server active_session', null, fake.server.profiles.get(USER.user.id)?.active_session ? 'stale session' : null)
+
+// S6 positive control: account switch clears previous owner's local data
+await signedInSetup()
+startSession({ plate: 'XX999X', purpose: 'personal', pos: [52.0, 4.0], t: T }); stopSession(); await settle()
+fake.auth.current = { user: { id: '00000000-0000-4000-8000-000000000002', email: 'driver2@example.invalid' } }
+await sync.pullAll({ adopt: false }); await settle()
+rec('T06-S6', 'Second account signs in on same device: previous sessions visible locally', 0, storage.getSessions().length)
+rec('T06-S6b', 'Second account: previous account rows pushed into new account', 0, [...fake.server.sessions.keys()].filter(k => k.startsWith('00000000-0000-4000-8000-000000000002')).length)
+
+// S7 positive control: guest data declined at login is not uploaded
+fresh(); fake.auth.current = null
+startSession({ plate: 'XX999X', purpose: 'personal', pos: [52.0, 4.0], t: T }); stopSession(); await settle()
+fake.auth.current = USER
+await sync.pullAll({ adopt: false }); await settle()
+rec('T06-S7', 'Guest history declined at login: server sessions for account', 0, fake.server.sessions.size)
+
+// S8 two devices stop the same session → one record, last writer wins
+await signedInSetup()
+startSession({ plate: 'XX999X', purpose: 'personal', pos: [52.0, 4.0], t: T }); await settle()
+globalThis.localStorage = devices.B; storage.saveProfile({ name: 'Test Driver', plate: 'XX999X' })
+await sync.pullAll({ adopt: true }); await settle()
+const activeOnB = !!storage.getActiveSession()
+globalThis.localStorage = devices.A; stopSession(); await settle()
+globalThis.localStorage = devices.B; await new Promise(r => setTimeout(r, 1100)); stopSession(); await settle()
+const rows = [...fake.server.sessions.values()]
+rec('T06-S8', 'Device B sees running session after pull (positive control)', true, activeOnB)
+rec('T06-S8b', 'Both devices stop: server keeps one row per session id', 1, rows.length)
+
+let failed = 0
+for (const r of results) { if (!r.pass) failed++; console.log(JSON.stringify(r)) }
+console.log(JSON.stringify({ summary: true, cases: results.length, failed }))

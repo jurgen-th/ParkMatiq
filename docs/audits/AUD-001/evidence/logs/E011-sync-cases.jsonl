@@ -1,0 +1,21 @@
+[sync] actieve sessie opslaan mislukt: TypeError: fetch failed (audit: offline)
+[sync] sessie opslaan mislukt: TypeError: fetch failed (audit: offline)
+[sync] instellingen opslaan mislukt: TypeError: fetch failed (audit: offline)
+[sync] actieve sessie opslaan mislukt: TypeError: fetch failed (audit: offline)
+[sync] instellingen opslaan mislukt: TypeError: fetch failed (audit: offline)
+[sync] actieve sessie opslaan mislukt: TypeError: fetch failed (audit: offline)
+[sync] sessie opslaan mislukt: TypeError: fetch failed (audit: offline)
+[sync] profiel opslaan mislukt: RLS violation
+[sync] instellingen opslaan mislukt: RLS violation
+{"id":"T06-S1","desc":"Offline stop then app restart online: active session after pull","expected":null,"actual":"resurrected","pass":false}
+{"id":"T06-S1b","desc":"Offline stop then restart: completed session kept in history","expected":1,"actual":1,"pass":true}
+{"id":"T06-S2","desc":"Offline start then app restart online: running session still present","expected":"present","actual":"deleted","pass":false}
+{"id":"T06-S3","desc":"Offline settings change survives next pull","expected":1,"actual":0,"pass":false}
+{"id":"T06-S4","desc":"Unsynced session after offline logout + re-login","expected":"kept","actual":"lost","pass":false}
+{"id":"T06-S5","desc":"Quick start→stop with variable latency: server active_session","expected":null,"actual":"stale session","pass":false}
+{"id":"T06-S6","desc":"Second account signs in on same device: previous sessions visible locally","expected":0,"actual":0,"pass":true}
+{"id":"T06-S6b","desc":"Second account: previous account rows pushed into new account","expected":0,"actual":0,"pass":true}
+{"id":"T06-S7","desc":"Guest history declined at login: server sessions for account","expected":0,"actual":0,"pass":true}
+{"id":"T06-S8","desc":"Device B sees running session after pull (positive control)","expected":true,"actual":true,"pass":true}
+{"id":"T06-S8b","desc":"Both devices stop: server keeps one row per session id","expected":1,"actual":1,"pass":true}
+{"summary":true,"cases":11,"failed":5}
