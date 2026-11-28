@@ -1,0 +1,49 @@
+{
+  "audit_id": "AUD-001",
+  "schema_version": 1,
+  "status": "prepared",
+  "repository": "https://github.com/jurgen-th/ParkMatiq",
+  "branch": "audit/AUD-001-framework",
+  "baseline_commit": "c49bdea6589d56bb5939662ae4930303526c5da9",
+  "baseline_branch": "main",
+  "setup_date": "2026-11-28",
+  "last_updated": "2026-11-28",
+  "current_phase": "P00",
+  "current_task": "Verify checkout, instructions, baseline, access and safe local test plan",
+  "phases": {
+    "P00": "not_started",
+    "P01": "not_started",
+    "P02": "not_started",
+    "P03": "not_started",
+    "P04": "not_started",
+    "P05": "not_started",
+    "P06": "not_started"
+  },
+  "completed_actions": [
+    "Repository conventions inspected; audit framework prepared"
+  ],
+  "next_actions": [
+    "Read framework and verify P00 prerequisites",
+    "Record inventory, exact test plan and access gaps",
+    "Checkpoint P00 before proceeding"
+  ],
+  "blockers": [
+    "Execution prerequisites unverified; see ACCESS.md"
+  ],
+  "next_finding_number": 1,
+  "next_evidence_number": 1,
+  "artifact_paths": [
+    "README.md",
+    "SCOPE.md",
+    "METHOD.md",
+    "COVERAGE.csv",
+    "ACCESS.md",
+    "DELIVERABLES.md",
+    "CHECKPOINTS.md",
+    "REVIEW-CHECKLIST.md"
+  ],
+  "audit_commands_run": [],
+  "independent_review": "pending",
+  "remediation_approval": "not_requested",
+  "merge_approval": "not_requested"
+}

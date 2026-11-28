@@ -1,0 +1,16 @@
+domain_id,domain,check_id,check_description,status,method,evidence_ids,finding_ids,limitations,next_action
+D01,Product and user journeys,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D02,Architecture and maintainability,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D03,Parking and money correctness,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D04,Zones and external data,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D05,Persistence and synchronization,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D06,Authentication and authorization,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D07,Supabase and database,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D08,Application security,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D09,Privacy and retention,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D10,UX and accessibility,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D11,PWA and offline behavior,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D12,Native and device behavior,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D13,Performance and scalability,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D14,Testing and engineering quality,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
+D15,Delivery operations and commercial readiness,,Expand SCOPE.md requirements into individual checks,not_started,,,,,Plan in P00-P01
