@@ -55,3 +55,12 @@ Use templates/PHASE-CHECKPOINT.md. Preserve earlier entries.
 - Unresolved: some slides above ~35 words (IDs); LibreOffice-only rendering.
 - Next exact action: P06 self-check, manifest, handoff.
 - Commit/push: local commit; push blocked (A01).
+
+## P06 — 2026-11-28T10:15Z (UTC)
+
+- Phase and status: P06 complete; audit complete with limitations (not fully verified).
+- Checks: register cross-check, 0 broken links, secret/PII scan clean, final diff audit-only, MANIFEST.csv hashes.
+- Unresolved: A01 push 403, A03, A04, A05, A07.
+- Changed files: docs/audits/AUD-001/** only.
+- Next exact action: owner restores push access and pushes; independent review per reports/HANDOFF.md.
+- Commit/push: final local commit; push attempted (see below).
