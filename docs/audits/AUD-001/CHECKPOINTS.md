@@ -102,3 +102,12 @@ Use templates/PHASE-CHECKPOINT.md. Preserve earlier entries.
 - Changed files: docs/audits/AUD-001/** only; application files identical to baseline c49bdea.
 - Commit/push: final CP1 commit pushed to origin/audit/AUD-001-framework; remote ref verified with `git ls-remote` immediately after push (hash reported in the session's final response; equals `git log -1` on the branch).
 - Next exact action: independent re-review.
+
+## FC — final cleanup — 2026-11-28 (UTC)
+
+- Start: HEAD = origin = reviewed commit 681a3d818ba4a06bcd1624c6693926595d63b357; tree clean; no AGENTS.md/CLAUDE.md.
+- Work: acceptance-criteria split (F005, F012; narrow qualification F003, F006, F009, F010, F011, F013, F017, F018); historical vs CP1 exit codes (12 findings, 4 evidence summaries); F017/F018 confidence wording; TECHNICAL-REPORT §6/§9; DOCX regenerated (PPTX unchanged); response/handoff/checklist/state updated.
+- Checks: no application tests rerun (not required); office_check exit 0 (evidence/logs/fc/); FINDINGS.csv and COVERAGE.csv unchanged.
+- Changed files: docs/audits/AUD-001/** only; application files identical to baseline c49bdea.
+- Commit/push: FC commit pushed to origin/audit/AUD-001-framework and verified with git ls-remote (hash in session final response).
+- Next exact action: independent final review.

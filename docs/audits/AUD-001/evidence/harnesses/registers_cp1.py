@@ -291,3 +291,100 @@ for k, desc in {"D07-C01": "Schema, constraints and indexes (repository schema.s
                 "D09-C03": "Retention and minimisation (code and schema)"}.items():
     COV_UPDATE.setdefault(k, {})["desc"] = desc
     COV_UPDATE[k].setdefault("note", "CP1: scope wording made explicit (static/repository)")
+
+# ════════════════════════════════════════════════════════════════════════════
+# Final cleanup FC (2026-11-28, after independent review of 681a3d8)
+# 1. Acceptance criteria: target assertions vs no-new-regression controls.
+# 2. Reproduction exit codes: historical (original run) vs CP1 (recorded).
+# 3. F017/F018 confidence wording.
+# ════════════════════════════════════════════════════════════════════════════
+BASELINE_LOGS = "evidence/logs/cp1/ at commit 681a3d8 (E023–E030)"
+def NNR(suites, affected, others):
+    """No-new-regression rule against the recorded CP1 baseline (does not suppress failures)."""
+    return (f"No new failures relative to the recorded baseline ({BASELINE_LOGS}) in {suites}: every assertion that passed in the baseline must still pass; "
+            f"assertions affected by this change ({affected}) must match their new expected values; assertions already failing in the baseline because of other "
+            f"unresolved findings ({others}) may still fail and do not block acceptance of this isolated fix, but must not change in an unexplained way. "
+            "The suites keep their nonzero exit status while those other findings remain open; known failures are not suppressed or weakened.")
+
+E026_OTHERS = "T07-05 F001, T07-06/T07-07 F014, T07-08 F015, T07-11/T07-13 F009, T08-axe:* F013"
+E023_OTHERS = "T03-12 F006, T03-18/T03-26/T03-20 F023"
+
+CP1["F005"]["accept"] = A(
+  "Paid windows are evaluated in Europe/Amsterdam regardless of the device time zone, and times shown to the driver are Dutch times.",
+  "tariff_cases.mjs under TZ=UTC, TZ=America/New_York and TZ=Europe/Amsterdam (control); e2e.cjs with a UTC browser context (T07-10@UTC); a Dutch-displayed-time check to be added to e2e.cjs (not part of the audit's executed tests).",
+  "Target assertions (must pass after remediation): (A) in each of UTC, America/New_York and Europe/Amsterdam all 17 TZ-category assertions — T03-01 €1.50, T03-02 €1.50, T03-03 €0.05, T03-04 €10, T03-05 €27, T03-06 €2.00, T03-07 €2, T03-08 €23, T03-09 €25, T03-13 0, T03-14 €3, T03-15 €1.50, T03-21 Tue 01:00 CET, T03-22 €2, T03-23 €4, T03-24 04:00 CEST, T03-25 01:00 CET; "
+  "(B) e2e T07-10@UTC: at Mon 23:15 Amsterdam the Zone 10 hint contains 'Gratis'. Separate acceptance check (C) Dutch displayed time: in the UTC browser context at Mon 23:15 Amsterdam the hint reads '… tarief vanaf di 09:00' and an active session started at 10:00 Amsterdam shows 'Gestart om 10:00' (Dutch time, not device time).",
+  "Negative control: recorded baseline E023 — UTC 8/17 and America/New_York 5/17 TZ-category assertions, T07-10@UTC fails (E026). Positive control: Europe/Amsterdam stays 17/17 and T07-10@Europe/Amsterdam passes.",
+  NNR("tariff_cases.mjs (all three TZ runs) and e2e.cjs", "T03-01…T03-25 TZ category in UTC/New_York and T07-10@UTC, expected to change from fail to pass", E023_OTHERS + "; " + E026_OTHERS)
+  + " OVERLAP, PARSE, LONG, ROUNDING, accessibility, sync and receipt defects are not part of this fix's pass criteria.",
+  "Spot check on one physical phone set to a foreign time zone (manual).",
+  "Whether displayed times should be labelled 'NL-tijd' when the device is elsewhere.")
+
+CP1["F012"]["accept"] = A(
+  "A restrictive Content-Security-Policy is delivered, blocks disallowed content, and causes no violations during legitimate use.",
+  "Built dist/ served locally; e2e.cjs instrumented to record `securitypolicyviolation` events per page; a separate negative-control test page; an owner-run read-only check of the deployed host (A07); a backend-enabled build against a disposable Supabase project and a keyed OCM build (A03, A05) for integrations E026 does not exercise.",
+  "Target assertions: (1) policy check — index.html meta or response header equals the agreed policy text; (2) negative controls — an injected inline script does not execute and a fetch to a non-allowed origin is refused, each producing a `securitypolicyviolation` event recorded on the negative-control page only; "
+  "(3) legitimate use — zero unexpected violations across the e2e.cjs journeys T07-01…T07-04 (incl. receipt PDF download), T07-09, T07-14a/b and T07-19 (service worker, offline), T07-16, T07-17, T07-20, and sw_update.cjs T11-01; (4) integrations not exercised by E026 — Supabase auth/sync, Nominatim address search, Open Charge Map layer and live CARTO tiles each used once with zero violations (separate verification; not yet performed).",
+  "Intentional violations from the negative controls are counted separately and are excluded from (3); any violation during (3) or (4) fails. Negative control: recorded baseline has no policy (E016).",
+  NNR("e2e.cjs and sw_update.cjs", "none expected; CSP must not change functional results", E026_OTHERS),
+  "Owner verifies deployed headers (A07); integrations in (4) need A03/A05 access.",
+  "Allowed provider origins.")
+
+# Narrow corrections of other regression clauses that referenced a known-failing suite unqualified
+CP1["F003"]["accept"]["regression"] = "Positive controls S6/S7/S8/S8b. " + NNR("sync_cases.mjs and e2e.cjs", "S1, S2, S3, S5 expected to change from fail to pass", "S4 F009; " + E026_OTHERS)
+CP1["F006"]["accept"]["regression"] = NNR("zone_cases.mjs, tariff_cases.mjs and e2e.cjs", "T03-12 (to pass) and the overlap/test-zone observations", "T05-01 F002, T10-ins F008, T03-18/T03-26/T03-20 F023; " + E026_OTHERS)
+CP1["F009"]["accept"]["regression"] = "T07-12 corrupted storage still tolerated. " + NNR("e2e.cjs and sync_cases.mjs", "T07-11, T07-13, S4 expected to change from fail to pass", "S1/S2/S3/S5 F003; T07-05 F001, T07-06/T07-07 F014, T07-08 F015, T08-axe:* F013")
+CP1["F010"]["accept"]["regression"] = NNR("e2e.cjs (web build)", "none expected", E026_OTHERS)
+CP1["F013"]["accept"]["regression"] = NNR("e2e.cjs and a11y.cjs", "T08-axe:*, T08-contrast:*, T08-motion expected to change from fail to pass", "T07-05 F001, T07-06/T07-07 F014, T07-08 F015, T07-10@UTC F005, T07-11/T07-13 F009")
+CP1["F017"]["accept"]["regression"] = NNR("e2e.cjs run against staging", "none expected", E026_OTHERS + ", T07-10@UTC F005")
+CP1["F018"]["accept"]["regression"] = "Export/deletion checks T07-06 and T07-07 (F014): " + NNR("e2e.cjs", "T07-06/T07-07 only if F014 is fixed in the same change", "T07-05 F001, T07-08 F015, T07-10@UTC F005, T07-11/T07-13 F009, T08-axe:* F013")
+CP1["F011"]["accept"]["assertions"] = CP1["F011"]["accept"]["assertions"].replace("(3) after upgrades E026 journeys and tariff/zone harness results are unchanged (same pass/fail set)", "(3) after upgrades, tariff, zone, sync and e2e harness per-assertion results equal the recorded baseline (same pass/fail set; no new failures, known failures linked to other findings may remain)")
+
+# ── Reproduction sections: historical (original run) vs CP1 (recorded) ──────
+HIST = "Historical (original run, before CP1): the original harness had no non-zero exit path for assertion failures"
+REPRO = {
+ "F001": ("Original run (E013/E007): built and previewed locally; e2e.cjs journey guest → onboarding → start → stop → Download bewijs; receipt text in E007-receipt-synthetic.txt. Exit status not recorded in the original log; the original e2e.cjs exited non-zero only on a fatal exception.",
+          f"CP1 (E026): node {H}/e2e.cjs … → T07-05 fails (statement absent); recorded run exit 1 (application assertion failures; 0 harness errors)."),
+ "F002": (f"{HIST}; E009 recorded municipalityPairsWrong=48 from one sampled comparison per reused area id (count superseded by E024). Exit status not recorded in the E009 log.",
+          f"CP1 (E024): TZ=Europe/Amsterdam {REG} {H}/zone_cases.mjs → T05-01 expected 0, actual 465 (147 municipality pairs); recorded exit 1."),
+ "F003": (f"{HIST}; E011 recorded S1 'resurrected', S2 'deleted', S3 0, S5 'stale session'. Exit status not recorded in the E011 log.",
+          f"CP1 (E025): AUDIT_FAKE_SUPABASE=1 TZ=Europe/Amsterdam {REG} {H}/sync_cases.mjs → S1, S2, S3, S5 fail (S4 → F009); recorded exit 1."),
+ "F005": (f"{HIST}; E006 log records exit 0 for each of the three TZ runs while reporting 4/10/12 failed cases; e2e.cjs T07-10 in E013 (exit not recorded).",
+          f"CP1 (E023, E026): for tz in Europe/Amsterdam UTC America/New_York: TZ=$tz {REG} {H}/tariff_cases.mjs → recorded exit 1 in each TZ (TZ category 17/17, 8/17, 5/17; other categories fail for F006/F023); e2e.cjs T07-10@UTC fails, run exit 1."),
+ "F006": ("Original run (E006, E008): zone_data_check.py reported overlapping windows; tariff T03-12 €12 vs €6 (E006 log records exit 0 — pre-CP1 harness).",
+          f"CP1 (E023, E024): tariff_cases.mjs T03-12 fails in every TZ run (recorded exit 1); zone_cases.mjs overlap sample 103/2,008 (observation)."),
+ "F008": (f"{HIST}; E009 recorded T10-ins total −40.8 (exit not recorded).", f"CP1 (E024): zone_cases.mjs T10-ins fails (−€40,80); recorded exit 1."),
+ "F009": (f"{HIST}; E011 S4 'lost'; E013 T07-11 (compared against the clock-install time — superseded) and T07-13. Exit status not recorded in those logs.",
+          f"CP1 (E025, E026): sync_cases.mjs S4 fails (recorded exit 1); e2e.cjs T07-11 (tab A's captured session replaced; control T07-11c passes) and T07-13 fail (recorded exit 1)."),
+ "F013": ("Original run (E013, E015): axe and a11y observations; exit status not recorded.", f"CP1 (E026, E029): e2e.cjs T08-axe:* and a11y.cjs T08-contrast:*/T08-motion fail; recorded exit 1 for both."),
+ "F014": ("Original run (E013): T07-06, T07-07 observations; exit status not recorded.", "CP1 (E026): e2e.cjs T07-06 and T07-07 fail; recorded exit 1."),
+ "F015": ("Original run (E013): T07-08 observation; exit status not recorded.", "CP1 (E026): e2e.cjs T07-08 fails; recorded exit 1."),
+ "F019": ("Original run (E017): single measurement 22.3 s in e2e.cjs T09-02 (observation).", f"CP1 (E028): node {H}/perf.cjs <logdir> 5 → observation only, recorded exit 0 (no assertions)."),
+ "F021": ("Original run (E013 T07-15, E007): tariff line '€0,00/uur'; exit status not recorded.", f"CP1 (E030): node {H}/e2e_receipt_evening.cjs → T07-15 fails; recorded exit 1."),
+}
+for k, (hist, cp1) in REPRO.items():
+    CP1[k]["repro_fc"] = f"{hist} {cp1} Exit-code convention (CP1): 0 = all assertions pass, 1 = application assertion failure, 2 = harness error."
+
+# ── F017 / F018 confidence wording ────────────────────────────────────────────
+CP1["F017"]["confidence_note"] = ("Confidence 'probable' (unchanged). Established by repository inspection: no monitoring/error-reporting SDK, no migration tooling (schema pasted manually), "
+  "no staging configuration, no backup or restore documentation, deploy on every push to main (E014). Unverified, outside the repository: Supabase dashboard backups and point-in-time "
+  "recovery, monitoring configured in hosted services, GitHub environment protections and any team runbooks (A03, A07). Missing repository documentation does not prove these do not exist. "
+  "Evidence class 'static' describes the method, not the certainty of every part of the finding.")
+CP1["F018"]["confidence_note"] = ("Confidence 'probable' (unchanged). Established by repository inspection: every session stores full-precision coordinates, plate and times locally and in "
+  "`sessions.data`; no retention or deletion-by-age logic exists in the client code or schema; e-mail is duplicated in `profiles`; the in-app privacy text is self-described as not legally "
+  "reviewed (E018, E010). Unverified, outside the repository: any server-side retention job or policy in the hosted project, the actual hosting region and processor agreement (A03, A05). "
+  "Unresolved: legal assessment of retention, notice and legal basis. 'Kept indefinitely' in the title refers to the absence of retention logic in the repository, not to observed server behaviour. "
+  "Evidence class 'static' describes the method, not the certainty of every part of the finding.")
+CP1["F017"]["cp1"] = CP1["F017"].get("cp1", "") + " FC: confidence note separates repository facts from unverified outside arrangements."
+CP1["F018"]["cp1"] = CP1["F018"].get("cp1", "") + " FC: confidence note separates repository facts, unverified hosting/retention arrangements and unresolved legal questions."
+for k in ("F005", "F012"): CP1[k]["cp1"] = CP1[k].get("cp1", "") + " FC: acceptance split into target assertions and no-new-regression controls against the recorded baseline."
+for k in ("F003", "F006", "F009", "F010", "F011", "F013"): CP1[k]["cp1"] = CP1[k].get("cp1", "") + " FC: regression clause qualified (no new failures vs recorded baseline)."
+for k in REPRO: CP1[k]["cp1"] = CP1[k].get("cp1", "") + " FC: reproduction separates historical (original) and CP1 exit status."
+
+# ── Evidence summaries: historical exit-status notes (logs unchanged) ─────────
+EVIDENCE_EXIT_NOTES = {
+ "E006": "FC note: this original harness had no non-zero exit path for assertion failures; the log records exit 0 for each TZ run despite failed cases. Superseded for exit status by E023 (exit 1 in each TZ).",
+ "E009": "FC note: original harness without failure exit path; exit status not recorded in the log. Superseded by E024 (exit 1).",
+ "E011": "FC note: original harness without failure exit path; exit status not recorded in the log. Superseded by E025 (exit 1).",
+ "E013": "FC note: original e2e.cjs exited non-zero only on a fatal exception; exit status not recorded in the log. Superseded by E026 (exit 1; 0 harness errors).",
+}

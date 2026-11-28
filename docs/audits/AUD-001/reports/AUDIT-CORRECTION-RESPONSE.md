@@ -101,3 +101,23 @@ CHECKPOINTS.md, HANDOFF.md, REVIEW-CHECKLIST.md (CP1 self-check), `phases/CP1.md
 last and checked against committed bytes). Diff limited to `docs/audits/AUD-001/`; application files
 identical to baseline; commits pushed to `audit/AUD-001-framework` and the remote ref verified (see
 CHECKPOINTS.md CP1 final entry). Remediation and merge approval remain pending.
+
+---
+
+## Final cleanup FC — 2026-11-28 (UTC), after review of `681a3d818ba4a06bcd1624c6693926595d63b357`
+
+Scope: two documentation/acceptance-criteria items only. No application tests rerun; existing evidence used.
+No counts, severities, confidences, coverage totals, gates or product decisions changed
+(FINDINGS.csv and COVERAGE.csv byte-unchanged).
+
+| Request | Correction | Changed paths | Existing evidence | Remaining limitation |
+| --- | --- | --- | --- | --- |
+| F005 acceptance depended on "E026 journeys pass" | Rewritten: target assertions (A) the 17 TZ-category assertions listed with expected values in each of UTC, America/New_York and Europe/Amsterdam, (B) T07-10@UTC; separate acceptance check (C) Dutch displayed time ('tarief vanaf di 09:00', 'Gestart om 10:00' in a UTC context — to be added, not executed); regression = no new failures vs recorded CP1 baseline, affected assertions named, failures linked to F006/F023 (tariff) and F001/F014/F015/F009/F013 (e2e) may remain; suites keep exit 1; unrelated overlap/parsing/long-session/accessibility/sync/receipt defects excluded | `evidence/harnesses/registers_cp1.py` (FC block), `findings/AUD-001-F005.md`, `reports/REMEDIATION-BACKLOG.csv` | E023, E026 | Check (C) is a future test |
+| F012 acceptance depended on "E026 journeys pass with 0 CSP violations" | Rewritten: (1) policy text, (2) negative controls whose intentional violations are recorded separately, (3) zero unexpected violations during named journeys T07-01…04, T07-09, T07-14a/b, T07-16, T07-17, T07-19, T07-20 and T11-01, (4) separate verification of Supabase, Nominatim, Open Charge Map and live CARTO tiles, which E026 does not exercise (not yet performed); no-new-regression rule | same + `findings/AUD-001-F012.md` | E016, E026, E027 | (4) needs A03/A05 |
+| Same pattern elsewhere | Regression clauses qualified narrowly for F003, F006, F009, F010, F011, F013, F017, F018 (each names affected assertions and the other-finding failures that may remain) | registers_cp1.py; those finding records; backlog | E023–E026, E029 | — |
+| "Exit 0" in reproduction sections | Reproduction now states the historical original run (no failure exit path in the original tariff/zone/sync harnesses; e2e exited non-zero only on fatal exceptions; only E006's log records exit 0) and, separately, the CP1 command and recorded exit status with the 0/1/2 convention — F001, F002, F003, F005, F006, F008, F009, F013, F014, F015, F019, F021. Evidence summaries E006, E009, E011, E013 gain a historical exit-status note; logs unchanged | registers_cp1.py (`REPRO`, `EVIDENCE_EXIT_NOTES`), `build_registers.py`, those finding records, `evidence/AUD-001-E006/E009/E011/E013.md` | E006, E009, E011, E013, E023–E030 | — |
+| F017/F018 "confirmed by static review" vs registered "probable" | Technical report §6 now distinguishes method (evidence class) from confidence: repository facts established by inspection; outside arrangements (hosted backups, monitoring, server-side retention, region, processor agreement) unverified; legal questions unresolved; absence of repository documentation does not prove absence. Findings F017/F018 gain a "Confidence note"; confidence stays "probable". DOCX §4 wording for F017/F018 corrected | `reports/source/build_technical_report.py`, `reports/TECHNICAL-REPORT.md`, `findings/AUD-001-F017.md`, `F018.md`, `reports/source/build_report.py`, DOCX + previews | E010, E014, E018 | — |
+| Partner files | PPTX: no affected wording, unchanged. DOCX: regenerated, all 8 pages inspected | `reports/ParkMatiq-AUD-001-Partner-Report.docx`, `reports/previews/docx/`, `reports/VISUAL-QA.md` | `evidence/logs/fc/FC-office-structure.txt` | Microsoft Office not observed |
+
+Status: ready for independent final review; not independently approved; remediation, policy, residual-risk and
+merge approvals pending.

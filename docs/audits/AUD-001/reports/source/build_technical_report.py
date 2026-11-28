@@ -126,8 +126,14 @@ unmodified modules); (2) executable test with a simulated backend; (3) tool/scan
 build-output inspection without behavioural reproduction; (4) static code/configuration review only;
 (5) external source only. Supporting evidence of weaker classes is still cited. Counts:
 executable {ecl['exec']} · simulated backend {ecl['sim']} · tool/inspection {ecl['tool']} · static only {ecl['static']} · external {ecl['external']}.
-"Confirmed" (confidence) is not the same as "reproduced by executable test": F016–F018 and F020 are
-confirmed by static review of the repository; F003 is confirmed only for client logic under the fake.
+Evidence class describes the method; confidence is judged separately. F016 and F020 are "confirmed"
+because their facts lie in the repository itself (workflow, tests, documentation vs code). F017 and F018
+are static-class but remain "probable": the repository facts (no monitoring, migration or backup set-up in
+the repository; full-precision coordinates stored with no retention logic in code or schema; privacy text
+marked unreviewed) are established by inspection, while arrangements outside the repository (hosted
+backups, monitoring, any server-side retention job, hosting region and processor agreement) are
+unverified and the legal questions are unresolved — missing repository documentation does not prove those
+arrangements are absent. F003 is confirmed only for client logic under the documented fake.
 
 | ID | Title | Sev. | Conf. | Evidence class | Demo | Public | Account | Native | Paid |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -173,8 +179,13 @@ SW cache); U2 still unverified — E027 tested a service-worker update without r
 ## 9. Proposed remediation (summary)
 
 `reports/REMEDIATION-BACKLOG.csv` — each acceptance test now names the behaviour, fixture/environment,
-exact assertions, controls, regression checks, live/device/manual steps and open decisions. All
-approval status **pending**; nothing implemented.
+exact assertions, controls, regression checks, live/device/manual steps and open decisions. Where a fix
+is checked with a suite that still fails for other unresolved findings, the criterion names the target
+assertions that must pass and applies a no-new-regression rule against the recorded CP1 baseline
+(`evidence/logs/cp1/` at 681a3d8): baseline passes must still pass, assertions affected by the change are
+listed, failures linked to other findings may remain, and the suites keep their nonzero exit status (final
+cleanup FC). These are future criteria; none has been met. All approval status **pending**; nothing
+implemented.
 
 | Priority | Theme | Findings |
 | --- | --- | --- |

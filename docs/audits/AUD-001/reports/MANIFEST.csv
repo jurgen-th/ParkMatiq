@@ -1,27 +1,27 @@
 output_path,purpose,version_date,baseline,sha256
 docs/audits/AUD-001/ACCESS.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,fe92c0855ddf5ee2fea1b25d507a9de3d65a688daf0bc85f81b7d65d45318a0a
-docs/audits/AUD-001/CHECKPOINTS.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,61a4a446307712661f48ee0ada49082b6ea8441cd94242711443c078aa548cfc
+docs/audits/AUD-001/CHECKPOINTS.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,ee13ce52c136dcea82eb09ff2b62377415037c697ac10a42555cbd82e2c82d5e
 docs/audits/AUD-001/CLAUDE-MASTER-PROMPT.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,7838bd7b1eb46de6f0d5e3ef9420758a851eb3b0f18b9ce7be0d56417a596bf0
 docs/audits/AUD-001/COVERAGE.csv,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,10cf8af5c644a2d0e9d90400ff3177795a012b30d1b792abf22fb9f92c61995c
 docs/audits/AUD-001/DELIVERABLES.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,820dd328d6c21d1735931d70db7082a641f002d7256126afb82879c26847385d
 docs/audits/AUD-001/METHOD.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,bc1abcfc12f31ace04776546a72a06a2e5a186f97b5cb46c337f95740727d239
 docs/audits/AUD-001/README.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,a509c6466822f08225d4f322a2f245a63b70935ed31e18c74400d004671c1947
-docs/audits/AUD-001/REVIEW-CHECKLIST.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,8a32f41c59e782fb483df05523e44c838cc51e6cd70c97d11a5cc50bd3583633
+docs/audits/AUD-001/REVIEW-CHECKLIST.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,eae8a7886e23b7a03a0dd83c8926b63a8af7e659569b129cef37a7b012c63cc2
 docs/audits/AUD-001/SCOPE.md,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,fd812e5b07c6e74ab7c2f9791c66c23b093b9c621854a6121cd7d80444f40b9e
-docs/audits/AUD-001/STATE.json,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,f565250534ee13b2e61f1c65a6abd51582de9208d5b1643c1938f15a159beab2
+docs/audits/AUD-001/STATE.json,Audit framework/state,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,5cb185a1326c6ddf4d2f980bc73f15b1e082d9d4af585c92a8eff6d94b7f912b
 docs/audits/AUD-001/evidence/AUD-001-E001.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,a9ad13b2253da432886f018a9fac2730c5336f8742f4033c943994400629dbf0
 docs/audits/AUD-001/evidence/AUD-001-E002.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,b26a05db4711136576444b295498f172cd9655dbb60dbce63e6a45165d5286f2
 docs/audits/AUD-001/evidence/AUD-001-E003.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,89560eca4ef1103c175a231a1ee75911334c4b222c3602a4b04091bfff5f4d8d
 docs/audits/AUD-001/evidence/AUD-001-E004.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,498f0f76105bdd067ecfe74e117225bfe671a237a82dfde543965d2ba664fdc2
 docs/audits/AUD-001/evidence/AUD-001-E005.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,95f9330a5cd88273d60c1e015cb750409a2dab0b6863a4fca29887af8e2eeb5e
-docs/audits/AUD-001/evidence/AUD-001-E006.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,a387cddb4e9c9e58d911f5806ec69880f018205e5408a0bdd21b1d31717c35cb
+docs/audits/AUD-001/evidence/AUD-001-E006.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,38f5f4dbaa1b4d178175459c3c668d11820013c222d1fe614881293b45a1c210
 docs/audits/AUD-001/evidence/AUD-001-E007.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,dcdf56d1dab2ecb0e0097f122a38dfbbd45c36a28614049ec51db53a6a946603
 docs/audits/AUD-001/evidence/AUD-001-E008.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,1afe8e0f132e857eebb5e2ba59432d3938f1dd2e9a5fb25cca9dba09b2f4c037
-docs/audits/AUD-001/evidence/AUD-001-E009.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,8f58808da1f0a490a9c7bf05849f5db3f650f05079e7246cb7148cc7939760ad
+docs/audits/AUD-001/evidence/AUD-001-E009.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,08abf59b0fa067237313f1bbd89f3802c5a18dc4d91a85665d79f7e4a228a9a2
 docs/audits/AUD-001/evidence/AUD-001-E010.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,382e01aa3ddf1fd3c5e65afb1c3632d61d759500fdf4c9201d9da0d9501ead0a
-docs/audits/AUD-001/evidence/AUD-001-E011.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,ee51c901ea29a5446d05411498b658a7838f06f966e9653b7b5ff1d87a3e2f20
+docs/audits/AUD-001/evidence/AUD-001-E011.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,6c1eb78b851de457ac703c2359d7eee3294b824ee15b83de173bc4a2ed5df1d7
 docs/audits/AUD-001/evidence/AUD-001-E012.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,3126fa0a876d0daa24960d1ead78978400d53940550df8546a636c34a2f8283d
-docs/audits/AUD-001/evidence/AUD-001-E013.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,edf6fbbf72c97760afaeeaa3e108ed146b7316a299bff05f4b704c54cdc6c998
+docs/audits/AUD-001/evidence/AUD-001-E013.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,73be1426ee46f012c90da7f94e09ee0ade3e5b4895b2eceaabb7276f5cdbc535
 docs/audits/AUD-001/evidence/AUD-001-E014.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,11fea243a3d64e70b8c53268806699b6202e14f6c2084afd2f9e2f167b334e3f
 docs/audits/AUD-001/evidence/AUD-001-E015.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,1ba700879c764bac8bc8cbad635d0b45c55853fe340e783206c7f3ecd103aab6
 docs/audits/AUD-001/evidence/AUD-001-E016.md,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,ba47b356dc0110159ae402b7c4e4f0a1757346b5b1573e143873753d97501bae
@@ -43,7 +43,7 @@ docs/audits/AUD-001/evidence/AUD-001-E031.md,Evidence record/register,AUD-001 20
 docs/audits/AUD-001/evidence/harnesses/FAKE-SUPABASE-SEMANTICS.md,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,89c7d6bfb6c4b08e61d4c7c1b85add284cd3ade0449deac2229396d6d019bad0
 docs/audits/AUD-001/evidence/harnesses/a11y.cjs,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,902c6611c887a74b08b1f0e60f6fca7f02a98e7c7dccdc033202824ae13cc7a8
 docs/audits/AUD-001/evidence/harnesses/build_manifest.py,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,17a1e3575dbf9b9c81b37be1a42ca7f72176b2f8cfec340de9d5595286116870
-docs/audits/AUD-001/evidence/harnesses/build_registers.py,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,558c605d7660f18dcbb6bb540d3546108cbc3572ce1e3f1c0ef84c6b9cd2cb69
+docs/audits/AUD-001/evidence/harnesses/build_registers.py,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,47b42bf273be464f47873f88ec15d1aa3829ed82c29db7fc499c141e2e1e7c5f
 docs/audits/AUD-001/evidence/harnesses/build_testlog.py,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,dcd7c5f66ba94c3dab86a54c0fee99cd0d357fd0e7e7e8cab0c079bde360c7fc
 docs/audits/AUD-001/evidence/harnesses/coverage_data.py,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,9efdffc20f723f8c419753b8711739425d02c2a761d5ab82ce947e001f523b98
 docs/audits/AUD-001/evidence/harnesses/e2e.cjs,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,c6df7efd5768ec43538a6379b3ba4c5fd28b88ee98dd0612053377cd7086da66
@@ -54,7 +54,7 @@ docs/audits/AUD-001/evidence/harnesses/office_check.py,Audit-only harness,AUD-00
 docs/audits/AUD-001/evidence/harnesses/perf.cjs,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,e27b3fc8a869385bb18ad45f4be6b70b4ef68b1faf40e6fe86347fb54b7c611c
 docs/audits/AUD-001/evidence/harnesses/pick_points.mjs,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,2ed4134f2c0533012d07431f5966c40c26640d1fbd801a85c8f113c5690f37b0
 docs/audits/AUD-001/evidence/harnesses/register.mjs,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,43c724af8c68d3e1ad306cefad2f8fb0b30741d56cf88d1f03d61ce8126bccf4
-docs/audits/AUD-001/evidence/harnesses/registers_cp1.py,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,4519f80e845dffbb21348fc4fc6ff3d89f09bdbf8d283ff20b5001ed1ce6ac27
+docs/audits/AUD-001/evidence/harnesses/registers_cp1.py,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,a1c28e5703d5bc1bc7edac86d8b06fb70b5a1cf242e073f3a0e07fb18540f442
 docs/audits/AUD-001/evidence/harnesses/registers_data.py,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,539c439b21bb6eaa8211fb11a4c06bb4bdd6206ce42cb7b9a78bb016284986a6
 docs/audits/AUD-001/evidence/harnesses/sw_update.cjs,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,0af47663be0f4728a1daa62600746ebc84ddbbc05fc64176e7c901c845f80ab7
 docs/audits/AUD-001/evidence/harnesses/sync_cases.mjs,Audit-only harness,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,dd6264ad9c01fc40ebe22a82b0c3619baff7406970427ef9a9f40019f4a26723
@@ -102,28 +102,29 @@ docs/audits/AUD-001/evidence/logs/cp1/E030-receipt-evening.txt,Raw sanitized evi
 docs/audits/AUD-001/evidence/logs/cp1/E030-receipt.stdout.txt,Raw sanitized evidence log,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,726dbed13833a3748a2528d95c04b42bb68f2cc99bf808e974bbbd8b75054d21
 docs/audits/AUD-001/evidence/logs/cp1/E031-office-structure.txt,Raw sanitized evidence log,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,1cf5ae03dc570d26e4fe553504307059035f6f21006f7b7abad4898bcdcfcf8f
 docs/audits/AUD-001/evidence/logs/cp1/exit-codes.txt,Raw sanitized evidence log,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,6d8cbb4c7ef25a8a1dd55b513bec77807f3cc19e5f9620812f12b9ebe8545ab7
+docs/audits/AUD-001/evidence/logs/fc/FC-office-structure.txt,Raw sanitized evidence log,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,4f7ae283a155680040cd4b9c2ae607d8a9123ac0b4ea9b900f3f583c53182b88
 docs/audits/AUD-001/evidence/test-log.csv,Evidence record/register,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,8d35e078246e01e1597e13ad392907bc19cdce7e1ad8e363980f74e8095fd16e
-docs/audits/AUD-001/findings/AUD-001-F001.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,8da976051161d529246893acf5423ab1f7c5cc2233adc75f3c3188fd7a06dff1
-docs/audits/AUD-001/findings/AUD-001-F002.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,1135cbf0fb487536ee78e357affcc60fa5ac65083c55fda5b3c77ca4d1c67d69
-docs/audits/AUD-001/findings/AUD-001-F003.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,702f1f1604837b660f5c7df7b2757d7663208e4f04d368088268f8311a28b9cb
+docs/audits/AUD-001/findings/AUD-001-F001.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,131e4c51e1f2d9991a88ead8a7ee85a806720874f67f1c177e62b44f4f8c62cc
+docs/audits/AUD-001/findings/AUD-001-F002.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,4c6ec5ee1ebdd52fc1da5db44b23a4f5e693ab7c06189d15a10e1230fdf9ad5e
+docs/audits/AUD-001/findings/AUD-001-F003.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,5e8b326e4281ca5cf475678eb567d908cc432214cd9c95bf103f69f871913a86
 docs/audits/AUD-001/findings/AUD-001-F004.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,f4a5b79a092251cb96032d6daa6d2b4cd72a3a8719a34f20550f60fb331d2798
-docs/audits/AUD-001/findings/AUD-001-F005.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,07298a6e6e1b106259787468a24bc3d16a3d1e9061c659b97400f9a218766c84
-docs/audits/AUD-001/findings/AUD-001-F006.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,7962724f11a6af33201b9d3b8a34f472b2a50ae73ae1dd2a4a3247b1844bd289
+docs/audits/AUD-001/findings/AUD-001-F005.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,765d71430a97ea49e10341bf8e2edc184ddea85f8b62653ae33e0cdb4eb61ba9
+docs/audits/AUD-001/findings/AUD-001-F006.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,b19d5cfb63a808023f739f376d8fc5c86e26410adbbb443dab1ffc05ea97ea5e
 docs/audits/AUD-001/findings/AUD-001-F007.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,6b558aa794c5298dc5a9048d4b32d001a5e1144d7060f1c3aa2a86284ac39cc7
-docs/audits/AUD-001/findings/AUD-001-F008.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,9e6d5137ac240de992f12c676f3c5bbcaf7254037e8285d1362ca4ec7b7c4d3f
-docs/audits/AUD-001/findings/AUD-001-F009.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,8fb398b9ad55b6959ca2915458a883639b3383bf9b20a0a051f705b174510ae6
-docs/audits/AUD-001/findings/AUD-001-F010.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,1241fc5959ee5ea85e460251e21f47564fa8560b886b0fa78cc345cf247c392c
-docs/audits/AUD-001/findings/AUD-001-F011.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,bf6c49bc4a8bb0f4fa2a6ab8691ad795cf8415fa6a047bbe9034e1b1ad4b0dce
-docs/audits/AUD-001/findings/AUD-001-F012.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,1cd1639f56abc3b58a5204f1d3f34625a6879b4147c2aa16c0e59e69723be4c8
-docs/audits/AUD-001/findings/AUD-001-F013.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,38ff3a278168d495df74c8ca1585c18cca3e18f95ca9355d258c081251b2c70e
-docs/audits/AUD-001/findings/AUD-001-F014.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,118274b136acdf864d25cde7fc0cb8027a1f81b6ff73b44214b4079ee4b8e558
-docs/audits/AUD-001/findings/AUD-001-F015.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,cc28cc121b4b80c027900552d74e56be5b627f7b83cc770c035b3c9fd4a623d2
+docs/audits/AUD-001/findings/AUD-001-F008.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,9c4e7b9725b6683916645ad80b7f89d1ac39b94d54fd5fb1112eec1d041916b7
+docs/audits/AUD-001/findings/AUD-001-F009.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,a8bd9f5ccf1c40e3d5f14901c851bf8f60947aa5327a2f97dc2162a16acb6a7e
+docs/audits/AUD-001/findings/AUD-001-F010.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,876650b8752cf29f0d79d0f81abc554d8620186fd30241f37d4273c91eb81485
+docs/audits/AUD-001/findings/AUD-001-F011.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,6953bd8a75b3e169e940e547ba06a78cd0bc22d279e2a9f6bf4ec7cc221bd88a
+docs/audits/AUD-001/findings/AUD-001-F012.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,bdb87f67e07014c09079573eb73dab8765f8cfc401809cbfa0d4388bb7bf0001
+docs/audits/AUD-001/findings/AUD-001-F013.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,5a0570561230c3173f38a7f7346a3b16ceeb41350e97855c77f416752ccce16a
+docs/audits/AUD-001/findings/AUD-001-F014.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,9dabdb3e73402485ca7d9f909dd0c332c3107dced7a917a5367afeef7bbb7ece
+docs/audits/AUD-001/findings/AUD-001-F015.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,c67077ec26003d737c446b7e91f8ee713a6e8fa4aea76dc3195eb28480cb972b
 docs/audits/AUD-001/findings/AUD-001-F016.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,f0ff60d6d82e8b2e37fb0796efcdba4b7962dce217fcb7090818239964fd6726
-docs/audits/AUD-001/findings/AUD-001-F017.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,42a10338257422dcc37d7ecb32595a5ffedee91802b47dc1efef07b5d43e1008
-docs/audits/AUD-001/findings/AUD-001-F018.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,e0dba84fb3639dc15060755b808b7adcbe9fbdfd6ebad710d4ff3ec2ac958048
-docs/audits/AUD-001/findings/AUD-001-F019.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,58ac7df9cbdad1653723a052d7556384ef0a1edcc0c07b0c65809f73b5e8c76b
+docs/audits/AUD-001/findings/AUD-001-F017.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,2d4de06a80edb59747cf9faf0a4cfd0e04eeddaf390b3765211c1e5263ceb629
+docs/audits/AUD-001/findings/AUD-001-F018.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,9d17be85184069a59c572d6c036908761f96510c6bcebfa8b01cbfb58e3aaa64
+docs/audits/AUD-001/findings/AUD-001-F019.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,10781ce3d7a887ffa59dc304be27a78367f81e4fb29f2a4361905a8445345c65
 docs/audits/AUD-001/findings/AUD-001-F020.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,8c1499c5e9c018edae94a51a2b26708f47706669c2ff2c973b173d71a230b95c
-docs/audits/AUD-001/findings/AUD-001-F021.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,541fc91e5907bbd1ce743b52358fdba922c31ba670982d469a05e8040eda4ea2
+docs/audits/AUD-001/findings/AUD-001-F021.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,73188cd283898682ffa969e6cae225dfc8a0218d9d8e9bb21a663d76167d2a62
 docs/audits/AUD-001/findings/AUD-001-F022.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,1e93dbc557176dec09522d1623a9b73a52e95d122a82f81c6443a0db0c7d3f2e
 docs/audits/AUD-001/findings/AUD-001-F023.md,Finding record,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,ad28d44334fef7cd0fe3c444b87b992b3ce1b5f676164a640d87645f092253ce
 docs/audits/AUD-001/phases/CP1.md,Phase report,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,f3c9c608fce04aba72807444aabe9bbf69061de1a666acad26d3b253148b116d
@@ -134,14 +135,14 @@ docs/audits/AUD-001/phases/P03.md,Phase report,AUD-001 2026-11-28,c49bdea6589d56
 docs/audits/AUD-001/phases/P04.md,Phase report,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,429e5ea1fe04e79a2eb1cac1ed42fa1ecfff794be2b6a37a362ac632c5a03e4d
 docs/audits/AUD-001/phases/P05.md,Phase report,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,34afa6bd6e94f69b0175b3d36ac1ccb758de8a32f079cb32c3478f7da62a8198
 docs/audits/AUD-001/phases/P06.md,Phase report,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,ba598b2422a7bd15fa6346b1beae98dbdc527ea239b29e6189d4489e20af5877
-docs/audits/AUD-001/reports/AUDIT-CORRECTION-RESPONSE.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,447a27110f52c09c62d9d2b59c30d4ded862fa2bf877893120eb6318d5d0c5fa
+docs/audits/AUD-001/reports/AUDIT-CORRECTION-RESPONSE.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,258ad2961448faaeb2b1331c17c5a4ab5ae928bae462288951062b00538c0c89
 docs/audits/AUD-001/reports/FINDINGS.csv,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,f905c468593aca642a5634706c2cea89f3e4c95dd18639c9359d5894c74e1956
-docs/audits/AUD-001/reports/HANDOFF.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,0861ce925052e877e7b46bb1a69f6349138275fe3dc3911404c0db306dad470c
+docs/audits/AUD-001/reports/HANDOFF.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,69e74981e4df67d014946cdbd6bcebf9e9e6a6c5b419fe81d5cb3ef5c70390bb
 docs/audits/AUD-001/reports/ParkMatiq-AUD-001-Partner-Briefing.pptx,Partner PowerPoint briefing (editable),AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,0b0f72f29729865799c15239f6befe5b2dfd7c73118b5693a7debffd76d4eb37
-docs/audits/AUD-001/reports/ParkMatiq-AUD-001-Partner-Report.docx,Partner Word report (editable),AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,bbee55c4ebc4a927bbf241d88c07fb4a53101666404e2d5bcd76e95bb3f271de
-docs/audits/AUD-001/reports/REMEDIATION-BACKLOG.csv,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,9a3df3d37fdda6b6b1e435cee33cce28f02f880b111d06ff9722fa11dbbd0e3d
-docs/audits/AUD-001/reports/TECHNICAL-REPORT.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,854563aa22bf29ebc9cd959edd16f88cdb4748f446cdcd7921e09ef0cc213dbe
-docs/audits/AUD-001/reports/VISUAL-QA.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,415079e379a78972a55c47ed2455491638ebe5969ae6697a2b5e204d058f2f42
+docs/audits/AUD-001/reports/ParkMatiq-AUD-001-Partner-Report.docx,Partner Word report (editable),AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,f0d4ba6ee43cec6dd05a75089c185e1018988216e4005ad35252f48c582c6207
+docs/audits/AUD-001/reports/REMEDIATION-BACKLOG.csv,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,23cc71279f1dd2ce20b946d07dbf5b1baa4a8b1494e712f05ce47df2359e8695
+docs/audits/AUD-001/reports/TECHNICAL-REPORT.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,8bbdcd505716a4936f4c2e34f77d5e2ddd4bc18e1fda4ae31ed7725bf5118e07
+docs/audits/AUD-001/reports/VISUAL-QA.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,7a4175b752263fa3af99f1d84475e193cbe00551fd8dc13e5ac36ecb8a996104
 docs/audits/AUD-001/reports/history/README.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,5a64120357fffef554439260e0f24846031c6a18dbd7cec0d971d24426dc40ce
 docs/audits/AUD-001/reports/history/original-05386492-COVERAGE.csv,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,14a5fdd5349003e7bcbdbc6a1d71302b338b1dfc3ea152ecfb999bd933ff563b
 docs/audits/AUD-001/reports/history/original-05386492-FINDINGS.csv,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,64bc8e933ea7b262879d546cecd614eb4fe3b2bcfd62fcc1df18eee04acccdac
@@ -152,11 +153,11 @@ docs/audits/AUD-001/reports/history/original-05386492-REMEDIATION-BACKLOG.csv,Te
 docs/audits/AUD-001/reports/history/original-05386492-TECHNICAL-REPORT.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,3e9e9e3527a5074f8c8976ea539319c3d387bd52a9859fcb9040cdb91020d7d4
 docs/audits/AUD-001/reports/history/original-05386492-VISUAL-QA.md,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,823b3bc8c2ebb724afe0e484113888cf2a08eec2bd71ac019873c0d02b89c224
 docs/audits/AUD-001/reports/history/original-05386492-test-log.csv,Technical deliverable,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,53be5259e9aaacff5118067b69515ab82877db57852d2dc54514598b15d3853c
-docs/audits/AUD-001/reports/previews/docx/ParkMatiq-AUD-001-Partner-Report.pdf,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,c47cecde2fc3e3b158267d95494679f23b5e0b7589f7a9541d00d4e5abc6709c
+docs/audits/AUD-001/reports/previews/docx/ParkMatiq-AUD-001-Partner-Report.pdf,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,04bde67c2a2e18900624befd844b3a87171cbb6239df466bcec27a5ddbd1ae6a
 docs/audits/AUD-001/reports/previews/docx/page-1.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,31c21c73af6f32974124852ada55005f01c403e64e0e131b06d626d10b2609e2
 docs/audits/AUD-001/reports/previews/docx/page-2.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,3a968fb6172483e393df0de0d0c225e94ee3dfdc6403219c36bba445a2e1c0f1
 docs/audits/AUD-001/reports/previews/docx/page-3.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,516c7d2fa09da532859f1573d2e064cf86ef6ed55301910d7d0d77d3c7be2cfa
-docs/audits/AUD-001/reports/previews/docx/page-4.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,03eec03131973427921f47b3e69edbac723f1a37e1f4e302493b7db70b2ca0e5
+docs/audits/AUD-001/reports/previews/docx/page-4.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,f7b6d674291bbff4da4959ac5bb7914a25c70a5e794cbd095e046383fcbeeb46
 docs/audits/AUD-001/reports/previews/docx/page-5.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,dc0c5f9140f140c6c02944d82bacd4adde3307d4cf7a37852508718f15b59b60
 docs/audits/AUD-001/reports/previews/docx/page-6.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,7198ae5b8cd9e76c5c21a27e8fdf48e14e7e4985e028554435852933f98f761d
 docs/audits/AUD-001/reports/previews/docx/page-7.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,f91550fa0be64059370498817bec7c7715502bf282869fa426b00fb78c0f2065
@@ -177,8 +178,8 @@ docs/audits/AUD-001/reports/previews/pptx/slide-12.png,Rendered preview for visu
 docs/audits/AUD-001/reports/previews/pptx/slide-13.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,d31d6aa9795c0dbc2bfcae808f654c0d73b93fbbdaf98879beb9fcd3894928b9
 docs/audits/AUD-001/reports/previews/pptx/slide-14.png,Rendered preview for visual QA,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,2bd0eb0c360fbe8c3823fc8d87751de72d4d94a8043629ae7051ac01e93ec134
 docs/audits/AUD-001/reports/source/build_deck.cjs,Editable source asset for partner deliverables,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,9b2809d9141c1f12529e756b042192289776c4d20749fb57cc835195c396d3f9
-docs/audits/AUD-001/reports/source/build_report.py,Editable source asset for partner deliverables,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,e1a6e72820c478f99d7f120737c1e4522ad0bc3fa90ac40cd5dbfd3fe696d384
-docs/audits/AUD-001/reports/source/build_technical_report.py,Editable source asset for partner deliverables,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,856c9c159055b06697a71a50a7cdd3dcc8ccdaad2b4ac947b070eab231c9f094
+docs/audits/AUD-001/reports/source/build_report.py,Editable source asset for partner deliverables,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,930fb66eae2af77d3fbf5ce25a320e627b232bbeecc82dab5304711a9f23b071
+docs/audits/AUD-001/reports/source/build_technical_report.py,Editable source asset for partner deliverables,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,b643a5a73c9ad75bbc658062b7625f2e370d28e233a93d796df4e88762e8d4ba
 docs/audits/AUD-001/reports/source/diagrams.py,Editable source asset for partner deliverables,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,aec4704189c684438ca41287d986f788e7ba336c46160425b92d6b48d897836b
 docs/audits/AUD-001/reports/source/diagrams/arch.png,Editable source asset for partner deliverables,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,39974d5c5fd8c08a2ece512b799ec2771c320c66addcc4abe6652733d3b8addf
 docs/audits/AUD-001/reports/source/diagrams/coverage.png,Editable source asset for partner deliverables,AUD-001 2026-11-28,c49bdea6589d56bb5939662ae4930303526c5da9,8d156b158a6c4945bef6f0cf5c1d77a43a4e9ee745a418ee618faaf07d0c9a68

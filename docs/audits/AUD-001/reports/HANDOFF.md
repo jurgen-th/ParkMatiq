@@ -150,3 +150,14 @@ python3 docs/audits/AUD-001/evidence/harnesses/build_registers.py && python3 doc
   quota-stop observation only); slides above the ~35-word aim (VISUAL-QA CP1).
 - Still open: A03, A04, A05, A07, A08 (Microsoft Office), A09 (screen reader), Node 24, Safari/Firefox, U2.
 - Status: **ready for independent re-review — not independently approved. Remediation and merge pending.**
+
+## Final cleanup FC (2026-11-28 UTC)
+
+- Acceptance criteria for F005 and F012 now separate target assertions from a no-new-regression rule against
+  the recorded CP1 baseline (`evidence/logs/cp1/` at 681a3d8); the same qualification was applied narrowly to
+  F003, F006, F009, F010, F011, F013, F017, F018. Full suites still exit 1 while other findings are open.
+- Reproduction sections distinguish the historical original run from the CP1 recorded exit status
+  (0 pass / 1 application failure / 2 harness error). Original logs are unchanged.
+- F017/F018 remain "probable"; report and findings explain repository facts vs unverified outside arrangements.
+- DOCX regenerated (§4 F017/F018 wording); PPTX unchanged. Details: `AUDIT-CORRECTION-RESPONSE.md` (FC section).
+- Status: ready for independent final review — not approved; remediation and merge pending.

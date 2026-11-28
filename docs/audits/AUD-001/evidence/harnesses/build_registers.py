@@ -7,7 +7,7 @@ from registers_data import EVIDENCE, FINDINGS, REJECTED, BASE
 from coverage_data import D, ROWS
 import registers_cp1 as CP
 # ── CP1 overlay ──────────────────────────────────────────────────────────────
-EVIDENCE = EVIDENCE + CP.EVIDENCE_CP1
+EVIDENCE = [dict(e, actual=e["actual"] + (" " + CP.EVIDENCE_EXIT_NOTES[e["id"]] if e["id"] in CP.EVIDENCE_EXIT_NOTES else "")) for e in EVIDENCE] + CP.EVIDENCE_CP1
 FINDINGS = [dict(f) for f in FINDINGS] + [dict(CP.F023)]
 for f in FINDINGS:
     o = CP.CP1.get(f["id"], {})
@@ -16,6 +16,8 @@ for f in FINDINGS:
     if o.get("ev_add"):
         f["ev"] = ";".join(dict.fromkeys(f["ev"].split(";") + o["ev_add"].split(";")))
     f["gates"] = o["gates"]; f["acc"] = o["accept"]; f["cp1"] = o.get("cp1", "")
+    if o.get("repro_fc"): f["repro"] = o["repro_fc"]
+    f["confnote"] = o.get("confidence_note", "")
     f["eclass"] = CP.ECLASS[f["id"]]
     bl = [r for r in CP.REL if f["gates"][r].startswith("B")]
     f["blocker"] = "yes" if any(r != "paid" for r in bl) else ("paid-only" if bl else "no")
@@ -57,6 +59,7 @@ for f in FINDINGS:
     evs = ", ".join(f"AUD-001-{e}" for e in f["ev"].split(";"))
     gate_rows = "\n".join(f"| {CP.REL_NAMES[r]} | {f['gates'][r]} |" for r in CP.REL)
     eclass_name = CP.ECLASS_NAMES[f["eclass"]]
+    confnote_md = f"\n## Confidence note\n{f['confnote']}\n" if f.get("confnote") else ""
     md = f"""# {fid} — {f['title']}
 
 - Domain/check IDs: {f['domains'].replace(';', ', ')} / {f['checks'].replace(';', ', ')}
@@ -107,7 +110,7 @@ B = blocks this release type. R:<role> = not a blocker; the residual risk needs 
 
 ## Evidence class (CP1 counting rule)
 {eclass_name}
-
+{confnote_md}
 ## Ownership and approval
 Recommended owner role: {f['owner']}. Effort range: {f['effort']} (rough order of magnitude for one experienced developer, excluding review; not a quote). Priority: {f['prio']}. Approval: **pending** owner decision after independent review.
 

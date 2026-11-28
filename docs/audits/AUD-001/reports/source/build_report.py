@@ -174,8 +174,8 @@ mids = [
  ("F009", "Sessions can be lost without warning: when logging out offline, when phone storage is full, or with two browser tabs."),
  ("F010", "The Android/iOS versions are not ready and use a library version with a known critical security issue."),
  ("F016", "There are almost no automated tests, and changes go live without them."),
- ("F017", "There is no evidence of monitoring, backups or a restore procedure."),
- ("F018", "Exact parking locations are kept indefinitely; the privacy text has not had a legal review."),
+ ("F017", "The code repository contains no monitoring, backup or restore set-up; arrangements outside it (for example in the hosting dashboard) were not checked."),
+ ("F018", "The app stores exact parking locations with no deletion period in its code; whether the hosted database removes them, and where it is hosted, was not checked. The privacy text has not had a legal review."),
  ("F019", "On a slow connection the first price took about 22 seconds locally, or about 7 seconds with compression (measured locally, not on the live site)."),
 ]
 table(["ID", "What happens"], [[k, t] for k, t in mids], [1.4, 15.1], font=10.5)

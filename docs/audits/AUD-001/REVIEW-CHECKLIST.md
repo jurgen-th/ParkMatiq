@@ -82,3 +82,10 @@ Self-assessment only; the independent re-review is pending. Boxes at the top rem
 | 17–18 | Audit-only diff | pass | 0 application paths changed |
 | 19 | GitHub persistence | pass | Remote ref verified after final push |
 | 20 | Re-review pending; approvals pending | pass | — |
+
+## Final cleanup FC self-check (2026-11-28 UTC)
+
+Self-assessment only (independent final review pending): acceptance criteria no longer require a known-failing
+suite to pass unqualified (FC grep check); historical vs CP1 exit codes distinguished in 12 finding records and
+4 evidence summaries; F017/F018 wording matches registered "probable"; generated outputs regenerated from sources;
+manifest refreshed and verified against committed bytes; changes confined to docs/audits/AUD-001/.

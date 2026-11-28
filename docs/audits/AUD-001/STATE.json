@@ -1,7 +1,7 @@
 {
   "audit_id": "AUD-001",
   "schema_version": 1,
-  "status": "correction_pass_complete_ready_for_re_review",
+  "status": "final_cleanup_complete_ready_for_final_review",
   "repository": "https://github.com/jurgen-th/ParkMatiq",
   "branch": "audit/AUD-001-framework",
   "baseline_commit": "c49bdea6589d56bb5939662ae4930303526c5da9",
@@ -9,7 +9,7 @@
   "setup_date": "2026-11-28",
   "last_updated": "2026-11-28",
   "current_phase": "CP1",
-  "current_task": "Awaiting independent re-review",
+  "current_task": "Awaiting independent final review",
   "phases": {
     "P00": "complete",
     "P01": "complete",
@@ -94,7 +94,8 @@
     "evidence/harnesses/sw_update.cjs",
     "evidence/harnesses/perf.cjs",
     "evidence/harnesses/office_check.py",
-    "reports/source/build_technical_report.py"
+    "reports/source/build_technical_report.py",
+    "evidence/logs/fc/"
   ],
   "audit_commands_run": [
     "git clone https://github.com/jurgen-th/ParkMatiq && git checkout audit/AUD-001-framework",
@@ -202,5 +203,18 @@
     ],
     "next": "Independent re-review",
     "cp1_logs": "evidence/logs/cp1/"
+  },
+  "final_cleanup": {
+    "id": "FC",
+    "date": "2026-11-28",
+    "starting_head": "681a3d818ba4a06bcd1624c6693926595d63b357",
+    "status": "complete_ready_for_final_review",
+    "items": [
+      "F005/F012 acceptance: target assertions + no-new-regression rule; narrow qualification for F003, F006, F009, F010, F011, F013, F017, F018",
+      "Historical vs CP1 exit codes in 12 findings and E006/E009/E011/E013",
+      "F017/F018 confidence wording (report, findings, DOCX \u00a74)",
+      "DOCX regenerated; PPTX unchanged"
+    ],
+    "no_tests_rerun": true
   }
 }

@@ -127,3 +127,20 @@ Structural checks (E031, `evidence/harnesses/office_check.py`, exit 0): heading 
 4 DOCX images and all PPTX pictures, page field, all 23 finding IDs referenced with none unknown, counts
 equal FINDINGS.csv/COVERAGE.csv, native chart values equal registers, notes on every slide, previews page
 counts equal document pages/slides, no stale figures ("48", "17 reproduced").
+
+---
+
+# Final cleanup FC (2026-11-28 UTC)
+
+- Inspection of both partner files and their sources for the FC statements (unqualified full-suite pass
+  requirements, "Exit 0" reproduction claims, F017/F018 stated as confirmed fact):
+  - **PPTX**: no affected wording (slide text and notes contain no acceptance criteria or exit codes; F017/F018
+    appear only as register titles in notes). **Not regenerated**; file unchanged (SHA-256 `0b0f72f29729865799c15239f6befe5b2dfd7c73118b5693a7debffd76d4eb37`).
+  - **DOCX**: §4 "Other significant risks" stated F017 ("no evidence of monitoring…") and F018 ("kept
+    indefinitely") as fact. Corrected in `reports/source/build_report.py` to separate repository facts from
+    unchecked outside arrangements; **regenerated** (SHA-256 `f0d4ba6ee43cec6dd05a75089c185e1018988216e4005ad35252f48c582c6207`).
+- Rendering: LibreOffice 24.2.7.2 → PDF → pdftoppm; 8 pages; all 8 newly rendered pages inspected (page 4 is
+  the only page whose image changed; pages 1–3 and 5–8 rendered byte-identical). No overflow, clipping or
+  layout change. Microsoft Office appearance not observed (A08).
+- Structure re-check: `evidence/harnesses/office_check.py` → `evidence/logs/fc/FC-office-structure.txt`, exit 0.
+  The CP1 log `evidence/logs/cp1/E031-office-structure.txt` is left as recorded at 681a3d8.
