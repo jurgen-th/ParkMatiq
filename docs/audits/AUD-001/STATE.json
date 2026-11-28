@@ -1,15 +1,15 @@
 {
   "audit_id": "AUD-001",
   "schema_version": 1,
-  "status": "correction_pass_in_progress",
+  "status": "correction_pass_complete_ready_for_re_review",
   "repository": "https://github.com/jurgen-th/ParkMatiq",
   "branch": "audit/AUD-001-framework",
   "baseline_commit": "c49bdea6589d56bb5939662ae4930303526c5da9",
   "baseline_branch": "main",
   "setup_date": "2026-11-28",
   "last_updated": "2026-11-28",
-  "current_phase": "P06",
-  "current_task": "Audit complete with limitations; pushed to GitHub; awaiting independent review",
+  "current_phase": "CP1",
+  "current_task": "Awaiting independent re-review",
   "phases": {
     "P00": "complete",
     "P01": "complete",
@@ -35,18 +35,22 @@
     "P06 self-check, link/secret/diff checks, HANDOFF.md, MANIFEST.csv"
   ],
   "next_actions": [
-    "Independent quality review (ChatGPT) using reports/HANDOFF.md",
-    "Owner decisions and remediation approval (all pending)"
+    "Independent re-review using reports/HANDOFF.md (CP1 section) and reports/AUDIT-CORRECTION-RESPONSE.md",
+    "Owner decisions and residual-risk acceptance",
+    "Remediation approval (pending)"
   ],
   "blockers": [
     "A03 no disposable Supabase",
     "A04 no native toolchain/devices",
-    "A05 provider terms unreachable/contracts absent",
-    "A07 deployed headers out of scope",
-    "Node 24 parity unverified"
+    "A05 provider terms",
+    "A07 deployed site out of scope",
+    "A08 Microsoft Office unavailable",
+    "A09 screen reader unavailable",
+    "Node 24 parity unverified",
+    "Safari/Firefox untested"
   ],
-  "next_finding_number": 23,
-  "next_evidence_number": 23,
+  "next_finding_number": 24,
+  "next_evidence_number": 32,
   "artifact_paths": [
     "README.md",
     "SCOPE.md",
@@ -80,7 +84,17 @@
     "phases/P06.md",
     "reports/HANDOFF.md",
     "reports/MANIFEST.csv",
-    "REVIEW-CHECKLIST.md"
+    "REVIEW-CHECKLIST.md",
+    "phases/CP1.md",
+    "reports/AUDIT-CORRECTION-RESPONSE.md",
+    "reports/history/",
+    "evidence/logs/cp1/",
+    "evidence/harnesses/registers_cp1.py",
+    "evidence/harnesses/FAKE-SUPABASE-SEMANTICS.md",
+    "evidence/harnesses/sw_update.cjs",
+    "evidence/harnesses/perf.cjs",
+    "evidence/harnesses/office_check.py",
+    "reports/source/build_technical_report.py"
   ],
   "audit_commands_run": [
     "git clone https://github.com/jurgen-th/ParkMatiq && git checkout audit/AUD-001-framework",
@@ -130,21 +144,27 @@
     "E021": "see evidence/AUD-001-E021.md"
   },
   "findings_summary": {
-    "total": 22,
+    "total": 23,
     "High": 4,
     "Medium": 12,
-    "Low": 5,
+    "Low": 6,
     "Informational": 1,
-    "confirmed": 17,
+    "confirmed": 18,
     "probable": 4,
     "unverified": 1,
-    "release_blockers": 8
+    "blocking_by_release": {
+      "demo": 0,
+      "public": 5,
+      "account": 8,
+      "native": 9,
+      "paid": 16
+    }
   },
   "coverage_summary": {
-    "checks": 100,
-    "verified": 70,
-    "partial": 17,
-    "blocked": 13
+    "checks": 114,
+    "verified": 78,
+    "partial": 22,
+    "blocked": 14
   },
   "github_persistence": "verified at P06 (git ls-remote matched local HEAD 8ffc8a9; final commit recorded in CHECKPOINTS.md)",
   "correction_pass": {
@@ -152,7 +172,7 @@
     "started": "2026-11-28",
     "starting_head": "05386492cea32a8477cb573675e1056de4837ec1",
     "reviewed_commit": "05386492cea32a8477cb573675e1056de4837ec1",
-    "status": "in_progress",
+    "status": "complete_ready_for_re_review",
     "plan": [
       "C1 claims",
       "C2 coverage + focused validation",
@@ -172,9 +192,15 @@
       "Registers overlay registers_cp1.py; 23 findings, 31 evidence, 114 checks",
       "test-log rebuilt (original + CP1 rows)",
       "inventory snapshot fixed to 95 rows",
-      "originals archived in reports/history/"
+      "originals archived in reports/history/",
+      "C1 claims corrected in report/DOCX/PPTX",
+      "C4 structured acceptance for 23 findings",
+      "C5 gate matrix",
+      "C7 partner files regenerated (DOCX 8 pages, PPTX 14 slides), E031 exit 0",
+      "C8 gaps table + ACCESS CP1",
+      "C9 AUDIT-CORRECTION-RESPONSE.md, HANDOFF CP1, REVIEW-CHECKLIST CP1, phases/CP1.md"
     ],
-    "next": "Rewrite TECHNICAL-REPORT.md (CP1), partner sources, renders",
+    "next": "Independent re-review",
     "cp1_logs": "evidence/logs/cp1/"
   }
 }

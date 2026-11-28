@@ -93,3 +93,12 @@ Use templates/PHASE-CHECKPOINT.md. Preserve earlier entries.
 - inventory.csv fixed to defined 95-row snapshot.
 - Originals archived: reports/history/.
 - Next: technical report and partner files.
+
+## CP1-C03 — final — 2026-11-28 (UTC)
+
+- Phase and status: correction pass CP1 complete; ready for independent re-review (not approved).
+- Work: claims corrected; coverage 100→114 checks (3 downgraded, 14 new, none deleted); harnesses exit-coded; new runtime checks; structured acceptance for 23 findings (new F023); gate matrix; counts corrected (permit 465/147, overlap 103/2,008 sample, inventory 95); repeated measurements; technical report and partner DOCX (8 pages) / PPTX (14 slides) regenerated, rendered and inspected; AUDIT-CORRECTION-RESPONSE.md; HANDOFF/ACCESS/REVIEW-CHECKLIST/STATE updated; originals in reports/history/.
+- Checks: CP1 test-log 78 pass / 64 application failures / 29 observations / 0 harness errors; office_check exit 0; 0 broken links outside history copies; 0 unknown IDs; secret scan clean (only *.invalid synthetic e-mails).
+- Changed files: docs/audits/AUD-001/** only; application files identical to baseline c49bdea.
+- Commit/push: final CP1 commit pushed to origin/audit/AUD-001-framework; remote ref verified with `git ls-remote` immediately after push (hash reported in the session's final response; equals `git log -1` on the branch).
+- Next exact action: independent re-review.

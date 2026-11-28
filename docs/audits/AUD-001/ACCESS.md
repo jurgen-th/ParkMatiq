@@ -29,3 +29,16 @@ or used. All executable checks ran locally against the baseline with synthetic d
 | A05 | D04-C06..C08, D15-C07 | Provider terms/contracts, live feeds | n/a | Confirm licences and quotas with CARTO, OSMF/Nominatim, Open Charge Map, RDW; choose payment provider | Public documentation review only | Commercial-use permission and quota limits | open |
 | A01 | Persistence | Push of local audit commits | `remote: Claude doesn't have GitHub access to jurgen-th/ParkMatiq for your organization` → HTTP 403 | Install/authorise Claude GitHub App for the repo, then push branch | Local commits; final bundle/patch path in HANDOFF.md | Resolved at P06 (remote ref verified) | closed |
 | A07 | D08-C06, D15-C03 | Read-only HTTP header check of deployed site | n/a | Owner confirms header policy of the live site | `dist/` inspection (E016) | Deployed header set | open |
+
+## CP1 update — 2026-11-28 (UTC)
+
+| ID | Status after CP1 | Checks / gates affected | Safe verification steps once available | Owner action | Independent work that proceeded |
+| --- | --- | --- | --- | --- | --- |
+| A01 | Push working (verified with `git ls-remote` after each CP1 push) | — | — | — | — |
+| A02 | Unchanged: Node 22 (CI uses 24); Chromium only | D14-C03, D11-C05 | Rerun build and harnesses on Node 24; WebKit/Firefox | Provide runners or confirm Node 24 CI result | All harnesses rerun on Node 22/Chromium |
+| A03 | Open | D05-C08, D06-C02/C03, D07-C03/C04/C07, D09-C05, D15-C04, D03-C15 (live part); account/native/paid gates | Throwaway project + repo schema; 2 synthetic users; F003 acceptance (b); cross-user reads/writes with each token; reset via test inbox; delete then row counts | Supply project via secure channel; never production | Fake-backend semantics documented; client-logic tests exit-coded |
+| A04 | Open | D12-C02..C04; native gate | Build both platforms; F010 acceptance on one device each | Provide toolchain/devices | Browser geolocation-denial test (T07-18) |
+| A05 | Open | D04-C04, D04-C07, D15-C06; public (owner confirmation) and paid gates | Record terms, keys, limits, attribution per provider; RDW coverage statement | Confirm terms/contracts | — |
+| A07 | Open | D08-C06, D13-C06; public and later | Read-only header fetch; perf.cjs against deployed URL | Authorise a scoped read-only check | Local CSP check; repeated local performance runs (E028) |
+| A08 (new) | Not available: Microsoft Word/PowerPoint | Partner-file appearance | Open both files in Microsoft Office and compare with previews | Owner opens files | LibreOffice rendering + structural reparse (E031) |
+| A09 (new) | Not available: screen reader | D10-C04 | Manual VoiceOver/TalkBack script in F013 acceptance | Arrange manual test | Automated axe, keyboard, reflow checks |

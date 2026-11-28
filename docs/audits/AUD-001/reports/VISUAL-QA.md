@@ -77,3 +77,53 @@ contrast of text on cards ≥ dark ink on light tint or white on navy/red/green.
   updates are not executed during headless rendering.
 - Screenshots and the receipt image are from a local build with synthetic data and neutral
   map tiles (no real map background).
+
+---
+
+# Correction pass CP1 — revised partner files (2026-11-28 UTC)
+
+The section above records the original P05 QA and is kept as history. The original Office files
+are archived in `reports/history/`. This section covers the regenerated files.
+
+| File | SHA-256 of the file the previews were rendered from | Pages/slides |
+| --- | --- | --- |
+| reports/ParkMatiq-AUD-001-Partner-Report.docx | `bbee55c4ebc4a927bbf241d88c07fb4a53101666404e2d5bcd76e95bb3f271de` | 8 pages |
+| reports/ParkMatiq-AUD-001-Partner-Briefing.pptx | `0b0f72f29729865799c15239f6befe5b2dfd7c73118b5693a7debffd76d4eb37` | 14 slides |
+
+Previews: `reports/previews/docx/page-1.png … page-8.png` (+ PDF), `reports/previews/pptx/slide-01.png … slide-14.png` (+ PDF),
+rendered from exactly these files (same build; hashes above match `reports/MANIFEST.csv`).
+Tools: LibreOffice 24.2.7.2 headless → PDF, pdftoppm 24.02; **Microsoft Word/PowerPoint were not
+available, so appearance in Microsoft Office was not observed.** Calibri is rendered with the
+metric-compatible Carlito.
+
+## Content corrections reflected
+
+- Strengths scoped (Word §2, slide 5): pricing correct only for tested cases with the phone on Dutch time;
+  "unknown" applies to a failed zone-file download, not to missing coverage (F004); database isolation is
+  repository-only; shared-phone isolation tested against a simulated database; "no trackers" limited to
+  inspected code and exercised journeys (search and EV layer not exercised).
+- Slide 9: "17 reproduced in tests" replaced by evidence classes with a stated counting rule (14 executable,
+  1 simulated backend, 7 tools/code reading, 1 external).
+- Permit count corrected to 465 cases / 147 municipality pairs (Word §4, slide 8).
+- Release gates per release type with blocking findings and conditions; paid row lists all gates (Word §7,
+  slide 12 and notes); residual risks require named acceptance.
+- Loading time described as local measurements (22.3 s uncompressed, 6.9 s gzip, 5 runs each), not production.
+
+## Layout corrections
+
+| Round | Defects | Fix | Result |
+| --- | --- | --- | --- |
+| DOCX CP1-1 | Dense 9-pt risk table; strengths table orphan row on p.3; near-empty pages | Strengths as scoped bullet list; four High risks as short paragraphs; one 10.5-pt table for other risks; register merged with evidence column | 9 pages, last page had 5 rows |
+| DOCX CP1-2 | Near-empty last page; Appendix C heading stranded at page bottom | Evidence references merged into register; page break before Appendix C | 8 pages, no stranded headings, last page full table |
+| PPTX CP1-1 | Slide 11: 22 small chips; slide 12 small text and incomplete paid conditions | Four visual priority themes, full register in notes; gates at ≥16 pt with blocking count and conditions | Re-rendered |
+| PPTX CP1-2 | Slides 5 and 11 over word aim; slide 11 cards half empty | Shorter labels; card height reduced | Re-rendered; no overflow/overlap/clipping |
+
+Visible words per slide (script count, footer excluded; IDs and numbers count): 1:30, 2:33, 3:37, 4:38,
+5:52, 6:50, 7:23, 8:31, 9:32, 10:13, 11:49, 12:55, 13:38, 14:26. Slides 5, 6, 11 and 12 remain above the
+~35-word aim because they carry scope qualifiers and gate conditions the review asked to keep visible.
+Minimum visible font 12 pt (footnotes); body text 14–22 pt.
+
+Structural checks (E031, `evidence/harnesses/office_check.py`, exit 0): heading styles, alt text on all
+4 DOCX images and all PPTX pictures, page field, all 23 finding IDs referenced with none unknown, counts
+equal FINDINGS.csv/COVERAGE.csv, native chart values equal registers, notes on every slide, previews page
+counts equal document pages/slides, no stale figures ("48", "17 reproduced").

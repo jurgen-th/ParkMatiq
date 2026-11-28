@@ -61,3 +61,24 @@ unchecked for the independent reviewer. Self-assessment per criterion:
 | 20 | Independent review pending; remediation/merge await approval | pass | HANDOFF, STATE.json |
 
 Overall: **complete with limitations, not fully verified** (live/native/provider checks blocked).
+
+## Claude Code self-check — correction pass CP1 (2026-11-28 UTC)
+
+Self-assessment only; the independent re-review is pending. Boxes at the top remain unchecked.
+
+| # | Criterion | CP1 self-check | Note |
+| --- | --- | --- | --- |
+| 1–3 | Identity, inventory, domain expansion | pass | Inventory snapshot fixed to 95 rows; 114 checks |
+| 4 | Truthful statuses | pass | 3 downgrades, 14 new rows, `cp1_change` notes |
+| 5 | Core scenarios tested where safe | pass (improved) | Reload recovery, snapshot immutability, SW transition, offline interruption added; live/native still blocked |
+| 6 | No success inferred from code/build | pass | Static runtime answers now partial |
+| 7–8 | Reproducible, deduplicated, challenged | pass | Exit-coded harnesses with controls; counts corrected (permit, overlap) |
+| 9 | Evidence completeness | pass | E023–E031 |
+| 10 | No secrets/personal data | pass | CP1 scan at final step |
+| 11 | Backlog acceptance tests | pass | Structured criteria for all 23 |
+| 12 | Gates separate verified vs assumed | pass | Per-release-type matrix; residual risks need named acceptance |
+| 13–15 | Partner artifacts real, rendered, consistent | pass with limitation | LibreOffice only (A08); E031 exit 0 |
+| 16 | Manifest and links | pass | Refreshed last; verified against committed bytes |
+| 17–18 | Audit-only diff | pass | 0 application paths changed |
+| 19 | GitHub persistence | pass | Remote ref verified after final push |
+| 20 | Re-review pending; approvals pending | pass | — |

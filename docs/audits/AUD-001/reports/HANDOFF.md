@@ -116,3 +116,37 @@ devices), operations ownership, provider terms. Approve or reject each backlog i
    then rebuild partner files (commands in §4) and refresh `reports/MANIFEST.csv`.
 5. Blocked checks can be closed with the access listed in ACCESS.md; do not test live
    services without explicit scoped authorisation.
+
+---
+
+# CP1 handoff for independent re-review (2026-11-28 UTC)
+
+The sections above describe the original audit (reviewed at `05386492`). For the correction pass:
+
+- Start with [`AUDIT-CORRECTION-RESPONSE.md`](AUDIT-CORRECTION-RESPONSE.md) (one row per review item) and
+  [`../phases/CP1.md`](../phases/CP1.md).
+- Current results: 23 findings (High 4, Medium 12, Low 6, Informational 1; 18 confirmed, 4 probable,
+  1 unverified); 114 checks (78 verified, 22 partial, 14 blocked); blocking findings per release type:
+  demo 0, public 5, account 8, native 9, paid 16 (TECHNICAL-REPORT §10).
+- Re-run commands (repository root; build with `npm run build`, serve with
+  `npx vite preview --host 127.0.0.1 --port 4173 --strictPort`):
+
+```text
+for tz in Europe/Amsterdam UTC America/New_York; do TZ=$tz node --import ./docs/audits/AUD-001/evidence/harnesses/register.mjs docs/audits/AUD-001/evidence/harnesses/tariff_cases.mjs; done   # exit 1 each (known app failures)
+TZ=Europe/Amsterdam node --import ./docs/audits/AUD-001/evidence/harnesses/register.mjs docs/audits/AUD-001/evidence/harnesses/zone_cases.mjs          # exit 1 (F002, F008)
+AUDIT_FAKE_SUPABASE=1 TZ=Europe/Amsterdam node --import ./docs/audits/AUD-001/evidence/harnesses/register.mjs docs/audits/AUD-001/evidence/harnesses/sync_cases.mjs   # exit 1 (F003, F009)
+NODE_PATH=<global> AXE=<axe-core 4.10.3> node docs/audits/AUD-001/evidence/harnesses/e2e.cjs docs/audits/AUD-001/evidence/logs/cp1 docs/audits/AUD-001/reports/source/screens   # exit 1 (14 app failures)
+NODE_PATH=<global> AXE=<axe-core> node docs/audits/AUD-001/evidence/harnesses/a11y.cjs docs/audits/AUD-001/evidence/logs/cp1        # exit 1 (F013)
+NODE_PATH=<global> node docs/audits/AUD-001/evidence/harnesses/e2e_receipt_evening.cjs docs/audits/AUD-001/evidence/logs/cp1      # exit 1 (F021)
+NODE_PATH=<global> node docs/audits/AUD-001/evidence/harnesses/sw_update.cjs docs/audits/AUD-001/evidence/logs/cp1                # exit 0
+NODE_PATH=<global> node docs/audits/AUD-001/evidence/harnesses/perf.cjs docs/audits/AUD-001/evidence/logs/cp1 5                   # observation
+python3 docs/audits/AUD-001/evidence/harnesses/build_registers.py && python3 docs/audits/AUD-001/evidence/harnesses/build_testlog.py
+(cd docs/audits/AUD-001 && python3 evidence/harnesses/office_check.py)                                                          # exit 0
+```
+
+- Items for the re-reviewer to scrutinise: evidence-class counting rule (TECHNICAL-REPORT §6); gate matrix
+  judgements for F005/F006/F009 and the "R" roles; F023 dispositions; fake-backend semantics
+  (`evidence/harnesses/FAKE-SUPABASE-SEMANTICS.md`); remaining fixed waits in e2e.cjs (screenshots and the
+  quota-stop observation only); slides above the ~35-word aim (VISUAL-QA CP1).
+- Still open: A03, A04, A05, A07, A08 (Microsoft Office), A09 (screen reader), Node 24, Safari/Firefox, U2.
+- Status: **ready for independent re-review — not independently approved. Remediation and merge pending.**
