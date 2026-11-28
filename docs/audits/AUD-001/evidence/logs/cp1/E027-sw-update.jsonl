@@ -1,0 +1,5 @@
+{"id":"T11-01a","kind":"assert","desc":"Precondition/transition: new SW version took control of the open page (controllerchange)","expected":true,"actual":true,"pass":true}
+{"id":"T11-01b","kind":"assert","desc":"Active session and screen unchanged across the SW version change (no reload)","expected":"same session, still on #/session","actual":{"sameSession":true,"onSession":true},"pass":true}
+{"id":"T11-01c","kind":"assert","desc":"Receipt (lazily loaded PDF code) still downloads after the SW update","expected":"download","actual":"download","pass":true}
+{"id":"T11-01d","kind":"assert","desc":"App reloads under version B","expected":true,"actual":{"rendered":true,"servingB":true},"pass":true}
+{"summary":true,"assertions":4,"failed":0,"failedIds":[]}

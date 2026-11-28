@@ -2,6 +2,9 @@
 // AUDIT_FAKE_SUPABASE=1 TZ=Europe/Amsterdam node --import ./docs/audits/AUD-001/evidence/harnesses/register.mjs \
 //   docs/audits/AUD-001/evidence/harnesses/sync_cases.mjs
 // Synthetic users/plates only. No network: fake-supabase.mjs is in-memory.
+// Exit: 0 all assertions pass, 1 assertion failure(s) (client-logic behaviour under the fake),
+// 2 harness error. Modelled semantics and limits: FAKE-SUPABASE-SEMANTICS.md.
+process.on('uncaughtException', e => { console.log(JSON.stringify({ harnessError: String(e.stack || e) })); process.exit(2) })
 class MemStorage { constructor() { this.m = new Map() } getItem(k) { return this.m.has(k) ? this.m.get(k) : null } setItem(k, v) { this.m.set(k, String(v)) } removeItem(k) { this.m.delete(k) } }
 globalThis.window = globalThis
 const devices = { A: new MemStorage(), B: new MemStorage() }
@@ -77,7 +80,7 @@ rec('T06-S6', 'Second account signs in on same device: previous sessions visible
 rec('T06-S6b', 'Second account: previous account rows pushed into new account', 0, [...fake.server.sessions.keys()].filter(k => k.startsWith('00000000-0000-4000-8000-000000000002')).length)
 
 // S7 positive control: guest data declined at login is not uploaded
-fresh(); fake.auth.current = null
+fresh(); await settle(); fake.auth.current = null
 startSession({ plate: 'XX999X', purpose: 'personal', pos: [52.0, 4.0], t: T }); stopSession(); await settle()
 fake.auth.current = USER
 await sync.pullAll({ adopt: false }); await settle()
@@ -95,6 +98,9 @@ const rows = [...fake.server.sessions.values()]
 rec('T06-S8', 'Device B sees running session after pull (positive control)', true, activeOnB)
 rec('T06-S8b', 'Both devices stop: server keeps one row per session id', 1, rows.length)
 
+const KNOWN = { 'T06-S1': 'F003', 'T06-S2': 'F003', 'T06-S3': 'F003', 'T06-S5': 'F003', 'T06-S4': 'F009' }
 let failed = 0
-for (const r of results) { if (!r.pass) failed++; console.log(JSON.stringify(r)) }
-console.log(JSON.stringify({ summary: true, cases: results.length, failed }))
+for (const r of results) { if (!r.pass) failed++; console.log(JSON.stringify({ kind: 'assert', ...r })) }
+const f = results.filter(r => !r.pass).map(r => r.id)
+console.log(JSON.stringify({ summary: true, assertions: results.length, failed, failedIds: f, knownFindingLinks: f.map(i => `${i}:${KNOWN[i] || 'UNEXPLAINED'}`) }))
+process.exit(failed ? 1 : 0)

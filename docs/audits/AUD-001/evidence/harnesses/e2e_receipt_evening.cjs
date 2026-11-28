@@ -1,5 +1,6 @@
 // T07-15: receipt basis for a session started outside paid hours that runs into them.
 // Same prerequisites/safety as e2e.cjs. node e2e_receipt_evening.cjs <outdir>
+// Exit: 0 pass, 1 assertion failure, 2 harness error. Not a tariff-harness case (F021 is receipt presentation).
 const { chromium } = require('playwright')
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process')
 const BASE = 'http://127.0.0.1:4173/'; const OUT = path.resolve(process.argv[2])
@@ -18,10 +19,10 @@ const seed = { pw_profile: { name: 'Test Bestuurder', plate: 'ZZ999Z' }, pw_sett
   await page.getByRole('button', { name: 'Stop parkeren' }).click(); await page.waitForURL(/#\/summary/)
   const amount = await page.locator('.summary-amount').innerText()
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Download bewijs/ }).click()])
-  const p = path.join(OUT, 'E007-receipt-evening.pdf'); await dl.saveAs(p)
-  const txt = execFileSync('pdftotext', ['-layout', p, '-']).toString(); fs.writeFileSync(path.join(OUT, 'E007-receipt-evening.txt'), txt)
+  const p = path.join(OUT, 'E030-receipt-evening.pdf'); await dl.saveAs(p)
+  const txt = execFileSync('pdftotext', ['-layout', p, '-']).toString(); fs.writeFileSync(path.join(OUT, 'E030-receipt-evening.txt'), txt)
   const line = (txt.match(/Tarief\s+(.*)/) || [])[1]
-  const r = { id: 'T07-15', desc: 'Start Mon 23:15 (free), stop Tue 09:45 (45 paid min at €6.42/h)', startHint: hint, expectedAmount: '€4,82', amount, receiptTariffLine: line, expectedTariffLine: 'shows €6,42/uur', pass: /6,42/.test(line || '') }
-  fs.appendFileSync(path.join(OUT, 'E013-e2e.jsonl'), JSON.stringify({ t: new Date().toISOString(), ...r }) + '\n'); console.log(JSON.stringify(r))
-  await browser.close()
-})().catch(e => { console.error(e); process.exit(1) })
+  const r = { id: 'T07-15', kind: 'assert', desc: 'Start Mon 23:15 (free), stop Tue 09:45 (45 paid min at €6.42/h)', startHint: hint, expectedAmount: '€4,82', amount, receiptTariffLine: line, expectedTariffLine: 'shows €6,42/uur', pass: /6,42/.test(line || '') }
+  fs.writeFileSync(path.join(OUT, 'E030-receipt-evening.jsonl'), JSON.stringify({ t: new Date().toISOString(), ...r }) + '\n'); console.log(JSON.stringify(r))
+  await browser.close(); process.exitCode = r.pass ? 0 : 1
+})().catch(e => { console.log(JSON.stringify({ harnessError: String(e.stack) })); process.exit(2) })

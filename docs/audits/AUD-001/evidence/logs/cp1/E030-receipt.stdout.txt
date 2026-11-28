@@ -1,0 +1,1 @@
+{"id":"T07-15","kind":"assert","desc":"Start Mon 23:15 (free), stop Tue 09:45 (45 paid min at €6.42/h)","startHint":"Gratis nu · betaalde zone, tarief vanaf di 09:00","expectedAmount":"€4,82","amount":"€4,82","receiptTariffLine":"€0,00/uur, deels buiten betaalde uren","expectedTariffLine":"shows €6,42/uur","pass":false}

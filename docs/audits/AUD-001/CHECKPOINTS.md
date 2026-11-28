@@ -68,3 +68,20 @@ Use templates/PHASE-CHECKPOINT.md. Preserve earlier entries.
 ## P06 addendum — 2026-11-28T10:20Z (UTC)
 
 - Updated ACCESS/HANDOFF/REVIEW-CHECKLIST/STATE/P06 to reflect verified GitHub persistence; regenerated MANIFEST.csv; pushed follow-up commit (hash verified with git ls-remote, see git log).
+
+---
+
+# Correction pass CP1 (after independent quality review)
+
+## CP1-C00 — start — 2026-11-28 (UTC)
+
+- Original audit records above are preserved unchanged; CP1 entries follow.
+- Remote origin = https://github.com/jurgen-th/ParkMatiq; branch audit/AUD-001-framework; working tree clean.
+- Starting HEAD = reviewed commit 05386492cea32a8477cb573675e1056de4837ec1 (local = origin).
+- Application files identical to baseline c49bdea (0 non-audit paths in diff).
+- Next exact action: correct harness assertions/exit codes, add focused validations.
+
+## CP1-C01 — harness corrections and reruns — 2026-11-28 (UTC)
+
+- Reran: tariff (3 TZ, exit 1 each: app failures only), zone (exit 1: F002, F008), sync (exit 1: F003/F009), e2e (exit 1: 14/38 app failures, 0 harness errors), a11y (exit 1), receipt (exit 1), SW update (exit 0), perf (observation, exit 0). Logs: evidence/logs/cp1/.
+- Next: registers overlay and reports.

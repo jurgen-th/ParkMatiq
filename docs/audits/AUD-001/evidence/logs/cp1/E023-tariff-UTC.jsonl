@@ -1,0 +1,28 @@
+{"id":"T03-01","tz":"UTC","cat":"TZ","kind":"assert","desc":"Mon 10:00-10:30, €3/h window 09-18 → €1.50","expected":1.5,"actual":1.5,"pass":true}
+{"id":"T03-02","tz":"UTC","cat":"TZ","kind":"assert","desc":"Mon 08:30-09:30 starts before paid window → €1.50","expected":1.5,"actual":0,"pass":false}
+{"id":"T03-03","tz":"UTC","cat":"TZ","kind":"assert","desc":"Mon 17:59-18:01 minute boundary → €0.05","expected":0.05,"actual":0.1,"pass":false}
+{"id":"T03-04","tz":"UTC","cat":"TZ","kind":"assert","desc":"Mon 09:00-18:00 with €10 day cap → €10","expected":10,"actual":10,"pass":true}
+{"id":"T03-05","tz":"UTC","cat":"TZ","kind":"assert","desc":"Mon 09:00 → next Mon 09:00, one paid Monday window, no cap → €27","expected":27,"actual":27,"pass":true}
+{"id":"T03-06","tz":"UTC","cat":"TZ","kind":"assert","desc":"Mon 23:30 → Tue 00:30 across midnight (€2/h both sides) → €2.00","expected":2,"actual":1,"pass":false}
+{"id":"T03-07","tz":"UTC","cat":"TZ","kind":"assert","desc":"Thu 31 Dec 23:00 → Fri 1 Jan 01:00, 24h €1/h → €2","expected":2,"actual":2,"pass":true}
+{"id":"T03-08","tz":"UTC","cat":"TZ","kind":"assert","desc":"DST spring: Sat 28 Mar 12:00 → Sun 29 Mar 12:00 (23 real h) at €1/h → €23","expected":23,"actual":23,"pass":true}
+{"id":"T03-09","tz":"UTC","cat":"TZ","kind":"assert","desc":"DST autumn: Sat 24 Oct 12:00 → Sun 25 Oct 12:00 (25 real h) at €1/h → €25","expected":25,"actual":25,"pass":true}
+{"id":"T03-13","tz":"UTC","cat":"TZ","kind":"assert","desc":"rateAt Mon 08:30 Amsterdam (before 09:00 window) → 0","expected":0,"actual":0,"pass":true}
+{"id":"T03-14","tz":"UTC","cat":"TZ","kind":"assert","desc":"rateAt Mon 09:30 Amsterdam → €3","expected":3,"actual":0,"pass":false}
+{"id":"T03-15","tz":"UTC","cat":"TZ","kind":"assert","desc":"costOf session Mon 08:30-09:30 Amsterdam → €1.50","expected":1.5,"actual":0,"pass":false}
+{"id":"T03-21","tz":"UTC","cat":"TZ","kind":"assert","desc":"paidUntil Mon 23:30 with touching windows → Tue 01:00 (instant)","expected":1796083200000,"actual":null,"pass":false}
+{"id":"T03-22","tz":"UTC","cat":"TZ","kind":"assert","desc":"DST spring: paid window Sun 01:00-04:00 (2 real h) at €1/h, stay Sun 00:00→05:00 → €2","expected":2,"actual":2,"pass":true}
+{"id":"T03-23","tz":"UTC","cat":"TZ","kind":"assert","desc":"DST autumn: paid window Sun 01:00-04:00 (4 real h) at €1/h, stay Sun 00:00→05:00 → €4","expected":4,"actual":3,"pass":false}
+{"id":"T03-24","tz":"UTC","cat":"TZ","kind":"assert","desc":"DST spring: paidUntil at Sun 01:30 CET → 04:00 CEST (instant)","expected":1774749600000,"actual":null,"pass":false}
+{"id":"T03-25","tz":"UTC","cat":"TZ","kind":"assert","desc":"DST spring: nextPaidStart from Sat 28 Mar 23:00 → Sun 01:00 CET (instant)","expected":1774742400000,"actual":1774746000000,"pass":false}
+{"id":"T03-10","tz":"UTC","cat":"INVALID","kind":"assert","desc":"End before start → €0","expected":0,"actual":0,"pass":true}
+{"id":"T03-11","tz":"UTC","cat":"INVALID","kind":"assert","desc":"Unparseable startTime → €0 (no NaN)","expected":0,"actual":0,"pass":true}
+{"id":"T03-12","tz":"UTC","cat":"OVERLAP","kind":"assert","desc":"Oss s536 Mon 10:00-12:00 at €3/h → €6 (minutes billed once)","expected":6,"actual":12,"pass":false}
+{"id":"T03-17","tz":"UTC","cat":"PARSE","kind":"assert","desc":"parseAmount(\"12,50\") → 12.5","expected":12.5,"actual":12.5,"pass":true}
+{"id":"T03-18","tz":"UTC","cat":"PARSE","kind":"assert","desc":"parseAmount(\"1.000,50\") (Dutch thousands separator) → 1000.5","expected":1000.5,"actual":1,"pass":false}
+{"id":"T03-26","tz":"UTC","cat":"PARSE","kind":"assert","desc":"parseAmount(\"1.000\") (Dutch thousand) → 1000, not 1","expected":1000,"actual":1,"pass":false}
+{"id":"T03-20","tz":"UTC","cat":"LONG","kind":"assert","desc":"Session of 401 weeks bills 401 Monday windows (€10,827) or is bounded explicitly","expected":10827,"actual":1566,"pass":false}
+{"id":"T03-16","tz":"UTC","cat":"CAP","kind":"observe","desc":"effectiveDayCap(zone 20, user 5): driver ceiling becomes the recorded day cap (F007 observed behaviour)","actual":5,"note":"Whether a personal maximum warns, stops or caps is an open product decision"}
+{"id":"T03-19","tz":"UTC","cat":"ROUNDING","kind":"observe","desc":"formatEuro(1.005) display rounding of a half-cent value","actual":"€1,00","note":"Binary float: 1.005 → \"€1,00\". Stored costs are unrounded floats; rounding policy (display vs stored, half-up vs banker's) is undefined"}
+{"id":"T03-27","tz":"UTC","cat":"ROUNDING","kind":"observe","desc":"Stored cost of 7 min at €2.39/h is an unrounded float","actual":0.2788333333333334,"note":"Display shows 2 decimals; stored value keeps full precision"}
+{"summary":true,"tz":"UTC","assertions":24,"passed":11,"failed":13,"failedIds":["T03-02","T03-03","T03-06","T03-14","T03-15","T03-21","T03-23","T03-24","T03-25","T03-12","T03-18","T03-26","T03-20"],"knownFindingLinks":["T03-02:F005","T03-03:F005","T03-06:F005","T03-14:F005","T03-15:F005","T03-21:F005","T03-23:F005","T03-24:F005","T03-25:F005","T03-12:F006","T03-18:F023","T03-26:F023","T03-20:F023"],"observations":3,"byCategory":{"TZ":{"pass":8,"fail":9},"INVALID":{"pass":2,"fail":0},"OVERLAP":{"pass":0,"fail":1},"PARSE":{"pass":1,"fail":2},"LONG":{"pass":0,"fail":1}}}
