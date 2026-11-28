@@ -54,11 +54,10 @@ unchecked for the independent reviewer. Self-assessment per criterion:
 | 13 | Editable DOCX and visual PPTX with sources and notes | pass | reports/*.docx, *.pptx, reports/source/ |
 | 14 | Every page/slide rendered, inspected, corrected | pass | VISUAL-QA.md, previews/ |
 | 15 | Partner artifacts match IDs, counts, scope, baseline | pass | E022 cross-check |
-| 16 | Manifest hashes and links verified; phases/checkpoints persisted | pass (local) | MANIFEST.csv; link check 0 broken; P00–P06 |
+| 16 | Manifest hashes and links verified; phases/checkpoints persisted | pass | MANIFEST.csv; link check 0 broken; P00–P06 |
 | 17 | No app/config/dependency/schema change, deploy, remediation or merge | pass | `git diff --name-only c49bdea HEAD` → audit folder only |
 | 18 | Final diff limited to docs/audits/AUD-001 | pass | same |
-| 19 | GitHub persistence verified or blockers reported | **not met — blocker reported** | push HTTP 403 (ACCESS A01) |
+| 19 | GitHub persistence verified or blockers reported | pass | 403 during P00–P05; push verified at P06 via `git ls-remote` (ACCESS A01) |
 | 20 | Independent review pending; remediation/merge await approval | pass | HANDOFF, STATE.json |
 
-Overall: **complete with limitations, not fully verified** (live/native/provider checks blocked;
-GitHub persistence not achieved).
+Overall: **complete with limitations, not fully verified** (live/native/provider checks blocked).

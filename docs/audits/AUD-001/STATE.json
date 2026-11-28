@@ -9,7 +9,7 @@
   "setup_date": "2026-11-28",
   "last_updated": "2026-11-28",
   "current_phase": "P06",
-  "current_task": "Audit complete with limitations; awaiting push access and independent review",
+  "current_task": "Audit complete with limitations; pushed to GitHub; awaiting independent review",
   "phases": {
     "P00": "complete",
     "P01": "complete",
@@ -35,12 +35,10 @@
     "P06 self-check, link/secret/diff checks, HANDOFF.md, MANIFEST.csv"
   ],
   "next_actions": [
-    "Owner: restore GitHub push access (ACCESS A01) and push audit/AUD-001-framework",
     "Independent quality review (ChatGPT) using reports/HANDOFF.md",
     "Owner decisions and remediation approval (all pending)"
   ],
   "blockers": [
-    "A01 push HTTP 403 \u2014 commits local only",
     "A03 no disposable Supabase",
     "A04 no native toolchain/devices",
     "A05 provider terms unreachable/contracts absent",
@@ -147,5 +145,6 @@
     "verified": 70,
     "partial": 17,
     "blocked": 13
-  }
+  },
+  "github_persistence": "verified at P06 (git ls-remote matched local HEAD 8ffc8a9; final commit recorded in CHECKPOINTS.md)"
 }

@@ -13,7 +13,7 @@ was changed, fixed, deployed or merged.
 | Application baseline | `c49bdea6589d56bb5939662ae4930303526c5da9` |
 | Framework HEAD at start | `d271809370873fade477edc4c30290f2f114da11` |
 | Audit commits (local) | `0e944e7` P00 · `6bd1e01` interim · `a826f6a` interim · `96d9630` P01–P03 · `7b44a6b` P04 · `5822df0` P05 · final P06 commit (see CHECKPOINTS.md / `git log`) |
-| GitHub persistence | **Not achieved.** Every push failed with HTTP 403 (`Claude doesn't have GitHub access to jurgen-th/ParkMatiq for your organization`). The commits exist only in the session's local clone and in the bundle handed to the owner. See ACCESS.md A01. |
+| GitHub persistence | **Verified.** Pushes failed with HTTP 403 during P00–P05; at P06 the push succeeded and `git ls-remote origin audit/AUD-001-framework` returned the local HEAD. The final commit hash is recorded in CHECKPOINTS.md. See ACCESS.md A01. |
 
 ## 2. Where to look
 
@@ -78,7 +78,7 @@ package.json and lockfile were not changed.
 
 ## 5. Access gaps (ACCESS.md)
 
-A01 push blocked (403) · A03 no disposable Supabase project · A04 no Android/iOS toolchain or
+A01 push 403 during P00–P05 (resolved at P06) · A03 no disposable Supabase project · A04 no Android/iOS toolchain or
 devices · A05 provider terms/contracts unreachable · A07 deployed site headers out of scope.
 Also: Node 24 (CI) not available (Node 22 used); only Chromium; no screen reader.
 
@@ -110,8 +110,8 @@ devices), operations ownership, provider terms. Approve or reject each backlog i
 
 1. Read `README.md`, `STATE.json`, last entries of `CHECKPOINTS.md`.
 2. Verify `git status` and `git diff --name-only c49bdea HEAD` (only `docs/audits/AUD-001/`).
-3. If push access is fixed: `git push -u origin audit/AUD-001-framework` and confirm the remote
-   ref equals the local HEAD; then record it in CHECKPOINTS.md and ACCESS.md A01.
+3. After any further commit: `git push -u origin audit/AUD-001-framework` and confirm with
+   `git ls-remote` that the remote ref equals the local HEAD; record it in CHECKPOINTS.md.
 4. To regenerate registers after edits: `python3 docs/audits/AUD-001/evidence/harnesses/build_registers.py`
    then rebuild partner files (commands in §4) and refresh `reports/MANIFEST.csv`.
 5. Blocked checks can be closed with the access listed in ACCESS.md; do not test live

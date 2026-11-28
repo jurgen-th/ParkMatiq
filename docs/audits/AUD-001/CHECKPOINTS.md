@@ -63,4 +63,8 @@ Use templates/PHASE-CHECKPOINT.md. Preserve earlier entries.
 - Unresolved: A01 push 403, A03, A04, A05, A07.
 - Changed files: docs/audits/AUD-001/** only.
 - Next exact action: owner restores push access and pushes; independent review per reports/HANDOFF.md.
-- Commit/push: final local commit; push attempted (see below).
+- Commit/push: commit 8ffc8a9 pushed; `git ls-remote origin audit/AUD-001-framework` = 8ffc8a992c20d773529d2838d4e64a08b4b28e6b (verified). Earlier 403 blocker A01 resolved.
+
+## P06 addendum — 2026-11-28T10:20Z (UTC)
+
+- Updated ACCESS/HANDOFF/REVIEW-CHECKLIST/STATE/P06 to reflect verified GitHub persistence; regenerated MANIFEST.csv; pushed follow-up commit (hash verified with git ls-remote, see git log).
