@@ -1,23 +1,30 @@
 # Access and execution prerequisites
 
-Setup verified GitHub read/write access for the connected account to
-`jurgen-th/ParkMatiq`. Claude Code's own GitHub credentials and push access
-have not been verified. Local shell clone during setup failed with
-`getaddrinfo() thread failed to start`; setup uses the GitHub connector instead.
-This is a setup environment limitation, not evidence of an application problem.
+Updated by Claude Code during AUD-001 execution (P00, 2026-11-28 UTC).
+Never place credentials here.
+
+The setup-time note (local clone failing with `getaddrinfo() thread failed to start`)
+did not recur: in the execution environment `git clone`/`fetch`/`checkout` of the
+existing branch succeeded over HTTPS through the environment's proxy.
 
 No backend, production, mobile-device or external-provider access was requested
-or tested. No audit commands have been run. Never place credentials here.
+or used. All executable checks ran locally against the baseline with synthetic data.
 
 | ID | Required access/tool | Current status | Affected checks | Safe alternative / next action |
 | --- | --- | --- | --- | --- |
-| A01 | Claude checkout and branch write access | Unverified | Persistence and GitHub delivery | Verify remote/ref and credentials in P00; retain local checkpoints if push blocked |
-| A02 | Local runtime/package install/test/browser tools | Unverified | Build and executable checks | Inspect actual versions/scripts; follow existing Node 24 CI baseline |
-| A03 | Disposable Supabase project and synthetic accounts | Not supplied | Live RLS, auth, sync and deletion verification | Static schema review; mark unexecuted live checks blocked |
-| A04 | Android/iOS toolchain and test devices | Not supplied | Native builds/background/permissions | Static config review; explicitly bound browser-only conclusions |
-| A05 | External provider test access and contracts | Not supplied | Payments, tariff freshness, EV live status | Inspect repository integration seams and documented provider gaps |
-| A06 | DOCX/PPTX authoring and render tools | Unverified | Partner deliverables and visual QA | Verify early in P00; record exact missing capability if unavailable |
+| A01 | Checkout and branch write access | **Verified** read; push verified at first checkpoint commit (see CHECKPOINTS.md) | Persistence and GitHub delivery | Local checkpoints kept regardless |
+| A02 | Local runtime/package install/test/browser tools | **Available**: Node v22.23.5 (CI uses Node 24 — not available here), npm 10.9.9, Playwright 1.63.0 + Chromium; `npm ci` exit 0 | Build and executable checks | Node 24 build parity remains unverified (D14-C05) |
+| A03 | Disposable Supabase project and synthetic accounts | **Not supplied** | D06/D07 live RLS, auth flows, recovery redirect, deletion cascade, deployed schema drift | Static schema review + fake-client sync harness; live checks marked blocked |
+| A04 | Android/iOS toolchain and test devices | **Not supplied** (no Android SDK, no Xcode/macOS) | D12 native build, permissions, background, notifications | Static config/dependency review; browser-only results explicitly bounded |
+| A05 | External provider test access and contracts | **Not supplied** | RDW freshness, CARTO/Nominatim/OCM terms and quotas, payment provider | Repository seams + public documentation where cited; contracts are owner decisions |
+| A06 | DOCX/PPTX authoring and render tools | **Available**: python-docx 1.2.0, python-pptx 1.0.2, LibreOffice 24.2.7.2 (headless), pdftoppm 24.02 | Partner deliverables and visual QA | — |
+| A07 | Deployed site (GitHub Pages) headers and runtime config | **Not in scope** (not authorised; would touch a live target) | D08 headers/CSP as deployed, D15 deployed config values | Inspect build output only; owner to verify deployed headers |
 
-For each discovered blocker add: ID, check IDs, needed capability, sanitized
-error, requested owner action, workaround, residual uncertainty and status.
-Ask for essential access only when independent work cannot proceed.
+## Blocker detail
+
+| Blocker | Check IDs | Needed capability | Sanitized error | Requested owner action | Workaround | Residual uncertainty | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A03 | D05-C08, D06-C02..C06, D07-C03..C08 | Disposable Supabase project with the repo schema applied, two synthetic users | n/a (not supplied) | Provide a throwaway project URL/anon key via a secure channel, or run the listed acceptance tests | Static review; fake client harness (E011) | Deployed RLS/grants/function may differ from `supabase/schema.sql` | open |
+| A04 | D12-C01..C07 | Android SDK + device/emulator; macOS + Xcode + iPhone | n/a | Run native acceptance tests in REMEDIATION-BACKLOG | Static review (E018) | Whether web APIs work inside the Capacitor WebView | open |
+| A05 | D04-C06..C08, D15-C07 | Provider terms/contracts, live feeds | n/a | Confirm licences and quotas with CARTO, OSMF/Nominatim, Open Charge Map, RDW; choose payment provider | Public documentation review only | Commercial-use permission and quota limits | open |
+| A07 | D08-C06, D15-C03 | Read-only HTTP header check of deployed site | n/a | Owner confirms header policy of the live site | `dist/` inspection (E016) | Deployed header set | open |

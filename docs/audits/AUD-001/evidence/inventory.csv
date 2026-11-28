@@ -1,0 +1,96 @@
+path,review_classification,domain,evidence,reason
+.env.example,reviewed,D02;D08;D11;D12;D14;D15,E001,Configuration/build file read in full
+.github/workflows/deploy.yml,reviewed,D02;D08;D11;D12;D14;D15,E001,Configuration/build file read in full
+.gitignore,reviewed,D02;D08;D11;D12;D14;D15,E001,Configuration/build file read in full
+README.md,reviewed,D02;D08;D11;D12;D14;D15,E001,Configuration/build file read in full
+capacitor.config.json,reviewed,D02;D08;D11;D12;D14;D15,E001,Configuration/build file read in full
+docs/architecture/README.md,reviewed,D01;D02;D15,E001,Documented claims compared with implementation
+docs/decisions/0001-feature-based-architecture.md,reviewed,D01;D02;D15,E001,Documented claims compared with implementation
+docs/decisions/README.md,reviewed,D01;D02;D15,E001,Documented claims compared with implementation
+docs/product/README.md,reviewed,D01;D02;D15,E001,Documented claims compared with implementation
+index.html,reviewed,D02;D08;D11;D12;D14;D15,E001,Configuration/build file read in full
+package-lock.json,generated/data sampled,D08;D14,E003;E004,"Lockfile: lifecycle scripts reviewed, installed with npm ci, scanned with npm audit; not line-reviewed"
+package.json,reviewed,D02;D08;D11;D12;D14;D15,E001,Configuration/build file read in full
+public/apple-touch-icon.png,reviewed (binary asset),D10;D11,E002,Icon asset; referenced by manifest; dimensions checked in build output
+public/icon-192.png,reviewed (binary asset),D10;D11,E002,Icon asset; referenced by manifest; dimensions checked in build output
+public/icon-512-maskable.png,reviewed (binary asset),D10;D11,E002,Icon asset; referenced by manifest; dimensions checked in build output
+public/icon-512.png,reviewed (binary asset),D10;D11,E002,Icon asset; referenced by manifest; dimensions checked in build output
+public/notification-click.js,reviewed,D01-D15,E001,Full static read at baseline
+scripts/build-zones.py,reviewed,D01-D15,E001,Full static read at baseline
+scripts/make-icons.py,reviewed,D01-D15,E001,Full static read at baseline
+src/app/App.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/app/providers.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/app/router.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/components/common/Icons.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/components/common/NavigateSheet.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/components/common/PlateBadge.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/components/layout/BottomNav.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/data/nl-parking-zones.geojson,generated/data sampled,D03;D04;D13,E005;E006;E007,"4.06 MB generated RDW snapshot; parsed fully by harness, schema/duplicate/overlap checks; geometry sampled, not visually verified street by street"
+src/features/auth/pages/Login.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/auth/pages/Register.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/auth/pages/ResetPassword.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/charging/components/ChargePoints.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/onboarding/pages/Onboarding.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-history/components/Insights.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-history/pages/History.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/components/AutoStartPrompt.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/components/PurposeToggle.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/components/StopPrompt.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/components/VehiclePicker.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/hooks/useDriveDetection.js,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/hooks/useParkingReminder.js,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/pages/ActiveSession.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/pages/Home.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/startSession.js,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-session/stopSession.js,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-zones/components/ParkingZones.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/parking-zones/components/ZonePicker.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/receipts/pages/Summary.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/settings/components/PermitZones.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/settings/pages/Privacy.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/features/settings/pages/Settings.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/main.jsx,reviewed,D01-D15,E001,Full static read at baseline
+src/services/backend/supabase.js,reviewed,D01-D15,E001,Full static read at baseline
+src/services/backend/sync.js,reviewed,D01-D15,E001,Full static read at baseline
+src/services/charging/index.js,reviewed,D01-D15,E001,Full static read at baseline
+src/services/geolocation/index.js,reviewed,D01-D15,E001,Full static read at baseline
+src/services/notifications/index.js,reviewed,D01-D15,E001,Full static read at baseline
+src/services/receipts/index.js,reviewed,D01-D15,E001,Full static read at baseline
+src/services/storage/index.js,reviewed,D01-D15,E001,Full static read at baseline
+src/services/tariffs/index.js,reviewed,D01-D15,E001,Full static read at baseline
+src/styles/index.css,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/chargePoints.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/dataExport.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/driveDetect.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/geocode.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/insights.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/map.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/navigation.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/notifications.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/pdf.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/periods.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/periods.test.mjs,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/plate.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/purpose.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/storage.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/tariff.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/theme.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/vehicles.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/zoneSearch.js,reviewed,D01-D15,E001,Full static read at baseline
+src/utils/zones.js,reviewed,D01-D15,E001,Full static read at baseline
+supabase/schema.sql,reviewed,D01-D15,E001,Full static read at baseline
+vite.config.js,reviewed,D02;D08;D11;D12;D14;D15,E001,Configuration/build file read in full
+docs/audits/AUD-001/ACCESS.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/CHECKPOINTS.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/CLAUDE-MASTER-PROMPT.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/COVERAGE.csv,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/DELIVERABLES.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/METHOD.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/README.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/REVIEW-CHECKLIST.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/SCOPE.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/STATE.json,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/templates/EVIDENCE.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/templates/FINDING.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/templates/PARTNER-REPORT-OUTLINE.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
+docs/audits/AUD-001/templates/PHASE-CHECKPOINT.md,irrelevant (audit framework),n/a,,Audit framework added after baseline; not application code
