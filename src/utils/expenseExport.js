@@ -59,6 +59,29 @@ export function monthSessions(sessions, date = new Date()) {
     .sort((a, b) => new Date(a.startTime) - new Date(b.startTime))
 }
 
+// The month the export should offer: this one while it has sessions in it,
+// otherwise the most recent one that does. On the first of the month there is
+// usually nothing yet, which is exactly when someone sits down to file the
+// month that just ended — hiding the button then would be the one moment it
+// was wanted. Null when there are no sessions at all.
+export function monthToExport(sessions, now = new Date()) {
+  if (monthSessions(sessions, now).length) return now
+  let latest = null
+  for (const s of sessions) {
+    const d = new Date(s.startTime)
+    if (!Number.isNaN(+d) && (!latest || d > latest)) latest = d
+  }
+  return latest
+}
+
+export function monthLabel(date) {
+  return date.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })
+}
+
+export function isSameMonth(a, b) {
+  return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
+}
+
 export function buildCsv(sessions) {
   const rows = rowsFor(sessions)
   const total = sessions.reduce((sum, s) => sum + sessionCost(s), 0)
