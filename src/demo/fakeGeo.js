@@ -7,12 +7,16 @@
 
 import { DEMO_ZONES } from './seed'
 
-const START = DEMO_ZONES[1] // Oosterpoort: a paid zone with a cheaper neighbour
+// Only a fallback. The demo starts wherever the device actually is — showing
+// a parking app in a city the audience is not standing in invites the one
+// question the demo cannot answer. Groningen is used when the real fix is
+// refused or does not arrive.
+const FALLBACK = DEMO_ZONES[1] // Oosterpoort: a paid zone with a cheaper neighbour
 
 const state = {
   speed: 0,                 // m/s, set by the panel
-  lat: START.lat,
-  lon: START.lon,
+  lat: FALLBACK.lat,
+  lon: FALLBACK.lon,
 }
 
 const watchers = new Map()
@@ -67,6 +71,20 @@ function tick() {
 export function installFakeGeolocation() {
   const geo = navigator.geolocation || (navigator.geolocation = {})
 
+  // Grab the real fix before the patch goes in, then move the simulation to
+  // it. Asynchronous on purpose: waiting for GPS before the app mounts would
+  // hold up first paint for as long as the device feels like taking, and the
+  // fallback is a perfectly good place to start from in the meantime.
+  const realGetCurrentPosition = geo.getCurrentPosition?.bind(geo)
+  const located = new Promise(resolve => {
+    if (!realGetCurrentPosition) return resolve()
+    realGetCurrentPosition(
+      ({ coords }) => { teleport(coords.latitude, coords.longitude); resolve() },
+      () => resolve(), // refused or unavailable: stay on the fallback
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+    )
+  })
+
   geo.watchPosition = success => {
     const id = nextId++
     watchers.set(id, success)
@@ -78,5 +96,9 @@ export function installFakeGeolocation() {
     watchers.delete(id)
     if (!watchers.size && timer) { clearInterval(timer); timer = null }
   }
-  geo.getCurrentPosition = success => success(sample())
+  // Answered once the real fix has landed, so the screen that asks "where am
+  // I" gets the right answer rather than the fallback. The map shows its
+  // default view until then — exactly what the unpatched app does while the
+  // device is still working it out.
+  geo.getCurrentPosition = success => { located.then(() => success(sample())) }
 }

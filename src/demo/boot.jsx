@@ -16,6 +16,7 @@ const KEYS = {
   settings: 'pw_settings',
   prompts: 'pw_prompts',
   active: 'pw_active',
+  lastPos: 'pw_last_pos',
 }
 
 function seed() {

@@ -47,6 +47,11 @@ export function saveSettings(patch) {
   return next
 }
 
+// Local only, like the prompt log below: the map's opening view, not account
+// data, and not somewhere to upload the driver's whereabouts.
+export const getLastPos = local.getLastPos
+export const setLastPos = local.setLastPos
+
 // Prompt log. Local only: it is a record of what the app asked and what the
 // driver answered, used by the history screen, not account data worth syncing.
 export const getPrompts = local.getPrompts

@@ -2308,3 +2308,10 @@ html[data-theme='dark'] .prompt-pct { color: var(--yellow); }
 }
 
 .zone-here-label::before { display: none; }
+
+/* A zone singled out from the cheaper-neighbour hint, not the one you are in. */
+.zone-focus-label {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px dashed var(--navy);
+}

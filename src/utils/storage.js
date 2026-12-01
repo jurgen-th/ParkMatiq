@@ -134,6 +134,25 @@ export function clearAllData() {
 const PROMPTS_KEY = 'pw_prompts'
 export const MAX_PROMPTS = 1000
 
+// Where the map should open before this session's fix arrives, so the app
+// does not show a different city for the second or two the device needs.
+//
+// Local only, and deliberately never routed through saveSettings: settings
+// are mirrored to the server, and the driver's whereabouts are not something
+// to upload for the sake of a nicer first paint. Rounded to ~100 m for the
+// same reason — it only has to pick the right town.
+const LAST_POS_KEY = 'pw_last_pos'
+
+export function getLastPos() {
+  const v = read(LAST_POS_KEY, null)
+  return Array.isArray(v) && v.length === 2 ? v : null
+}
+
+export function setLastPos([lat, lon]) {
+  const round = n => Math.round(n * 1000) / 1000
+  localStorage.setItem(LAST_POS_KEY, JSON.stringify([round(lat), round(lon)]))
+}
+
 export function getPrompts() {
   return read(PROMPTS_KEY, [])
 }

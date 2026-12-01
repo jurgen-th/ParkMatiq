@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from 'react-leaflet'
-import { getProfile, getActiveSession, getSettings, saveSettings } from '../../../services/storage'
+import { getProfile, getActiveSession, getSettings, saveSettings, getLastPos, setLastPos } from '../../../services/storage'
 import { rateForSession, rateForZone, nearbyZones, zoneForPoint, formatEuro } from '../../../services/tariffs'
 import { loadZones } from '../../../utils/zones'
 import { tariffHint } from '../../../utils/tariffText'
@@ -23,6 +23,9 @@ import { vehicleList, defaultPlate } from '../../../utils/vehicles'
 import { startSession } from '../startSession'
 import { IconPlay, IconLocate, IconSearch, IconBolt, IconNavigate } from '../../../components/common/Icons'
 
+// Only reached on a device that has never had a fix: otherwise the map opens
+// where it last saw the driver, so a cold start does not flash a city they
+// are nowhere near while the GPS is still answering.
 const DEFAULT_CENTER = [51.9225, 4.47917] // Rotterdam
 const GEO_OPTS = { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
 
@@ -95,6 +98,9 @@ function PinTracker({ active, onCenter, viewRef }) {
 export default function Home() {
   const navigate = useNavigate()
   const [profile,  setProfile]  = useState(null)
+  // Read once: this is the map's initial view, and recomputing it after mount
+  // would fight FlyToLocation for the camera.
+  const [openAt] = useState(() => getLastPos() || DEFAULT_CENTER)
   const [location, setLocation] = useState(null)
   const [accuracy, setAccuracy] = useState(null)
   const [active,   setActive]   = useState(null)
@@ -166,6 +172,7 @@ export default function Home() {
         ({ coords }) => {
           setLocation([coords.latitude, coords.longitude])
           setAccuracy(coords.accuracy ?? null)
+          setLastPos([coords.latitude, coords.longitude])
         },
         () => {},
         GEO_OPTS
@@ -309,7 +316,7 @@ export default function Home() {
     <div className="screen screen-home">
       <div className="map-full">
         <MapContainer
-          center={DEFAULT_CENTER}
+          center={openAt}
           zoom={13}
           zoomControl={false}
         >
