@@ -9,7 +9,7 @@ import { IconDownload } from '../../../components/common/Icons'
 import { purposeLabel } from '../../../utils/purpose'
 import Insights from '../components/Insights'
 import {
-  exportMonth, monthToExport, monthSessions as sessionsInMonth, monthLabel, isSameMonth,
+  exportMonth, monthToExport, monthSessions as sessionsInMonth, monthLabel, isSameMonth, totalsFor,
 } from '../../../utils/expenseExport'
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000
@@ -49,6 +49,7 @@ export default function History() {
   // recent month that has anything in it, which on the 1st is the previous one.
   const exportDate = monthToExport(sessions, now)
   const exportRows = exportDate ? sessionsInMonth(sessions, exportDate) : []
+  const exportTotals = totalsFor(exportRows)
   const budgetNum = parseAmount(budget)
   const hasBudget = budgetNum != null
   const budgetPct = hasBudget ? Math.min(100, (spent / budgetNum) * 100) : 0
@@ -119,7 +120,7 @@ export default function History() {
               {isSameMonth(exportDate, now) ? 'Deze maand' : monthLabel(exportDate)} als CSV
             </button>
             <span className="export-hint">
-              {exportMsg || `${exportRows.length} sessie${exportRows.length === 1 ? '' : 's'} · privé en zakelijk gescheiden`}
+              {exportMsg || `${exportRows.length} sessie${exportRows.length === 1 ? '' : 's'} · ${formatEuro(exportTotals.total)}, waarvan ${formatEuro(exportTotals.business)} zakelijk`}
             </span>
           </div>
         )}

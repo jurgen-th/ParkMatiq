@@ -1,18 +1,23 @@
-// One month of sessions as a spreadsheet, for the person who has to file them.
+// One month of sessions as a file an accounting package can import.
 //
-// This is not the AVG export in dataExport.js: that one is everything the app
-// holds, as JSON, for portability. This is the bookkeeping view — one row per
-// session, privé and zakelijk labelled, totals at the bottom — so a month can
-// be claimed back without opening twenty PDF receipts.
+// Not the AVG export in dataExport.js: that one is everything the app holds,
+// as JSON, for portability. This is the bookkeeping view — and it is shaped
+// for a machine, not for reading. Moneybird, e-Boekhouden and the rest expect
+// a clean rectangle: a header row, then nothing but data. Totals, blank lines
+// and anything decorative at the bottom are what make an import fail or
+// silently book a junk row, so none of that is here. The totals live on the
+// history screen, where a person reads them.
+//
+// Every column has to earn its place by being something a bookkeeping entry
+// needs: when, what it was, how much, and enough reference to trace it back.
+// Start and end times, duration and the hourly rate are session trivia — they
+// are on the PDF receipt if a line is ever queried.
 
 import { sessionCost } from '../services/tariffs'
 import { purposeLabel } from './purpose'
 import { download } from './dataExport'
 
-const COLUMNS = [
-  'Datum', 'Starttijd', 'Eindtijd', 'Duur (min)', 'Kenteken',
-  'Zone', 'Zone-ID', 'Doel', 'Tarief/uur', 'Bedrag (EUR)',
-]
+const COLUMNS = ['Datum', 'Omschrijving', 'Bedrag', 'Doel', 'Referentie']
 
 // Excel in a Dutch locale reads ; as the separator and , as the decimal mark.
 // A comma-separated file with dotted decimals opens as one column per row,
@@ -28,24 +33,27 @@ function euro(n) {
   return (Math.round(n * 100) / 100).toFixed(2).replace('.', ',')
 }
 
+// ISO dates: every importer accepts them, and 03-04 is a different day in
+// Amsterdam than it is in a package expecting month first.
+function isoDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 function rowsFor(sessions) {
   return sessions.map(s => {
     const start = new Date(s.startTime)
-    const end = s.endTime ? new Date(s.endTime) : null
-    const time = d => d
-      ? d.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })
-      : ''
+    // What the line will say in the ledger. The zone and the plate are the two
+    // things that make a parking charge recognisable months later.
+    const where = s.zoneDesc || 'parkeersessie'
+    const omschrijving = s.plate
+      ? `Parkeren ${where} (${s.plate})`
+      : `Parkeren ${where}`
     return [
-      start.toLocaleDateString('nl-NL'),
-      time(start),
-      time(end),
-      Math.round((s.duration || 0) / 60),
-      s.plate || '',
-      s.zoneDesc || '',
-      s.zoneId || '',
-      purposeLabel(s.purpose),
-      s.rate != null ? euro(s.rate) : '',
+      isoDate(start),
+      omschrijving,
       euro(sessionCost(s)),
+      purposeLabel(s.purpose),
+      s.zoneId ? `${s.zoneId}-${s.id}` : String(s.id),
     ]
   })
 }
@@ -82,20 +90,17 @@ export function isSameMonth(a, b) {
   return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
 }
 
-export function buildCsv(sessions) {
-  const rows = rowsFor(sessions)
-  const total = sessions.reduce((sum, s) => sum + sessionCost(s), 0)
+// The totals the CSV deliberately leaves out, for the screen to show instead.
+export function totalsFor(sessions) {
+  const sum = list => Math.round(list.reduce((a, s) => a + sessionCost(s), 0) * 100) / 100
   const business = sessions.filter(s => s.purpose === 'business')
-  const businessTotal = business.reduce((sum, s) => sum + sessionCost(s), 0)
+  return { total: sum(sessions), business: sum(business), businessCount: business.length }
+}
 
+export function buildCsv(sessions) {
   const lines = [
     COLUMNS.map(cell).join(SEP),
-    ...rows.map(r => r.map(cell).join(SEP)),
-    '',
-    // Both totals, because the business one is the number being claimed and
-    // nobody should have to re-add the column to find it.
-    [...Array(8).fill(''), cell('Totaal'), cell(euro(total))].join(SEP),
-    [...Array(8).fill(''), cell(`Totaal zakelijk (${business.length})`), cell(euro(businessTotal))].join(SEP),
+    ...rowsFor(sessions).map(r => r.map(cell).join(SEP)),
   ]
 
   // The BOM is what makes Excel read it as UTF-8; without it "Privé" arrives
