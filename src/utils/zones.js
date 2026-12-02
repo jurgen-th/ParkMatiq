@@ -1,4 +1,3 @@
-import zonesUrl from '../data/nl-parking-zones.geojson?url'
 
 // Single cached fetch of the bundled GeoJSON, shared by the map layer and the
 // tariff lookup so the file is only requested once.
@@ -11,7 +10,10 @@ let cache = null
 
 export function loadZones() {
   if (!cache) {
-    cache = fetch(zonesUrl)
+    // Imported lazily: the ?url form is a bundler feature, and keeping it off
+    // the module's top level lets the geometry below be unit-tested in Node.
+    cache = import('../data/nl-parking-zones.geojson?url')
+      .then(m => fetch(m.default))
       .then(r => {
         if (!r.ok) throw new Error(`zones ${r.status}`)
         return r.json()
@@ -41,6 +43,7 @@ export function featureBBox(f) {
   f.__bbox = [minLon, minLat, maxLon, maxLat]
   return f.__bbox
 }
+
 // ── neighbouring zones ───────────────────────────────────────────────────────
 // "The zone next door" has to mean next door. A cheaper zone two neighbourhoods
 // away is not an alternative to where you actually park, so proximity is
@@ -50,7 +53,7 @@ export function featureBBox(f) {
 
 const EARTH_M_PER_DEG = 111320
 
-function ringsOf(geom) {
+export function ringsOf(geom) {
   if (!geom) return []
   if (geom.type === 'Polygon') return [geom.coordinates[0]]
   if (geom.type === 'MultiPolygon') return geom.coordinates.map(p => p[0])
@@ -112,3 +115,23 @@ export function neighboursOf(target, data, maxMeters = 150) {
   return out.sort((a, b) => a.metres - b.metres)
 }
 
+
+// The point of `feature` closest to [lat, lon] — a walking target for a zone
+// the driver is not standing in, and somewhere to anchor its popup. A vertex
+// on the boundary rather than the polygon's centre: an L-shaped zone's centre
+// can sit in the middle of the block it wraps around.
+export function nearestPointOn(feature, lat, lon) {
+  const rings = ringsOf(feature.geometry)
+  if (!rings.length) return null
+  const cosLat = Math.cos((lat * Math.PI) / 180)
+  let best = null, bestD = Infinity
+  for (const ring of rings) {
+    for (const [rLon, rLat] of ring) {
+      const dx = (rLon - lon) * EARTH_M_PER_DEG * cosLat
+      const dy = (rLat - lat) * EARTH_M_PER_DEG
+      const d = Math.hypot(dx, dy)
+      if (d < bestD) { bestD = d; best = [rLat, rLon] }
+    }
+  }
+  return best
+}

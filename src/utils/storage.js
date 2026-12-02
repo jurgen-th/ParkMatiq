@@ -18,7 +18,8 @@ const DEFAULT_SETTINGS = {
   showCharging: false,    // EV charge-point layer on the Home map
   monthlyBudget: '',      // empty = no budget set
   maxDailyCost: '',       // driver's own ceiling per day; empty = no ceiling
-  endPreference: 'balanced',
+  startPreference: 'balanced', // how soon we ask to start; never starts by itself
+  endPreference: 'balanced',   // how soon we ask to stop; never stops by itself
   sessionPurpose: 'personal', // last choice on the start sheet: 'personal' | 'business'
   vehicles: [],           // [{ plate, label }] — see utils/vehicles.js
   lastPlate: null,        // vehicle preselected on the start sheet
@@ -123,6 +124,7 @@ export function clearAllData() {
   localStorage.removeItem(SETTINGS_KEY)
   localStorage.removeItem(OWNER_KEY)
 }
+
 // ── prompt log ───────────────────────────────────────────────────────────────
 // One record per resolved prompt. Sessions cannot carry this: a start prompt
 // the driver ignores produces no session at all, and a declined stop prompt
@@ -131,6 +133,25 @@ export function clearAllData() {
 // would make "acted on" a permanent 100%.
 const PROMPTS_KEY = 'pw_prompts'
 export const MAX_PROMPTS = 1000
+
+// Where the map should open before this session's fix arrives, so the app
+// does not show a different city for the second or two the device needs.
+//
+// Local only, and deliberately never routed through saveSettings: settings
+// are mirrored to the server, and the driver's whereabouts are not something
+// to upload for the sake of a nicer first paint. Rounded to ~100 m for the
+// same reason — it only has to pick the right town.
+const LAST_POS_KEY = 'pw_last_pos'
+
+export function getLastPos() {
+  const v = read(LAST_POS_KEY, null)
+  return Array.isArray(v) && v.length === 2 ? v : null
+}
+
+export function setLastPos([lat, lon]) {
+  const round = n => Math.round(n * 1000) / 1000
+  localStorage.setItem(LAST_POS_KEY, JSON.stringify([round(lat), round(lon)]))
+}
 
 export function getPrompts() {
   return read(PROMPTS_KEY, [])
@@ -141,4 +162,20 @@ export function logPrompt({ kind, acted }) {
   prompts.unshift({ kind, acted: !!acted, at: new Date().toISOString() })
   if (prompts.length > MAX_PROMPTS) prompts.length = MAX_PROMPTS
   localStorage.setItem(PROMPTS_KEY, JSON.stringify(prompts))
+}
+
+// A start prompt is logged the moment it is sent, because a notification that
+// is never opened leaves no other trace. Acting on it is recorded separately:
+// any session opened within the window counts, whether the driver tapped the
+// notification, the sheet, or simply opened the app and started it themselves.
+// Newest first, so the first match is the prompt still waiting for an answer.
+export function markPromptActed(kind, withinMs) {
+  const prompts = getPrompts()
+  const cutoff = Date.now() - withinMs
+  const i = prompts.findIndex(p =>
+    p.kind === kind && !p.acted && new Date(p.at).getTime() >= cutoff)
+  if (i === -1) return false
+  prompts[i] = { ...prompts[i], acted: true }
+  localStorage.setItem(PROMPTS_KEY, JSON.stringify(prompts))
+  return true
 }

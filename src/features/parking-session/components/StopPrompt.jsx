@@ -23,7 +23,6 @@ export default function StopPrompt() {
   useEffect(() => onStopPrompt(p => {
     if (!getActiveSession()) { p.decline(); return }
     setLeft(ANSWER_S)
-    setPromptedAt(Date.now())
     setPrompt(p)
   }), [])
 
@@ -42,7 +41,7 @@ export default function StopPrompt() {
   }, [left])
 
   function decline() {
-    if (prompt) logPrompt({ kind: 'stop', acted: false })
+    logPrompt({ kind: 'stop', acted: false })
     prompt?.decline()
     setPrompt(null)
   }
