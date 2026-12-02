@@ -8,6 +8,9 @@ import PlateBadge from '../../../components/common/PlateBadge'
 import { IconDownload } from '../../../components/common/Icons'
 import { purposeLabel } from '../../../utils/purpose'
 import Insights from '../components/Insights'
+import {
+  exportMonth, monthToExport, monthSessions as sessionsInMonth, monthLabel, isSameMonth, totalsFor,
+} from '../../../utils/expenseExport'
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 
@@ -17,12 +20,18 @@ export default function History() {
   const [filter, setFilter]     = useState('all')
   const [view, setView]         = useState('insights')
   const [budget, setBudget]     = useState('')
+  const [exportMsg, setExportMsg] = useState('')
 
   useEffect(() => {
     if (!getProfile()) { navigate('/login', { replace: true }); return }
     setSessions(getSessions())
     setBudget(getSettings().monthlyBudget)
   }, [])
+
+  function handleExportMonth() {
+    const n = exportMonth(sessions, exportDate)
+    setExportMsg(n ? `${n} sessie${n === 1 ? '' : 's'} gedownload.` : 'Geen sessies in die maand.')
+  }
 
   const visible = filter === 'week'
     ? sessions.filter(s => Date.now() - new Date(s.startTime).getTime() < WEEK_MS)
@@ -36,6 +45,11 @@ export default function History() {
     return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()
   })
   const spent = monthSessions.reduce((sum, s) => sum + sessionCost(s), 0)
+  // The budget card is always about this month; the export is about the most
+  // recent month that has anything in it, which on the 1st is the previous one.
+  const exportDate = monthToExport(sessions, now)
+  const exportRows = exportDate ? sessionsInMonth(sessions, exportDate) : []
+  const exportTotals = totalsFor(exportRows)
   const budgetNum = parseAmount(budget)
   const hasBudget = budgetNum != null
   const budgetPct = hasBudget ? Math.min(100, (spent / budgetNum) * 100) : 0
@@ -94,6 +108,20 @@ export default function History() {
             {spent > budgetNum && (
               <span className="budget-warn">Je bent over je maandbudget heen.</span>
             )}
+          </div>
+        )}
+
+        {/* The month the budget card is already talking about, as a file the
+            bookkeeping can take. Hidden when there is nothing to export. */}
+        {view === 'insights' && exportDate && exportRows.length > 0 && (
+          <div className="export-row">
+            <button className="btn btn-ghost" onClick={handleExportMonth}>
+              <IconDownload size={16} />{' '}
+              {isSameMonth(exportDate, now) ? 'Deze maand' : monthLabel(exportDate)} als CSV
+            </button>
+            <span className="export-hint">
+              {exportMsg || `${exportRows.length} sessie${exportRows.length === 1 ? '' : 's'} · ${formatEuro(exportTotals.total)}, waarvan ${formatEuro(exportTotals.business)} zakelijk`}
+            </span>
           </div>
         )}
         {view === 'sessions' && (visible.length === 0 ? (

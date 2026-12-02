@@ -3,7 +3,7 @@
 // Every figure here is something the app measured. The app prompts and the
 // driver answers; it never starts or stops a session by itself, so nothing is
 // expressed as money saved against a stop that never happened.
-import { neighboursOf } from './zones'
+import { neighboursOf, nearestPointOn } from './zones'
 import { zoneForPoint, rateAt } from './tariff'
 
 // ── prompts ──────────────────────────────────────────────────────────────────
@@ -74,10 +74,13 @@ export function zoneUsage(sessions) {
 // parked here would have cost there instead. Null unless there is a real,
 // cheaper, adjacent zone — inventing one would send people on a walk for
 // nothing.
-export function cheaperNeighbour(usage, data, { when = new Date(), maxMeters = 150 } = {}) {
-  if (!data || usage?.lat == null) return null
+// The cheapest zone bordering the one at this point, or null when there is
+// none worth walking to. Used twice: before parking, to say where to stand
+// instead, and afterwards, to price what the walk would have been worth.
+export function cheaperZoneAt(lat, lon, data, { when = new Date(), maxMeters = 150 } = {}) {
+  if (!data || lat == null) return null
 
-  const here = featureAt(usage.lat, usage.lon, data)
+  const here = featureAt(lat, lon, data)
   if (!here) return null
 
   const hereRate = rateOf(here, data, when)
@@ -88,11 +91,26 @@ export function cheaperNeighbour(usage, data, { when = new Date(), maxMeters = 1
     const rate = rateOf(feature, data, when)
     if (rate === null || rate >= hereRate) continue
     if (!best || rate < best.rate) {
-      best = { rate, metres, label: feature.properties.desc }
+      best = { rate, metres, label: feature.properties.desc, feature }
     }
   }
   if (!best) return null
+  return {
+    ...best,
+    hereRate,
+    // Enough to find the zone again on the map and point a route at it.
+    areaid: best.feature.properties.areaid,
+    municipality: best.feature.properties.municipality || '',
+    target: nearestPointOn(best.feature, lat, lon),
+  }
+}
 
+export function cheaperNeighbour(usage, data, opts = {}) {
+  if (usage?.lat == null) return null
+  const best = cheaperZoneAt(usage.lat, usage.lon, data, opts)
+  if (!best) return null
+
+  const hereRate = best.hereRate
   const hours = (usage.minutes || 0) / 60
   return {
     label: best.label,

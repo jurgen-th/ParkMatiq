@@ -3,11 +3,12 @@
 Slim parkeren — a Dutch parking-session PWA. Start and stop a parking session,
 see an honest per-minute cost, keep your history, and download a receipt.
 
-Stack: React 18 + Vite 5, react-leaflet (CARTO Voyager tiles), jsPDF, PWA via
+Stack: React 18 + Vite 5, react-leaflet (Esri World Street tiles; override with VITE_TILE_URL), jsPDF, PWA via
 `vite-plugin-pwa`, Supabase for auth and cross-device sync. State persists in
 `localStorage` first and mirrors to the server in the background. Fonts are
-bundled (`@fontsource`), not hotlinked from Google. Wrapped for Android/iOS with
-Capacitor.
+bundled (`@fontsource`), not hotlinked from Google. Set up for an Android/iOS
+wrapper with Capacitor — see [Native](#native-android--ios); the native projects
+have not been generated yet.
 
 ## Develop
 
@@ -106,12 +107,40 @@ What still needs a provider to go live:
 Config for a backend goes in a `.env` (Vite exposes `VITE_`-prefixed vars only);
 see `.env.example`. Never commit real keys.
 
+## Two builds
+
+| Build | Source | Command | Published at |
+| --- | --- | --- | --- |
+| App | `src/` | `npm run dev` / `npm run build` | `/` |
+| Presentation | `src/` + `src/demo/` | `npm run dev:demo` / `npm run build:demo` | `/demo/` |
+
+The presentation build is the same app with three additions, all of them in
+`src/demo/` and none of them reachable from app code:
+
+- **A month of history**, seeded into `localStorage` on first load. Real RDW
+  zones with real rates, each one chosen because it has a cheaper zone next to
+  it — otherwise the history screen's "waar je had kunnen parkeren" computes
+  nothing and the card never appears.
+- **A developer panel** (the DEV button): a speed slider that feeds the drive
+  detector ordinary position samples, so parking and driving off can be
+  demonstrated indoors. The detector is not stubbed — it still decides for
+  itself when to prompt. "Demo-tempo" shortens the waits; switch it off to show
+  the real two-minute dwell.
+- **Notifications mirrored on screen**, because `notify()` is silent unless
+  the browser has been granted permission, and a borrowed laptop rarely has.
+
+`src/main.jsx` loads it only when `VITE_DEMO` is set (`.env.demo`), so a
+normal build contains none of it — the one shared hook is `OVERRIDES` in
+`src/utils/driveDetect.js`, which is an empty object in the app.
+
 ## Native (Android / iOS)
 
-The web build is wrapped with [Capacitor](https://capacitorjs.com). Routing uses
-`HashRouter`, which works from the `file://` origin a native shell serves.
-Native geolocation and notifications plugins are installed
-(`@capacitor/geolocation`, `@capacitor/local-notifications`).
+**There is no native build yet.** The web app is prepared for one with
+[Capacitor](https://capacitorjs.com) — the dependencies and the scripts below
+are in place, routing uses `HashRouter` (which works from the `file://` origin a
+native shell serves), and the geolocation and notification plugins are installed
+(`@capacitor/geolocation`, `@capacitor/local-notifications`). What has not been
+run is `cap add`, so neither `android/` nor `ios/` exists.
 
 One-time, per platform (needs Android Studio / Xcode installed locally):
 

@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from 'react-leaflet'
-import { getProfile, getActiveSession, getSettings, saveSettings } from '../../../services/storage'
-import { rateForSession, rateForZone, nearbyZones, zoneForPoint, formatEuro, formatWhen } from '../../../services/tariffs'
+import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet'
+import { getProfile, getActiveSession, getSettings, saveSettings, getLastPos, setLastPos } from '../../../services/storage'
+import { rateForSession, rateForZone, nearbyZones, zoneForPoint, formatEuro } from '../../../services/tariffs'
 import { loadZones } from '../../../utils/zones'
+import { tariffHint } from '../../../utils/tariffText'
 import { searchZones } from '../../../utils/zoneSearch'
 import { chargePointsAvailable } from '../../../services/charging'
 import { geocode } from '../../../services/geolocation'
@@ -13,6 +14,7 @@ import BottomNav from '../../../components/layout/BottomNav'
 import PlateBadge from '../../../components/common/PlateBadge'
 import ParkingZones from '../../parking-zones/components/ParkingZones'
 import ZonePicker from '../../parking-zones/components/ZonePicker'
+import CheaperNearby from '../../parking-zones/components/CheaperNearby'
 import ChargePoints from '../../charging/components/ChargePoints'
 import NavigateSheet from '../../../components/common/NavigateSheet'
 import PurposeToggle from '../components/PurposeToggle'
@@ -21,6 +23,9 @@ import { vehicleList, defaultPlate } from '../../../utils/vehicles'
 import { startSession } from '../startSession'
 import { IconPlay, IconLocate, IconSearch, IconBolt, IconNavigate } from '../../../components/common/Icons'
 
+// Only reached on a device that has never had a fix: otherwise the map opens
+// where it last saw the driver, so a cold start does not flash a city they
+// are nowhere near while the GPS is still answering.
 const DEFAULT_CENTER = [51.9225, 4.47917] // Rotterdam
 const GEO_OPTS = { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
 
@@ -28,41 +33,14 @@ const GEO_OPTS = { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
 // decides free vs unknown: someone correcting us knows where they parked, and
 // the outline they belong to may sit further off than we would ever infer.
 const PICKER_RADIUS_M = 150
+// Opening the picker by hand casts a wider net than the automatic one: the
+// driver is telling us our answer is wrong, and the zone they mean may well
+// be further off than the radius we would volunteer a suggestion from.
+const PICKER_WIDE_M = 750
 
 // States in which starting a session costs nothing (shown in green).
 const FREE_STATES = new Set(['permit', 'free', 'evening'])
 
-// What parking here costs *right now*, said plainly. Paid hours end in the
-// evening and on Sunday in most of the country, so a zone being paid at all is
-// not the same as it being paid at this moment.
-function tariffHint(t) {
-  switch (t.tariff) {
-    case 'paid':
-      return `${formatEuro(t.rate)}/uur · ${t.zoneDesc}` +
-        (t.paidUntil ? ` · gratis vanaf ${formatWhen(t.paidUntil)}` : '')
-    case 'permit':
-      return `Vergunning · gratis in ${t.zoneDesc}`
-    case 'evening':
-      return 'Gratis nu · betaalde zone' +
-        (t.nextPaid ? `, tarief vanaf ${formatWhen(t.nextPaid)}` : '')
-    case 'free':
-      return 'Gratis parkeren hier · geen betaalde zone'
-    default:
-      // Close enough to a paid zone that "gratis" would be a guess. Name the
-      // zone and its rate: the driver is standing next to the sign that settles
-      // it, and that is a better answer than anything we can infer from a fix.
-      if (t.nearZone) {
-        const rate = t.nearZone.maxRate
-          ? ` (tot ${formatEuro(t.nearZone.maxRate)}/uur)`
-          : ''
-        return `${t.nearZone.desc}${rate} ligt ${t.nearZone.distance} m verderop · ` +
-          'controleer het bord — we rekenen niets'
-      }
-      return t.zoneDesc
-        ? `Betaalde zone · tarief onbekend, we rekenen niets`
-        : 'Tarief onbekend · we rekenen niets'
-  }
-}
 
 // Resolves to { pos, accuracy } — the error radius travels with the fix because
 // the tariff lookup needs it to decide whether "no zone here" is trustworthy.
@@ -102,28 +80,12 @@ function MapController({ recenterRef, centerRef }) {
   return null
 }
 
-// Pin mode: a fixed pin sits in the middle of the map and the driver drags the
-// map until it is on their car — the way EasyPark corrects a wrong zone. This
-// reports the map centre whenever it settles, and lets Home jump the map to a
-// spot instantly (setView, not flyTo: the pin must land before we read it).
-function PinTracker({ active, onCenter, viewRef }) {
-  const map = useMap()
-  useEffect(() => {
-    viewRef.current = pos =>
-      map.setView(pos ?? map.getCenter(), Math.max(map.getZoom(), 17), { animate: false })
-  }, [map])
-  const report = () => {
-    const c = map.getCenter()
-    onCenter([c.lat, c.lng])
-  }
-  useMapEvents({ moveend: () => { if (active) report() } })
-  useEffect(() => { if (active) report() }, [active])
-  return null
-}
-
 export default function Home() {
   const navigate = useNavigate()
   const [profile,  setProfile]  = useState(null)
+  // Read once: this is the map's initial view, and recomputing it after mount
+  // would fight FlyToLocation for the camera.
+  const [openAt] = useState(() => getLastPos() || DEFAULT_CENTER)
   const [location, setLocation] = useState(null)
   const [accuracy, setAccuracy] = useState(null)
   const [active,   setActive]   = useState(null)
@@ -150,9 +112,7 @@ export default function Home() {
   // Zones whose number or name matches the search, e.g. "50" or "Zone 50".
   const [zoneResults, setZoneResults] = useState([])
   // Where the driver says the car is, while pin mode is on (null otherwise).
-  const [pinMode, setPinMode] = useState(false)
-  const [pinPos, setPinPos] = useState(null)
-  const pinViewRef = useRef(null)
+  const [focusZone, setFocusZone] = useState(null)
 
   // Show what parking costs here *before* the user starts, so a free spot is
   // never mistaken for a paid one.
@@ -194,45 +154,13 @@ export default function Home() {
         ({ coords }) => {
           setLocation([coords.latitude, coords.longitude])
           setAccuracy(coords.accuracy ?? null)
+          setLastPos([coords.latitude, coords.longitude])
         },
         () => {},
         GEO_OPTS
       )
     }
   }, [])
-
-  // Price whatever sits under the pin, the same way a picked zone is priced.
-  // Clear of every zone, the pin is priced like a GPS fix with no error radius.
-  useEffect(() => {
-    if (!pinMode || !pinPos) return
-    let alive = true
-    loadZones().then(async data => {
-      const zone = zoneForPoint(pinPos[0], pinPos[1], data)
-      const permits = getSettings().permitZones
-      const t = zone ? rateForZone(zone, permits) : await rateForSession(pinPos[0], pinPos[1], permits)
-      if (!alive) return
-      setPickedZone(zone)
-      setTariffHere(t)
-    })
-    return () => { alive = false }
-  }, [pinMode, pinPos])
-
-  // Enter pin mode at `pos` (a tapped zone), else at the GPS fix, else wherever
-  // the map is now — zoomed in to street level either way, so the pin is precise.
-  function startPinMode(pos = location) {
-    pinViewRef.current?.(pos)
-    setPinMode(true)
-  }
-
-  // Back to the GPS verdict: drop the pin and re-resolve from the fix.
-  function stopPinMode() {
-    setPinMode(false)
-    setPinPos(null)
-    setPickedZone(null)
-    if (!location) { setTariffHere(null); return }
-    rateForSession(location[0], location[1], getSettings().permitZones, { accuracy })
-      .then(setTariffHere)
-  }
 
   async function handleStart() {
     setStarting(true)
@@ -257,15 +185,12 @@ export default function Home() {
     // never fall back to an invented rate either way. The zone's weekly windows
     // travel with the session so the cost stops accruing when paid hours end,
     // whatever the zone data says later.
-    // A placed pin is where the car is: it replaces the fix as the location,
-    // and whatever zone it resolves to counts as the driver's own choice.
-    if (pinMode && pinPos) { pos = pinPos; acc = null }
     const t = pickedZone
       ? rateForZone(pickedZone, settings.permitZones)
       : await rateForSession(
           pos?.[0] ?? null, pos?.[1] ?? null, settings.permitZones, { accuracy: acc }
         )
-    startSession({ plate, purpose, pos, t, zonePicked: !!pickedZone || pinMode })
+    startSession({ plate, purpose, pos, t, zonePicked: !!pickedZone })
     navigate('/session')
   }
 
@@ -283,7 +208,7 @@ export default function Home() {
     setZoneResults(zones)
     // A zone number from a sign ("50") is not an address — don't also fly the
     // map to whatever the geocoder makes of it.
-    const exactZone = zones.length > 0 && /^(zone\s*)?[\w-]{1,8}$/i.test(q) && /\d/.test(q)
+    const exactZone = zones.length > 0 && /^(zones*)?[w-]{1,8}$/i.test(q) && /d/.test(q)
     const result = exactZone ? null : await geocode(q)
     setSearching(false)
     if (result) {
@@ -295,21 +220,44 @@ export default function Home() {
     }
   }
 
-  // A zone from the search: drop the pin inside it so the driver sees the
-  // zone and its price on the start sheet before starting. With a session
-  // already running there is nothing to start; just show the zone.
+  // Choosing a zone by pointing at it: from the search results, or from
+  // "Parkeer hier" on a zone's popup. Both resolve the zone under that point
+  // and select it, which is what dragging a pin there used to accomplish.
+  async function selectZoneAt(pos) {
+    recenterRef.current?.(pos)
+    if (active) return
+    const data = await loadZones()
+    const zone = data && zoneForPoint(pos[0], pos[1], data)
+    if (zone) handlePickZone(zone)
+  }
+
   function pickZoneResult(z) {
     setZoneResults([])
-    if (active) recenterRef.current?.(z.point)
-    else startPinMode(z.point)
+    selectZoneAt(z.point)
+  }
+
+  // Always available, because "the zone is wrong" does not wait for a zone to
+  // happen to be within the suggestion radius. Widens the search when the
+  // automatic list came back empty.
+  async function openPicker() {
+    if (!zoneOptions.length && location) {
+      const wide = await nearbyZones(location[0], location[1], PICKER_WIDE_M)
+      setZoneOptions(wide)
+    }
+    setPickerOpen(true)
+  }
+
+  // Back to the GPS verdict, discarding the driver's correction.
+  function clearPickedZone() {
+    setPickedZone(null)
+    if (!location) { setTariffHere(null); return }
+    rateForSession(location[0], location[1], getSettings().permitZones, { accuracy })
+      .then(setTariffHere)
   }
 
   // The driver overriding our verdict. Price it immediately so the sheet shows
   // what the correction actually costs before they commit to it.
   function handlePickZone(zone) {
-    // A pick from the list is a zone choice at the GPS fix, not at the pin.
-    setPinMode(false)
-    setPinPos(null)
     setPickedZone(zone)
     setTariffHere(rateForZone(zone, getSettings().permitZones))
     setPickerOpen(false)
@@ -337,27 +285,23 @@ export default function Home() {
     <div className="screen screen-home">
       <div className="map-full">
         <MapContainer
-          center={DEFAULT_CENTER}
+          center={openAt}
           zoom={13}
           zoomControl={false}
         >
           <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
-          <ParkingZones onNavigate={setNavDest} onPark={active ? null : startPinMode} />
+          <ParkingZones
+            onNavigate={setNavDest}
+            onPark={active ? null : selectZoneAt}
+            here={tariffHere?.zoneId ? { zoneId: tariffHere.zoneId, municipality: tariffHere.municipality } : null}
+            focus={focusZone}
+          />
           {showCharging && <ChargePoints onNavigate={setNavDest} />}
           <FlyToLocation position={location} />
           <MapController recenterRef={recenterRef} centerRef={centerRef} />
-          <PinTracker active={pinMode} onCenter={setPinPos} viewRef={pinViewRef} />
           {location && <Marker position={location} icon={userIcon} />}
           {searchPos && <Marker position={searchPos} />}
         </MapContainer>
-        {pinMode && (
-          <>
-            <div className="map-pin" aria-hidden="true">
-              <svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C17 43 32 27 32 16A15 15 0 0 0 2 16C2 27 17 43 17 43Z" fill="#F7D117" stroke="#002D72" strokeWidth="2.5"/><text x="17" y="22" textAnchor="middle" fontSize="15" fontWeight="700" fill="#002D72" fontFamily="DM Sans, sans-serif">P</text></svg>
-            </div>
-            <div className="map-pin-hint">Sleep de kaart tot de pin op je auto staat</div>
-          </>
-        )}
         {location && (
           <button
             className="map-recenter"
@@ -388,7 +332,7 @@ export default function Home() {
       </div>
 
       <div className="topbar">
-        <div className="chip-logo"><img src="./icon-192.png" alt="" />ParkMatiq</div>
+        <div className="chip-logo"><span>P</span>ParkMatiq</div>
         <div className="avatar">{profile.name?.charAt(0).toUpperCase() || 'P'}</div>
       </div>
 
@@ -474,24 +418,30 @@ export default function Home() {
           <>
             {tariffHere && (
               <p className={`start-hint${FREE_STATES.has(tariffHere.tariff) ? ' free' : ''}`}>
-                {(pickedZone || pinMode) && <span className="zone-picked-tag">{pinMode ? 'Pin' : 'Zelf gekozen'}</span>}
+                {pickedZone && <span className="zone-picked-tag">Zelf gekozen</span>}
                 {tariffHint(tariffHere)}
               </p>
             )}
-            {pinMode ? (
-              <div className="zone-pick-links">
-                <button className="zone-pick-link" onClick={stopPinMode}>Terug naar GPS-locatie</button>
-                {zoneOptions.length > 0 && (
-                  <button className="zone-pick-link" onClick={() => setPickerOpen(true)}>Kies uit lijst</button>
-                )}
-              </div>
-            ) : (
-              <button className="zone-pick-link" onClick={() => startPinMode()}>
-                {pickedZone ? 'Andere zone kiezen'
-                  : tariffHere ? 'Klopt de zone niet? Wijs je auto aan op de kaart'
-                  : 'Wijs je auto aan op de kaart'}
-              </button>
+            {/* Only where a rate actually applies now: nothing to beat in a
+                permit zone, outside paid hours, or where the tariff is
+                unknown. */}
+            {tariffHere && !FREE_STATES.has(tariffHere.tariff) && tariffHere.rate > 0 && (
+              <CheaperNearby
+                lat={location?.[0]}
+                lon={location?.[1]}
+                onShow={setFocusZone}
+              />
             )}
+            {/* Correcting a wrong verdict is a choice between named zones, not
+                a map-dragging exercise: tap a zone, or pick from the list. */}
+            <div className="zone-pick-links">
+              <button className="zone-pick-link" onClick={openPicker}>
+                {pickedZone ? 'Andere zone kiezen' : 'Klopt de zone niet? Kies een zone'}
+              </button>
+              {pickedZone && (
+                <button className="zone-pick-link" onClick={clearPickedZone}>Terug naar GPS-locatie</button>
+              )}
+            </div>
             <PurposeToggle value={purpose} onChange={setPurpose} />
             <button
               className="btn btn-yellow"
@@ -501,7 +451,7 @@ export default function Home() {
               <IconPlay size={16} />
               {starting ? 'Bezig…' : 'Start parkeren'}
             </button>
-            {!locEnabled && !pinMode && (
+            {!locEnabled && (
               <p className="start-hint">Locatie staat uit — het tarief kan niet worden bepaald.</p>
             )}
           </>

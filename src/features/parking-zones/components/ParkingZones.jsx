@@ -6,6 +6,9 @@ import { loadZones, featureBBox } from '../../../utils/zones'
 // render nothing (the whole-country view would be thousands of polygons).
 const MIN_ZOOM = 12
 
+// A zone's identity. areaid alone will not do it: municipalities reuse ids.
+const zoneKey = p => `${p.areaid}|${p.municipality || ''}`
+
 // Colour ramp by peak hourly tariff (EUR/hour). Higher = warmer.
 function colorFor(eur) {
   if (eur == null)  return '#9AA3B8' // paid zone, tariff not resolvable
@@ -15,18 +18,56 @@ function colorFor(eur) {
   return '#E5484D'                    // city-centre premium
 }
 
-function style(feature) {
-  const eur = feature.properties.maxEurPerHour
-  const c = colorFor(eur)
-  return {
-    color: c,
-    weight: 2,
-    fillColor: c,
-    // Zones with an unresolved tariff are drawn fainter: they mark "check the
-    // sign here", not a priced zone.
-    fillOpacity: eur == null ? 0.18 : 0.35,
-    opacity: eur == null ? 0.6 : 0.95,
-    dashArray: eur == null ? '4 4' : undefined,
+// The colour says what a zone costs; it cannot also say which one you are
+// standing in, because every zone around you may share a price band. The zone
+// under the driver is therefore drawn with a dark outline and a stronger fill
+// — identity, not price.
+// A zone singled out from elsewhere — the cheaper-neighbour hint — is marked
+// the same way but dashed, so "where you are" and "the one I just showed you"
+// stay apart at a glance.
+function styleFor(here, focus) {
+  return feature => {
+    const eur = feature.properties.maxEurPerHour
+    const c = colorFor(eur)
+    const isHere = !!here &&
+      feature.properties.areaid === here.zoneId &&
+      (feature.properties.municipality || '') === (here.municipality || '')
+    const isFocus = !isHere && !!focus &&
+      zoneKey(feature.properties) === zoneKey(focus)
+
+    if (isFocus) {
+      return {
+        color: '#0A1F3D',
+        weight: 3,
+        dashArray: '7 5',
+        fillColor: c,
+        fillOpacity: 0.2,
+        opacity: 1,
+      }
+    }
+
+    if (isHere) {
+      // Identity comes from the outline, not from more paint: this is the one
+      // zone whose streets the driver needs to read, so it is filled *less*
+      // than its neighbours, not more.
+      return {
+        color: '#0A1F3D',
+        weight: 4,
+        fillColor: c,
+        fillOpacity: 0.12,
+        opacity: 1,
+      }
+    }
+    return {
+      color: c,
+      weight: 2,
+      fillColor: c,
+      // Zones with an unresolved tariff are drawn fainter: they mark "check the
+      // sign here", not a priced zone.
+      fillOpacity: eur == null ? 0.18 : 0.35,
+      opacity: eur == null ? 0.6 : 0.95,
+      dashArray: eur == null ? '4 4' : undefined,
+    }
   }
 }
 
@@ -42,7 +83,12 @@ function style(feature) {
 //
 // "Parkeer hier" hands the same tapped spot to Home, which puts the pin there so
 // the driver can check the zone before starting.
-function bindZonePopup(feature, layer, onNavigate, onPark) {
+//
+// `getAt` returns the [lat, lon] the two buttons act on and closes the popup.
+// Tapping a zone acts on the tapped point; opening one from elsewhere (the
+// cheaper-neighbour hint) acts on the point nearest the driver. The content is
+// built the same way either way, so the two routes cannot drift apart.
+function zonePopupContent(feature, { onNavigate, onPark, getAt }) {
   const { desc, maxEurPerHour } = feature.properties
   const price = maxEurPerHour
     ? `tot €${maxEurPerHour.toFixed(2).replace('.', ',')}/uur`
@@ -66,11 +112,7 @@ function bindZonePopup(feature, layer, onNavigate, onPark) {
     const park = document.createElement('button')
     park.className = 'cp-nav-btn zone-park-btn'
     park.textContent = 'Parkeer hier'
-    park.onclick = () => {
-      const at = layer.getPopup().getLatLng()
-      layer.closePopup()
-      onPark([at.lat, at.lng])
-    }
+    park.onclick = () => onPark(getAt())
     content.append(park)
   }
   if (onNavigate) {
@@ -78,22 +120,33 @@ function bindZonePopup(feature, layer, onNavigate, onPark) {
     nav.className = 'cp-nav-btn'
     nav.textContent = 'Navigeer'
     nav.onclick = () => {
-      const at = layer.getPopup().getLatLng()
-      layer.closePopup()
-      onNavigate({ lat: at.lat, lon: at.lng, label: desc })
+      const [lat, lon] = getAt()
+      onNavigate({ lat, lon, label: desc })
     }
     content.append(nav)
   } else {
     content.append(document.createElement('br'))
   }
   content.append(note)
-  layer.bindPopup(content)
+  return content
+}
+
+function bindZonePopup(feature, layer, onNavigate, onPark) {
+  layer.bindPopup(zonePopupContent(feature, {
+    onNavigate,
+    onPark,
+    getAt: () => {
+      const at = layer.getPopup().getLatLng()
+      layer.closePopup()
+      return [at.lat, at.lng]
+    },
+  }))
 }
 
 // Renders only the zones intersecting the current viewport, above a zoom
 // threshold. With ~2.6k nationwide zones, drawing them all at once would choke
 // Leaflet on a phone; a bbox filter keeps only the local handful on screen.
-export default function ParkingZones({ onNavigate, onPark }) {
+export default function ParkingZones({ onNavigate, onPark, here, focus }) {
   const map = useMap()
   const [all, setAll] = useState(null)
   const [view, setView] = useState(null) // { fc, key }
@@ -112,13 +165,33 @@ export default function ParkingZones({ onNavigate, onPark }) {
       return !(maxLon < sw.lng || minLon > ne.lng || maxLat < sw.lat || minLat > ne.lat)
     })
     const c = map.getCenter()
+    // The registry is deliberately not cleared here: this runs on every map
+    // move, and when the computed key is unchanged no rebuild follows, so
+    // clearing would empty it and leave nothing to re-register. Entries are
+    // overwritten when layers are rebuilt, and map.hasLayer rejects the rest.
     setView({
       fc: { type: 'FeatureCollection', features: feats },
       // react-leaflet's GeoJSON ignores data changes after mount, so re-key it
       // whenever the visible set moves to force a refresh.
-      key: `${map.getZoom()}|${feats.length}|${c.lat.toFixed(3)},${c.lng.toFixed(3)}`,
+      key: `${map.getZoom()}|${feats.length}|${c.lat.toFixed(3)},${c.lng.toFixed(3)}|${here?.zoneId ?? ''}|${focus?.areaid ?? ''}`,
     })
-  }, [all, map])
+  }, [all, map, here?.zoneId, here?.municipality, focus?.areaid, focus?.municipality])
+
+  // Asked to show a specific zone — the cheaper-neighbour hint taps through
+  // here. It frames the zone and marks it, and deliberately stops there: the
+  // Parkeer/Navigeer card belongs to tapping a zone, so showing one should not
+  // put words in the driver's mouth about what they meant to do with it.
+  //
+  // Only `focus` can retrigger this. Depending on the handlers as well made it
+  // re-run on every render of the screen above, which reopened the card the
+  // moment it was dismissed.
+  useEffect(() => {
+    if (!focus || !all) return
+    const f = all.features.find(x => zoneKey(x.properties) === zoneKey(focus))
+    if (!f) return
+    const [minLon, minLat, maxLon, maxLat] = featureBBox(f)
+    map.fitBounds([[minLat, minLon], [maxLat, maxLon]], { padding: [40, 40], maxZoom: 17 })
+  }, [focus, all, map])
 
   useEffect(() => { recompute() }, [recompute])
   // load/resize cover the first paint where the container sizes after mount.
@@ -129,8 +202,25 @@ export default function ParkingZones({ onNavigate, onPark }) {
     <GeoJSON
       key={view.key}
       data={view.fc}
-      style={style}
-      onEachFeature={(f, layer) => bindZonePopup(f, layer, onNavigate, onPark)}
+      style={styleFor(here, focus)}
+      onEachFeature={(f, layer) => {
+        bindZonePopup(f, layer, onNavigate, onPark)
+
+        // Name the zone on the map itself. The start panel already says it in
+        // words, but on a map the answer to "which one am I in" should be
+        // readable without looking away from it.
+        const isHere = !!here &&
+          f.properties.areaid === here.zoneId &&
+          (f.properties.municipality || '') === (here.municipality || '')
+        const isFocus = !isHere && !!focus && zoneKey(f.properties) === zoneKey(focus)
+        if ((isHere || isFocus) && f.properties.desc) {
+          layer.bindTooltip(f.properties.desc, {
+            permanent: true,
+            direction: 'center',
+            className: isFocus ? 'zone-here-label zone-focus-label' : 'zone-here-label',
+          })
+        }
+      }}
     />
   )
 }
