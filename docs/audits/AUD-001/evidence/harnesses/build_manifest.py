@@ -2,7 +2,7 @@
 """Writes reports/MANIFEST.csv: SHA-256 of every audit output (excluding the manifest itself).
 Run from docs/audits/AUD-001 as the last step before committing."""
 import csv, glob, hashlib, os
-BASE = "c49bdea6589d56bb5939662ae4930303526c5da9"; DATE = "2026-11-28"
+BASE = "0c905ef2b47b1adc27818d3e06517a774b5906a5"; DATE = "2026-12-07"
 def purpose(p):
     if p.endswith(".docx"): return "Partner Word report (editable)"
     if p.endswith(".pptx"): return "Partner PowerPoint briefing (editable)"
@@ -19,7 +19,7 @@ rows = []
 for p in sorted(glob.glob("**/*", recursive=True)):
     if os.path.isdir(p) or p == "reports/MANIFEST.csv" or "__pycache__" in p: continue
     h = hashlib.sha256(open(p, "rb").read()).hexdigest()
-    rows.append([f"docs/audits/AUD-001/{p}", purpose(p), f"AUD-001 {DATE}", BASE, h])
+    rows.append([f"docs/audits/AUD-001/{p}", purpose(p), f"AUD-001 edition 2 {DATE}", BASE, h])
 with open("reports/MANIFEST.csv", "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["output_path", "purpose", "version_date", "baseline", "sha256"]); w.writerows(rows)
 print(len(rows), "entries")

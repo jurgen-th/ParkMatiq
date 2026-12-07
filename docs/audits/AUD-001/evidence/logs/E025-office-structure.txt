@@ -1,0 +1,60 @@
+sha256 reports/ParkMatiq-AUD-001-Partner-Report.docx 38a42fb8df975e6589403013ceae13f6fe9420890d58ac29fb4bb2bbeabbb15b
+sha256 reports/ParkMatiq-AUD-001-Partner-Briefing.pptx 88ae9ae354daf1b180e3f5f7b7b96c779da878de347527accddc1b3c1a24a081
+PASS DOCX heading styles — ['Heading 1', 'Heading 2', 'Heading 3', 'Title']
+PASS DOCX images all have alt text — 4 images
+PASS DOCX footer PAGE field
+PASS DOCX references every finding ID, no unknown — missing [] unknown []
+PASS DOCX counts
+PASS DOCX is edition 2 (no stale baseline)
+PASS DOCX covers the presentation version (F002/F006 section)
+PASS DOCX preview pages = PNG count — 10 pages
+PASS PPTX picture alt text slide 2
+PASS PPTX picture alt text slide 2
+PASS PPTX picture alt text slide 2
+PASS PPTX picture alt text slide 2
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 3
+PASS PPTX picture alt text slide 4
+PASS PPTX picture alt text slide 4
+PASS PPTX picture alt text slide 4
+PASS PPTX picture alt text slide 4
+PASS PPTX picture alt text slide 4
+PASS PPTX picture alt text slide 5
+PASS PPTX picture alt text slide 5
+PASS PPTX picture alt text slide 5
+PASS PPTX picture alt text slide 5
+PASS PPTX picture alt text slide 6
+PASS PPTX picture alt text slide 6
+PASS PPTX picture alt text slide 6
+PASS PPTX picture alt text slide 6
+PASS PPTX picture alt text slide 6
+PASS PPTX picture alt text slide 7
+PASS PPTX picture alt text slide 7
+PASS PPTX picture alt text slide 8
+PASS PPTX picture alt text slide 8
+PASS PPTX picture alt text slide 8
+PASS PPTX picture alt text slide 10
+PASS PPTX picture alt text slide 10
+PASS PPTX picture alt text slide 10
+PASS PPTX picture alt text slide 10
+PASS PPTX picture alt text slide 11
+PASS PPTX picture alt text slide 11
+PASS PPTX picture alt text slide 11
+PASS PPTX picture alt text slide 11
+PASS PPTX 16:9 and 10-14 slides — 14 slides
+PASS PPTX notes on every slide
+PASS PPTX native charts
+PASS PPTX severity chart = FINDINGS.csv — [5.0, 14.0, 6.0, 1.0] vs [5, 14, 6, 1]
+PASS PPTX coverage chart totals = COVERAGE.csv — 124
+PASS PPTX references every finding ID, no unknown — missing []
+PASS PPTX is edition 2 and covers the demo finding
+PASS PPTX preview pages = slides

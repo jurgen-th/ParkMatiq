@@ -11,3 +11,4 @@ E014 a11y exit 1
 E015 receipt exit 1
 E013 sw_update exit 0
 E016 perf exit 0
+E025 office_check exit 0

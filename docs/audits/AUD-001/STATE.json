@@ -2,7 +2,7 @@
   "audit_id": "AUD-001",
   "edition": "2 (full re-audit of current app state)",
   "schema_version": 2,
-  "status": "in_progress",
+  "status": "complete_pending_independent_review",
   "repository": "https://github.com/jurgen-th/ParkMatiq",
   "branch": "audit/AUD-001-framework",
   "baseline_commit": "0c905ef2b47b1adc27818d3e06517a774b5906a5",
@@ -14,24 +14,26 @@
   },
   "start_date": "2026-12-07",
   "last_updated": "2026-12-07",
-  "current_phase": "P05",
-  "current_task": "Partner DOCX/PPTX",
+  "current_phase": "P06",
+  "current_task": "Handoff",
   "phases": {
     "P00": "complete",
     "P01": "complete",
     "P02": "complete",
     "P03": "complete",
     "P04": "complete",
-    "P05": "in_progress",
-    "P06": "not_started"
+    "P05": "complete",
+    "P06": "complete"
   },
   "completed_actions": [
     "Audit branch merged with main 0c905ef (merge commit on audit branch only); old audit outputs removed",
-    "P00-P04 complete: 26 findings, 25 evidence records, 124 checks, harness logs in evidence/logs"
+    "P00-P04 complete: 26 findings, 25 evidence records, 124 checks, harness logs in evidence/logs",
+    "P05 partner DOCX (10 pages) and PPTX (14 slides) rebuilt, rendered, inspected; office_check exit 0",
+    "P06 self-check, manifest, handoff"
   ],
   "next_actions": [
-    "P05 build/render/inspect DOCX and PPTX",
-    "P06 self-check, manifest, handoff, push"
+    "Independent review of edition 2",
+    "Partner decisions and remediation approval"
   ],
   "blockers": [],
   "next_finding_number": 27,

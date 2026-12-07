@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E031: reparse partner DOCX/PPTX, cross-check IDs/counts against registers, record hashes of
+"""E025 (edition 2): reparse partner DOCX/PPTX, cross-check IDs/counts against registers, record hashes of
 the files the previews were rendered from. Run from docs/audits/AUD-001 after rendering.
 Exit 0 = all checks pass, 1 = a check failed."""
 import csv, re, zipfile, hashlib, sys, subprocess
@@ -18,8 +18,9 @@ pics = re.findall(r'<wp:docPr [^>]*>', x); chk('DOCX images all have alt text', 
 chk('DOCX footer PAGE field', any('PAGE' in z.read(n).decode() for n in z.namelist() if 'footer' in n))
 txt = '\n'.join(p.text for p in d.paragraphs) + '\n'.join(c.text for t in d.tables for r in t.rows for c in r.cells)
 found = set(re.findall(r'\bF0\d\d\b', txt)); chk('DOCX references every finding ID, no unknown', found == ids, f"missing {sorted(ids-found)} unknown {sorted(found-ids)}")
-chk('DOCX counts', f"The audit found {len(F)} issues" in txt and f"split into {len(COV)} specific checks" in txt)
-chk('DOCX has no stale "48" permit figure or "17 reproduced"', ' 48 ' not in txt and '17 reproduced' not in txt)
+chk('DOCX counts', f"It found {len(F)} issues" in txt and f"split into {len(COV)} specific checks" in txt)
+chk('DOCX is edition 2 (no stale baseline)', 'c49bdea' not in txt and '0c905ef' in txt)
+chk('DOCX covers the presentation version (F002/F006 section)', 'The presentation version and developer tools' in txt and '18 invented' in txt)
 pdf = 'reports/previews/docx/ParkMatiq-AUD-001-Partner-Report.pdf'; pages = int(re.search(r'Pages:\s+(\d+)', subprocess.check_output(['pdfinfo', pdf], text=True)).group(1))
 pngs = len([n for n in __import__('os').listdir('reports/previews/docx') if n.startswith('page-')]); chk('DOCX preview pages = PNG count', pages == pngs, f"{pages} pages")
 p = Presentation(P); allt = ''; notes = 0
@@ -35,6 +36,6 @@ sevvals = list(charts[0].plots[0].series[0].values); exp = [sum(f['severity'] ==
 chk('PPTX severity chart = FINDINGS.csv', [int(v) for v in sevvals] == exp, f"{sevvals} vs {exp}")
 covtot = sum(sum(int(v) for v in ser.values) for ser in charts[1].plots[0].series); chk('PPTX coverage chart totals = COVERAGE.csv', covtot == len(COV), f"{covtot}")
 found = set(re.findall(r'\bF0\d\d\b', allt)); chk('PPTX references every finding ID, no unknown', found == ids, f"missing {sorted(ids-found)}")
-chk('PPTX has no stale figures', '48  city pairs' not in allt and 'reproduced in tests' not in allt and '465' in allt)
+chk('PPTX is edition 2 and covers the demo finding', 'c49bdea' not in allt and '0c905ef' in allt and '/demo/' in allt and '465' in allt)
 ppdf = 'reports/previews/pptx/ParkMatiq-AUD-001-Partner-Briefing.pdf'; sp = int(re.search(r'Pages:\s+(\d+)', subprocess.check_output(['pdfinfo', ppdf], text=True)).group(1)); chk('PPTX preview pages = slides', sp == len(p.slides))
 sys.exit(0 if ok else 1)

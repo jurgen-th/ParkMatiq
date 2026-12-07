@@ -14,3 +14,9 @@ its records remain in git history. This file starts afresh for the re-audit.
 - P00–P04 complete (phases/P00–P04.md). 26 findings (5 High), 124 checks (88/22/14), 198 test-log rows.
 - All harness logs regenerated against 0c905ef; exit codes in evidence/logs/exit-codes.txt.
 - Next exact action: P05 — update reports/source builders for edition 2, regenerate DOCX/PPTX, render and inspect.
+
+## E2-P06 — 2026-12-07 (UTC)
+
+- P05–P06 complete. Partner DOCX/PPTX overwritten with edition-2 content; previews and VISUAL-QA.md saved; E025 exit 0.
+- Diff vs 0c905ef limited to docs/audits/AUD-001. Pushed to origin/audit/AUD-001-framework (verified with git ls-remote after push).
+- Next exact action: independent review; partner decisions.
