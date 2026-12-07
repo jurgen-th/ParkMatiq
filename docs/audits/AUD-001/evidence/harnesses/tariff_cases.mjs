@@ -19,7 +19,7 @@ const eur = n => Math.round(n * 100) / 100
 const ams = (iso, offsetH) => Date.parse(iso + (offsetH === 2 ? '+02:00' : '+01:00'))
 // Findings an assertion failure is already explained by (for the summary only; a known
 // failure still fails the run).
-const KNOWN = { OVERLAP: 'F006', PARSE: 'F023', LONG: 'F023' }
+const KNOWN = { OVERLAP: 'F008', PARSE: 'F025', LONG: 'F025' }  // edition 2 finding IDs
 function check(id, cat, desc, expected, actual) {
   const pass = typeof expected === 'number' ? Math.abs(expected - actual) < 0.005 : expected === actual
   rows.push({ id, tz, cat, kind: 'assert', desc, expected, actual: typeof actual === 'number' ? eur(actual) : actual, pass })
@@ -78,6 +78,6 @@ for (const r of rows) console.log(JSON.stringify(r))
 const byCat = {}
 for (const r of asserts) { byCat[r.cat] ??= { pass: 0, fail: 0 }; byCat[r.cat][r.pass ? 'pass' : 'fail']++ }
 console.log(JSON.stringify({ summary: true, tz, assertions: asserts.length, passed: asserts.length - failed.length, failed: failed.length,
-  failedIds: failed.map(r => r.id), knownFindingLinks: failed.map(r => `${r.id}:${r.cat === 'TZ' ? 'F005' : KNOWN[r.cat] || 'UNEXPLAINED'}`),
+  failedIds: failed.map(r => r.id), knownFindingLinks: failed.map(r => `${r.id}:${r.cat === 'TZ' ? 'F007' : KNOWN[r.cat] || 'UNEXPLAINED'}`),
   observations: rows.length - asserts.length, byCategory: byCat }))
 process.exit(failed.length ? 1 : 0)

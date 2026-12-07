@@ -1,9 +1,10 @@
 # AUD-001 — ParkMatiq application audit
 
-Status: **prepared; audit not started**. Setup date: 2026-11-28.
+Status: **edition 2 — full re-audit of the current app state (2026-12-07)**. Framework set up 2026-11-28.
 Repository: https://github.com/jurgen-th/ParkMatiq
 Branch: `audit/AUD-001-framework`
-Application baseline: `c49bdea6589d56bb5939662ae4930303526c5da9` on `main`.
+Application baseline (edition 2): `0c905ef2b47b1adc27818d3e06517a774b5906a5` on `main`.
+Edition 1 (baseline `c49bdea`) was overwritten at the owner's request; it remains in git history (last commit `22ad3d6`).
 
 This folder establishes the audit process. It contains no audit findings or readiness verdict.
 Claude Code executes the audit; ChatGPT independently reviews its quality afterward.

@@ -1,9 +1,0 @@
-{"id":"T04-load","features":3050,"generated":"20260802","cloneMs":59}
-{"id":"T05-01","desc":"permit for zone X in municipality A treated as permit for same areaid in municipality B","expected":"not permit","municipalityPairsWrong":48,"example":{"permitFor":"Leeuwarden / tarief zone C, ma t/m za 8.00-18.00 + do avond 18.00-22.00 uur","parkedIn":"Delft / Straatparkeren Gebied C","areaid":"C","verdict":"permit","zoneMaxRate":1.25},"pass":false}
-{"id":"T04-02","desc":"sample: priced zone centroids covered by >1 priced zone with different max rate","found":3,"examples":[{"at":[52.22084,6.9011],"zones":["Enschede/Zone 1, dagtarief/€3.85","Enschede/Zone 3, dagtarief/€3.45"]},{"at":[52.21984,6.90185],"zones":["Enschede/Zone 1, telkens 2 uur parkeren/€3.85","Enschede/Zone 3, telkens 2 uur parkeren/€3.45"]},{"at":[52.22084,6.9011],"zones":["Enschede/Zone 1, dagtarief/€3.85","Enschede/Zone 3, dagtarief/€3.45"]}]}
-{"id":"T04-03","point":"North Sea (no zones)","tariff":"free","zone":null,"rate":0}
-{"id":"T04-03","point":"Maastricht Vrijthof area (all-unknown municipality)","tariff":"unknown","zone":"Centrum-West A1","rate":0}
-{"id":"T04-03","point":"Rotterdam Kop van Zuid sample","tariff":"free","zone":null,"rate":0}
-{"id":"T04-03","point":"RDW test municipality \"Parkmeren\" (in the sea)","tariff":"paid","zone":"Parkmeren centrum","rate":3}
-{"id":"T09-01","desc":"rateForSession average ms over 200 Rotterdam lookups (Node, warm cache)","ms":0.18}
-{"id":"T10-ins","desc":"overnight 14 h session that cost €4.00 (1 paid hour); savings card value","zone":"Zone 10","alternatives":[{"label":"Zone 610","metres":0,"rate":3.2,"hereRate":6.42,"wouldHaveCost":44.8,"actuallyCost":4,"difference":-40.8}],"total":-40.8,"expected":"non-negative saving or no card"}

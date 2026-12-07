@@ -1,0 +1,12 @@
+{"id":"T09-03","kind":"observe","server":"U-uncompressed-vite-preview","run":1,"ms":22811,"geo":{"transfer":4058980,"decoded":4058680,"ms":19637}}
+{"id":"T09-03","kind":"observe","server":"U-uncompressed-vite-preview","run":2,"ms":22620,"geo":{"transfer":4058980,"decoded":4058680,"ms":19629}}
+{"id":"T09-03","kind":"observe","server":"U-uncompressed-vite-preview","run":3,"ms":22786,"geo":{"transfer":4058980,"decoded":4058680,"ms":19649}}
+{"id":"T09-03","kind":"observe","server":"U-uncompressed-vite-preview","run":4,"ms":22779,"geo":{"transfer":4058980,"decoded":4058680,"ms":19623}}
+{"id":"T09-03","kind":"observe","server":"U-uncompressed-vite-preview","run":5,"ms":22544,"geo":{"transfer":4058980,"decoded":4058680,"ms":19669}}
+{"id":"T09-03-summary","kind":"observe","server":"U-uncompressed-vite-preview","runs":5,"msIndividual":[22811,22620,22786,22779,22544],"msMedian":22779,"msMin":22544,"msMax":22811,"geojsonTransferBytes":4058980}
+{"id":"T09-03","kind":"observe","server":"G-gzip-audit-server","run":1,"ms":6315,"geo":{"transfer":738230,"decoded":4058680,"ms":3835}}
+{"id":"T09-03","kind":"observe","server":"G-gzip-audit-server","run":2,"ms":6870,"geo":{"transfer":738230,"decoded":4058680,"ms":3805}}
+{"id":"T09-03","kind":"observe","server":"G-gzip-audit-server","run":3,"ms":6950,"geo":{"transfer":738230,"decoded":4058680,"ms":3839}}
+{"id":"T09-03","kind":"observe","server":"G-gzip-audit-server","run":4,"ms":6393,"geo":{"transfer":738230,"decoded":4058680,"ms":3840}}
+{"id":"T09-03","kind":"observe","server":"G-gzip-audit-server","run":5,"ms":6957,"geo":{"transfer":738230,"decoded":4058680,"ms":3809}}
+{"id":"T09-03-summary","kind":"observe","server":"G-gzip-audit-server","runs":5,"msIndividual":[6315,6870,6950,6393,6957],"msMedian":6870,"msMin":6315,"msMax":6957,"geojsonTransferBytes":738230}

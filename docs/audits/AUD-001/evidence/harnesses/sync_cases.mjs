@@ -98,7 +98,23 @@ const rows = [...fake.server.sessions.values()]
 rec('T06-S8', 'Device B sees running session after pull (positive control)', true, activeOnB)
 rec('T06-S8b', 'Both devices stop: server keeps one row per session id', 1, rows.length)
 
-const KNOWN = { 'T06-S1': 'F003', 'T06-S2': 'F003', 'T06-S3': 'F003', 'T06-S5': 'F003', 'T06-S4': 'F009' }
+// S9 (edition 2): demo seed lands in a signed-in user's local storage (same origin, see
+// demo_isolation.cjs). Writes are replicated from src/demo/boot.jsx seed() lines 24-40,
+// using the real buildMonth() from src/demo/seed.js; then the app's own start-up pull runs.
+{
+  await signedInSetup()
+  const before = [...fake.server.sessions.keys()].length
+  const { buildMonth } = await import('../../../../../src/demo/seed.js')
+  const { sessions, prompts } = buildMonth(new Date('2026-12-07T12:00:00+01:00'))
+  localStorage.setItem('pw_profile', JSON.stringify({ name: 'Chris', email: 'demo@parkmatiq.app' }))
+  localStorage.setItem('pw_sessions', JSON.stringify(sessions)); localStorage.setItem('pw_prompts', JSON.stringify(prompts))
+  localStorage.removeItem('pw_active')
+  await sync.pullAll({ adopt: true }); await settle()   // App.jsx start-up refresh while signed in
+  const uploaded = [...fake.server.sessions.values()].filter(r => r.user_id === USER.user.id && r.data.plate === 'G-123-BB').length
+  rec('T06-S9', 'Demo-seeded sessions in shared storage are not uploaded into the signed-in account', 0, uploaded)
+}
+
+const KNOWN = { 'T06-S1': 'F004', 'T06-S2': 'F004', 'T06-S3': 'F004', 'T06-S5': 'F004', 'T06-S4': 'F011', 'T06-S9': 'F002' }  // edition 2 finding IDs
 let failed = 0
 for (const r of results) { if (!r.pass) failed++; console.log(JSON.stringify({ kind: 'assert', ...r })) }
 const f = results.filter(r => !r.pass).map(r => r.id)

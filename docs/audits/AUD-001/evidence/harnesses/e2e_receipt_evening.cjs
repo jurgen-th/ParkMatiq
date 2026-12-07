@@ -19,10 +19,10 @@ const seed = { pw_profile: { name: 'Test Bestuurder', plate: 'ZZ999Z' }, pw_sett
   await page.getByRole('button', { name: 'Stop parkeren' }).click(); await page.waitForURL(/#\/summary/)
   const amount = await page.locator('.summary-amount').innerText()
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Download bewijs/ }).click()])
-  const p = path.join(OUT, 'E030-receipt-evening.pdf'); await dl.saveAs(p)
-  const txt = execFileSync('pdftotext', ['-layout', p, '-']).toString(); fs.writeFileSync(path.join(OUT, 'E030-receipt-evening.txt'), txt)
+  const p = path.join(OUT, 'E015-receipt-evening.pdf'); await dl.saveAs(p)
+  const txt = execFileSync('pdftotext', ['-layout', p, '-']).toString(); fs.writeFileSync(path.join(OUT, 'E015-receipt-evening.txt'), txt)
   const line = (txt.match(/Tarief\s+(.*)/) || [])[1]
   const r = { id: 'T07-15', kind: 'assert', desc: 'Start Mon 23:15 (free), stop Tue 09:45 (45 paid min at €6.42/h)', startHint: hint, expectedAmount: '€4,82', amount, receiptTariffLine: line, expectedTariffLine: 'shows €6,42/uur', pass: /6,42/.test(line || '') }
-  fs.writeFileSync(path.join(OUT, 'E030-receipt-evening.jsonl'), JSON.stringify({ t: new Date().toISOString(), ...r }) + '\n'); console.log(JSON.stringify(r))
+  fs.writeFileSync(path.join(OUT, 'E015-receipt-evening.jsonl'), JSON.stringify({ t: new Date().toISOString(), ...r }) + '\n'); console.log(JSON.stringify(r))
   await browser.close(); process.exitCode = r.pass ? 0 : 1
 })().catch(e => { console.log(JSON.stringify({ harnessError: String(e.stack) })); process.exit(2) })

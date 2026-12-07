@@ -1,3 +1,0 @@
-e2e exit 1
-a11y exit 1
-receipt exit 1

@@ -45,5 +45,5 @@ async function measure(browser, base) {
     console.log(JSON.stringify(rows.at(-1)))
   }
   await browser.close(); server.close()
-  fs.writeFileSync(path.join(OUT, 'E028-perf.jsonl'), rows.map(o => JSON.stringify(o)).join('\n') + '\n')
+  fs.writeFileSync(path.join(OUT, 'E016-perf.jsonl'), rows.map(o => JSON.stringify(o)).join('\n') + '\n')
 })().catch(e => { console.log(JSON.stringify({ harnessError: String(e.stack) })); process.exit(2) })

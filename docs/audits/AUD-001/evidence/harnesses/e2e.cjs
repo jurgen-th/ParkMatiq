@@ -12,7 +12,7 @@ const BASE = 'http://127.0.0.1:4173/'
 const OUT = path.resolve(process.argv[2]); const SHOTS = path.resolve(process.argv[3])
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(SHOTS, { recursive: true })
 const AXE = fs.readFileSync(process.env.AXE, 'utf8')
-const log = fs.createWriteStream(path.join(OUT, 'E026-e2e.jsonl'))
+const log = fs.createWriteStream(path.join(OUT, 'E011-e2e.jsonl'))
 const rows = []
 const emit = o => { const r = { t: new Date().toISOString(), ...o }; rows.push(r); log.write(JSON.stringify(r) + '\n'); console.log(JSON.stringify(r).slice(0, 400)) }
 const assert = (id, desc, expected, actual, pass, extra = {}) => emit({ id, kind: 'assert', desc, expected, actual, pass: !!pass, ...extra })
@@ -41,7 +41,8 @@ async function guestOnboard(page) {
 }
 async function finishOnboarding(page, shots = false) {
   await page.getByRole('button', { name: 'Beginnen' }).click()
-  for (let i = 0; i < 4; i++) {
+  // Onboarding length varies by version (6 steps at c49bdea, 7 at 0c905ef): continue until the final button shows.
+  for (let i = 0; i < 10 && !(await page.getByRole('button', { name: 'Naar ParkMatiq' }).isVisible()); i++) {
     if (shots && i === 1) await page.screenshot({ path: path.join(SHOTS, 'onboarding-payment-demo.png') })
     await page.getByRole('button', { name: 'Doorgaan' }).click()
   }
@@ -98,8 +99,8 @@ async function section(name, fn) {
     assert('T07-04', 'Summary amount equals the stored completed-session cost', fmt(done.cost), amount, amount === fmt(done.cost))
     await page.screenshot({ path: path.join(SHOTS, 'summary.png') }); await axe(page, 'summary')
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Download bewijs/ }).click()])
-    const pdfPath = path.join(OUT, 'E026-receipt-synthetic.pdf'); await dl.saveAs(pdfPath)
-    const pdfText = execFileSync('pdftotext', ['-layout', pdfPath, '-']).toString(); fs.writeFileSync(path.join(OUT, 'E026-receipt-synthetic.txt'), pdfText)
+    const pdfPath = path.join(OUT, 'E011-receipt-synthetic.pdf'); await dl.saveAs(pdfPath)
+    const pdfText = execFileSync('pdftotext', ['-layout', pdfPath, '-']).toString(); fs.writeFileSync(path.join(OUT, 'E011-receipt-synthetic.txt'), pdfText)
     observe('T07-05w', 'Receipt wording observed', { parkeerbewijs: /Parkeerbewijs/.test(pdfText), totaalbedrag: /Totaalbedrag/.test(pdfText), perMinuutAfgerekend: /per minuut afgerekend/.test(pdfText) })
     assert('T07-05', 'Receipt states that no payment was made / it is not a parking right', 'statement present', /niet betaald|geen betaling|geen parkeerrecht/i.test(pdfText) ? 'present' : 'absent', /niet betaald|geen betaling|geen parkeerrecht/i.test(pdfText))
     await page.getByRole('button', { name: 'Klaar' }).click()
@@ -227,7 +228,8 @@ async function section(name, fn) {
   await section('T07-20', async () => {
     const ctx = await newContext(browser); const page = await ctx.newPage(); await page.clock.install({ time: MON_1000 })
     await guestOnboard(page); await finishOnboarding(page); await hint(page)
-    async function tabTo(label) { for (let i = 0; i < 60; i++) { await page.keyboard.press('Tab'); if ((await page.evaluate(() => document.activeElement?.textContent || '')).includes(label)) return i + 1 } return null }
+    // Match only a focused BUTTON or link whose own text is the label (the page body's text also contains it).
+    async function tabTo(label) { for (let i = 0; i < 60; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(l => { const e = document.activeElement; return !!e && /^(BUTTON|A)$/.test(e.tagName) && (e.textContent || '').trim().endsWith(l) }, label)) return i + 1 } return null }
     const n1 = await tabTo('Start parkeren'); if (n1) await page.keyboard.press('Enter')
     const started = n1 ? await page.waitForURL(/#\/session/, { timeout: 5000 }).then(() => true, () => false) : false
     const n2 = started ? await tabTo('Stop parkeren') : null; if (n2) await page.keyboard.press('Enter')
@@ -271,14 +273,14 @@ async function section(name, fn) {
 
   // ── PWA/offline with service worker enabled ────────────────────────────────
   for (const [id, warm] of [['T07-14a', true], ['T07-14b', false]]) await section(id, async () => {
-    const ctx = await newContext(browser, { sw: 'allow' }); const page = await ctx.newPage()
+    const ctx = await newContext(browser, { sw: 'allow' }); const page = await ctx.newPage(); await page.clock.install({ time: MON_1000 })
     await guestOnboard(page); await finishOnboarding(page)
     await page.evaluate(async () => { await navigator.serviceWorker.ready })
     if (warm) { await page.reload(); await hint(page); await page.waitForFunction(async () => (await caches.keys()).includes('parking-zones'), null, { timeout: 10000 }).catch(() => {}) }
     const caches = await page.evaluate(async () => Promise.all((await self.caches.keys()).map(async k => [k, (await (await self.caches.open(k)).keys()).length])))
     await ctx.setOffline(true); await page.reload().catch(() => {})
     let t; try { t = await page.locator('.start-hint').first().innerText({ timeout: 15000 }) } catch (e) { t = 'NO HINT' }
-    assert(id, warm ? 'Offline relaunch after a previous controlled online launch shows a price' : 'Offline relaunch immediately after first install shows a price', 'price hint', t, /€/.test(t), { cachesBeforeOffline: caches, note: warm ? 'zones served by SW runtime cache' : 'zones may come from the browser HTTP cache, not the SW cache' })
+    assert(id, warm ? 'Offline relaunch after a previous controlled online launch shows the zone price (Mon 10:00, Zone 10)' : 'Offline relaunch immediately after first install shows the zone price (Mon 10:00, Zone 10)', '€6,42/uur', t, /6,42\/uur/.test(t), { cachesBeforeOffline: caches, note: warm ? 'zones served by SW runtime cache' : 'zones may come from the browser HTTP cache, not the SW cache' })
     await ctx.close()
   })
 
@@ -293,6 +295,30 @@ async function section(name, fn) {
     await page.locator('.sc-tile-val').first().waitFor()
     const s1 = await active(page); const sub = await page.locator('.sc-sub').innerText()
     assert('T07-19', 'Session survives an offline relaunch (app closed/reopened without network)', s0.startTime, s1?.startTime, s1?.startTime === s0.startTime && /Gestart om/.test(sub))
+    await ctx.close()
+  })
+
+  // ── Edition 2 additions: production surface checks ───────────────────────
+  await section('T07-22..25', async () => {
+    const ctx = await newContext(browser); const page = await ctx.newPage(); await page.clock.install({ time: MON_1000 })
+    await guestOnboard(page); await finishOnboarding(page); await hint(page)
+    const fab = await page.locator('.demo-fab, .demo-panel, #demo-root').count()
+    assert('T07-24', 'Production build shows no developer button or demo panel on Home', 0, fab, fab === 0)
+    const legend = await page.locator('.zone-legend').innerText()
+    assert('T07-25', 'Production Home carries no "demo" label', 'no "demo"', legend.replace(/\s+/g, ' '), !/demo/i.test(legend))
+    await page.getByRole('button', { name: 'Start parkeren' }).click(); await page.waitForURL(/#\/session/)
+    await page.clock.fastForward('30:00'); await page.getByRole('button', { name: 'Stop parkeren' }).click(); await page.waitForURL(/#\/summary/)
+    await page.goto(BASE + '#/history'); await page.locator('h1', { hasText: 'Geschiedenis' }).waitFor()
+    const btn = page.getByRole('button', { name: /als CSV/ })
+    if (await btn.count()) {
+      const [dl] = await Promise.all([page.waitForEvent('download'), btn.first().click()])
+      const p = path.join(OUT, 'E011-expense.csv'); await dl.saveAs(p); const csv = fs.readFileSync(p, 'utf8').replace(/ZZ999Z|ZZ-999-Z/g, '<synthetic-plate>'); fs.writeFileSync(p, csv)
+      observe('T07-23w', 'Bookkeeping CSV content (synthetic)', { csv: csv.slice(0, 220) })
+      assert('T07-23', 'Bookkeeping CSV marks amounts as estimates that were not paid', 'marker present', /niet betaald|indicatief|schatting/i.test(csv) ? 'present' : 'absent', /niet betaald|indicatief|schatting/i.test(csv))
+    } else emit({ id: 'T07-23', kind: 'precondition-failed', error: 'CSV export button not found' })
+    await page.goto(BASE + '#/privacy'); await page.locator('h1').waitFor()
+    const priv = await page.locator('.content').innerText()
+    assert('T07-22', 'Privacy page names the map and search providers the app actually contacts (Esri tiles, PDOK search)', 'Esri and PDOK named', `Esri:${/esri/i.test(priv)} PDOK:${/pdok/i.test(priv)} CARTO:${/carto/i.test(priv)}`, /esri/i.test(priv) && /pdok/i.test(priv))
     await ctx.close()
   })
 

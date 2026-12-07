@@ -1,0 +1,17 @@
+## E018 build-output inspection (baseline 0c905ef; app build dist/, presentation build dist-demo/)
+CSP meta in dist/index.html: 0
+manifest lang: "lang":"en"
+app SW navigation route: NavigationRoute(e.createHandlerBoundToURL("index.html"))
+app SW navigateFallback denylist/allowlist entries: 0
+demo SW navigation route: NavigationRoute(e.createHandlerBoundToURL("index.html"))
+demo code markers in app bundle (DevPanel|demo-fab|buildMonth|installFakeGeolocation): 0 files
+demo code markers in demo bundle: 1 files
+OVERRIDES hook referenced in app bundle (startRepromptMs present): 1
+'demo' visible strings in app bundle:       1 Demo — de echte betaal;      1 Tarief indicatief · demo;      1 Tarieven indicatief · demo;
+fake card in app bundle: 1
+deploy workflow publishes demo: 1
+workflow test/lint/audit steps: 0
+key-like strings in dist: 0
+@capacitor imports in src: 0
+tile host: server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'
+geocode hosts: https://api.pdok.nl https://nominatim.openstreetmap.org 

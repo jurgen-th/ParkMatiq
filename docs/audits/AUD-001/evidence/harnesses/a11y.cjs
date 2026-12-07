@@ -7,7 +7,7 @@ const { chromium } = require('playwright')
 const fs = require('fs'); const path = require('path')
 const BASE = 'http://127.0.0.1:4173/'
 const OUT = path.resolve(process.argv[2]); const AXE = fs.readFileSync(process.env.AXE, 'utf8')
-const log = fs.createWriteStream(path.join(OUT, 'E029-a11y.jsonl'))
+const log = fs.createWriteStream(path.join(OUT, 'E014-a11y.jsonl'))
 const all = []
 const rec = o => { all.push(o); const l = JSON.stringify(o); log.write(l + '\n'); console.log(l.slice(0, 700)) }
 const seed = { pw_profile: { name: 'Test Bestuurder', plate: 'ZZ999Z' }, pw_settings: { onboardingDone: true, location: true },

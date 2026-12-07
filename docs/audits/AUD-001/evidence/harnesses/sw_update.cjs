@@ -28,7 +28,7 @@ const server = http.createServer((req, res) => {
   await page.getByRole('button', { name: 'Doorgaan zonder account' }).click()
   await page.getByPlaceholder('Je naam').fill('Test Bestuurder'); await page.getByPlaceholder('AB-123-C').fill('ZZ-999-Z')
   await page.getByRole('button', { name: 'Beginnen' }).click(); await page.getByRole('button', { name: 'Beginnen' }).click()
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Doorgaan' }).click()
+  for (let i = 0; i < 10 && !(await page.getByRole('button', { name: 'Naar ParkMatiq' }).isVisible()); i++) await page.getByRole('button', { name: 'Doorgaan' }).click()
   await page.getByRole('button', { name: 'Naar ParkMatiq' }).click()
   await page.evaluate(async () => { await navigator.serviceWorker.ready }); await page.reload()
   const controlledA = await page.evaluate(() => !!navigator.serviceWorker.controller)
@@ -54,6 +54,6 @@ const server = http.createServer((req, res) => {
   await browser.close(); server.close(); fs.rmSync(B, { recursive: true, force: true })
   const failed = log.filter(r => r.kind === 'assert' && !r.pass)
   const summary = { summary: true, assertions: log.filter(r => r.kind === 'assert').length, failed: failed.length, failedIds: failed.map(r => r.id) }
-  console.log(JSON.stringify(summary)); fs.writeFileSync(path.join(OUT, 'E027-sw-update.jsonl'), [...log, summary].map(o => JSON.stringify(o)).join('\n') + '\n')
+  console.log(JSON.stringify(summary)); fs.writeFileSync(path.join(OUT, 'E013-sw-update.jsonl'), [...log, summary].map(o => JSON.stringify(o)).join('\n') + '\n')
   process.exit(failed.length ? 1 : 0)
 })().catch(e => { console.log(JSON.stringify({ harnessError: String(e.stack) })); try { server.close() } catch {} ; process.exit(2) })

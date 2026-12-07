@@ -1,0 +1,10 @@
+{"id":"T12-00","kind":"observe","desc":"Same origin: the demo page and the app page read and write one localStorage","origin":"127.0.0.1:4180 (GitHub Pages: jurgen-th.github.io)","demoDeveloperButtonVisible":true}
+{"id":"T12-01","kind":"assert","desc":"Opening /demo/ leaves the driver's running session intact","expected":"pw_active unchanged","actual":"deleted","pass":false}
+{"id":"T12-02","kind":"assert","desc":"Opening /demo/ leaves the driver's profile and settings intact","expected":"profile Test Bestuurder / ZZ999Z","actual":"Chris / undefined / maxDailyCost=17.50","pass":false}
+{"id":"T12-03","kind":"assert","desc":"Opening /demo/ adds no invented sessions to the real app","expected":0,"actual":18,"pass":false,"url":"/ParkMatiq/#/"}
+{"id":"T12-04a","kind":"observe","desc":"Demo with an existing driver: the demo does not re-seed and runs on the driver's real history","realSessionsBefore":1,"sessionsSeenByDemo":1,"developerButton":true}
+{"id":"T12-04","kind":"assert","desc":"The demo's developer panel cannot delete the real app's data ('Alles wissen')","expected":"real profile and history kept","actual":"profile=true sessions=18","pass":false}
+{"id":"T12-05","kind":"observe","desc":"First visit to /demo/ on a device where the app (and its service worker) is installed","title":"ParkMatiq","demoDeveloperButton":0,"visibleTextChars":0,"navigationServedByServiceWorker":true,"pageScripts":["/ParkMatiq/demo/assets/index-D3M4lOu8.js","/ParkMatiq/demo/registerSW.js"],"appBundle":"index-D3M4lOu8.js","demoBundle":"index-DQPFcbeE.js","servedTheAppsPage":true,"http4xx":["404 /ParkMatiq/demo/assets/index-qIXOTKwb.css","404 /ParkMatiq/demo/assets/index-D3M4lOu8.js"]}
+{"id":"T12-05r","kind":"observe","desc":"Same device, /demo/ reloaded once","demoDeveloperButton":1,"controllingWorker":"/ParkMatiq/demo/sw.js"}
+{"id":"T12-06","kind":"observe","desc":"Service-worker registrations on the origin after visiting both","scopes":["/ParkMatiq/","/ParkMatiq/demo/"]}
+{"summary":true,"assertions":4,"failed":4,"failedIds":["T12-01","T12-02","T12-03","T12-04"]}

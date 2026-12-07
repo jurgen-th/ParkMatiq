@@ -1,0 +1,7 @@
+{"id":"T13-01","kind":"assert","desc":"Drive 90 s at 50 km/h, then park 3 min, no session → exactly one start prompt","expected":["start"],"actual":["start"],"pass":true}
+{"id":"T13-02","kind":"assert","desc":"Same trace with askToStart=false (driver chose \"Nooit vragen\") → no prompt","expected":[],"actual":[],"pass":true}
+{"id":"T13-03","kind":"assert","desc":"Phone lying still with GPS wander (±15 m, no reported speed) for 5 min → no prompt","expected":[],"actual":[],"pass":true}
+{"id":"T13-04","kind":"assert","desc":"Session running, driving 90 s at 50 km/h → one stop prompt (balanced preference)","expected":["stop"],"actual":["stop"],"pass":true}
+{"id":"T13-05","kind":"assert","desc":"Walking pace (5 km/h) then still → no start prompt","expected":[],"actual":[],"pass":true}
+{"id":"T13-06","kind":"assert","desc":"OVERRIDES is empty in the production module (only the demo build fills it)","expected":{},"actual":{},"pass":true}
+{"summary":true,"assertions":6,"failed":0,"failedIds":[]}

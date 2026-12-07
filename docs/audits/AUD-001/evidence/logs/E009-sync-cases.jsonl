@@ -1,0 +1,13 @@
+{"kind":"assert","id":"T06-S1","desc":"Offline stop then app restart online: active session after pull","expected":null,"actual":"resurrected","pass":false}
+{"kind":"assert","id":"T06-S1b","desc":"Offline stop then restart: completed session kept in history","expected":1,"actual":1,"pass":true}
+{"kind":"assert","id":"T06-S2","desc":"Offline start then app restart online: running session still present","expected":"present","actual":"deleted","pass":false}
+{"kind":"assert","id":"T06-S3","desc":"Offline settings change survives next pull","expected":1,"actual":0,"pass":false}
+{"kind":"assert","id":"T06-S4","desc":"Unsynced session after offline logout + re-login","expected":"kept","actual":"lost","pass":false}
+{"kind":"assert","id":"T06-S5","desc":"Quick start→stop with variable latency: server active_session","expected":null,"actual":"stale session","pass":false}
+{"kind":"assert","id":"T06-S6","desc":"Second account signs in on same device: previous sessions visible locally","expected":0,"actual":0,"pass":true}
+{"kind":"assert","id":"T06-S6b","desc":"Second account: previous account rows pushed into new account","expected":0,"actual":0,"pass":true}
+{"kind":"assert","id":"T06-S7","desc":"Guest history declined at login: server sessions for account","expected":0,"actual":0,"pass":true}
+{"kind":"assert","id":"T06-S8","desc":"Device B sees running session after pull (positive control)","expected":true,"actual":true,"pass":true}
+{"kind":"assert","id":"T06-S8b","desc":"Both devices stop: server keeps one row per session id","expected":1,"actual":1,"pass":true}
+{"kind":"assert","id":"T06-S9","desc":"Demo-seeded sessions in shared storage are not uploaded into the signed-in account","expected":0,"actual":18,"pass":false}
+{"summary":true,"assertions":12,"failed":6,"failedIds":["T06-S1","T06-S2","T06-S3","T06-S4","T06-S5","T06-S9"],"knownFindingLinks":["T06-S1:F004","T06-S2:F004","T06-S3:F004","T06-S4:F011","T06-S5:F004","T06-S9:F002"]}

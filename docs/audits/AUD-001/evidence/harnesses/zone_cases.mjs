@@ -82,5 +82,5 @@ const total = totalDifference(alts)
 out({ id: 'T10-ins', kind: 'assert', desc: 'Synthetic 14 h overnight session costing €4.00: "Had je kunnen besparen" total is ≥ 0 or no card', expected: '>= 0 or no card', actual: alts.length ? total : 'no card', alternatives: alts.map(x => x.alt), pass: !alts.length || total >= 0 })
 
 const asserts = rows.filter(r => r.kind === 'assert'); const failed = asserts.filter(r => !r.pass)
-console.log(JSON.stringify({ summary: true, assertions: asserts.length, failed: failed.length, failedIds: failed.map(r => r.id), knownFindingLinks: failed.map(r => r.id === 'T05-01' ? 'T05-01:F002' : r.id === 'T10-ins' ? 'T10-ins:F008' : r.id + ':UNEXPLAINED') }))
+console.log(JSON.stringify({ summary: true, assertions: asserts.length, failed: failed.length, failedIds: failed.map(r => r.id), knownFindingLinks: failed.map(r => r.id === 'T05-01' ? 'T05-01:F003' : r.id === 'T10-ins' ? 'T10-ins:F010' : r.id + ':UNEXPLAINED') }))
 process.exit(failed.length ? 1 : 0)

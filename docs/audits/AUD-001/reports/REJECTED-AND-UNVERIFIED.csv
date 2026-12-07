@@ -1,0 +1,17 @@
+id,hypothesis,outcome,evidence_ids
+R1,HTML injection via RDW zone names in popups,Rejected: popups still built with textContent (ParkingZones.jsx),AUD-001-E001;AUD-001-E007
+R2,Cross-user access via missing RLS,Not found in repository schema; live unverified (A03),AUD-001-E010
+R3,Guest/previous-account data merged into a new account,Rejected: S6/S7 pass,AUD-001-E009
+R4,Zone-file load failure shown as free,Rejected: T07-09 passes (applies to load failure only; missing coverage → F005),AUD-001-E011
+R5,Mis-billing at minute/midnight/year/DST boundaries in Amsterdam time,Rejected: TZ category 17/17 in Amsterdam,AUD-001-E006
+R6,Developer panel or demo code present in the production app,"Rejected: 0 demo markers in the app bundle; T07-24 passes (reachable only via the separately published /demo/, see F002/F006)",AUD-001-E018;AUD-001-E011
+R7,Production code can switch drive detection to demo timings,Rejected: OVERRIDES empty in production; only src/demo writes it,AUD-001-E017;AUD-001-E018
+R8,Drive detection prompts from GPS wander or walking,Rejected: T13-03/T13-05 pass,AUD-001-E017
+R9,Offline relaunch after normal use cannot price,Rejected: T07-14a passes with a controlled clock (an earlier wall-clock-dependent version produced false failures). The first-install case T07-14b fails and is part of F019,AUD-001-E011
+R10,Before-parking cheaper-zone hint shown when parking is free or under a permit,Rejected: Home renders it only for a paid tariff with rate > 0,AUD-001-E001
+R11,CSV formula injection via zone names,Rejected for current data: no zone name starts with = + - @ (E007); plates are validated,AUD-001-E007;AUD-001-E001
+R12,Two devices stopping one session create duplicate server rows,Rejected: S8b one row,AUD-001-E009
+U1,Password-recovery tokens vs HashRouter,Unverified (A03),AUD-001-E001
+U2,Service-worker update with renamed lazy chunks breaks the receipt,Unverified (E013 covers unchanged chunk names),AUD-001-E013
+U3,Web notifications/geolocation inside a Capacitor WebView,Unverified (A04),AUD-001-E021
+U4,Accounts (Supabase) enabled on the live site,Unverified: decided by repository variables not visible here (A07); determines whether F002's upload path and F004 affect live users,AUD-001-E020
