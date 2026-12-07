@@ -12,13 +12,19 @@ export function exportData() {
     sessions: getSessions(),
   }
 
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+  download(
+    new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
+    `ParkMatiq_gegevens_${new Date().toISOString().slice(0, 10)}.json`,
+  )
+
+  return payload.sessions.length
+}
+
+export function download(blob, filename) {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `ParkMatiq_gegevens_${new Date().toISOString().slice(0, 10)}.json`
+  link.download = filename
   link.click()
   URL.revokeObjectURL(url)
-
-  return payload.sessions.length
 }

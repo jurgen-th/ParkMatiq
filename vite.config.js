@@ -2,8 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
+  // The demo entry awaits its own bootstrap at the top level, so that build
+  // needs a target that allows top-level await. The app's build is untouched.
+  build: mode === 'demo' ? { target: 'esnext' } : {},
   plugins: [
     react(),
     VitePWA({
@@ -61,10 +64,12 @@ export default defineConfig({
             }
           },
           {
-            urlPattern: /^https:\/\/[abcd]\.basemaps\.cartocdn\.com\/.*/i,
+            // Matches whichever basemap host is configured — Esri by default,
+            // CARTO once a key is set — so an offline launch keeps its map.
+            urlPattern: /^https:\/\/(server\.arcgisonline\.com|[abcd]\.basemaps\.cartocdn\.com)\/.*/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'carto-tiles',
+              cacheName: 'basemap-tiles',
               expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] }
             }
@@ -73,4 +78,4 @@ export default defineConfig({
       }
     })
   ]
-})
+}))

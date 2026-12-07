@@ -375,33 +375,6 @@ html[data-theme='dark'] .zone-legend {
   color: var(--text-muted);
 }
 
-/* Pin mode: fixed pin whose tip marks the map centre, plus a hint chip. */
-.map-pin {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 1000;
-  transform: translate(-50%, -100%);
-  pointer-events: none;
-  filter: drop-shadow(0 3px 4px rgba(15, 30, 86, 0.35));
-}
-
-.map-pin-hint {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 10px);
-  z-index: 1000;
-  transform: translateX(-50%);
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--blue);
-  color: var(--yellow);
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
 .zone-pick-links { display: flex; justify-content: center; gap: 4px; }
 
 /* Primary action in a zone popup; Navigeer below it stays secondary. */
@@ -471,10 +444,17 @@ html[data-theme='dark'] .purpose-toggle .seg-opt-active {
   box-shadow: 0 2px 12px rgba(15, 30, 86, 0.12);
 }
 
-.chip-logo img {
+.chip-logo span {
   width: 26px;
   height: 26px;
+  background: var(--yellow);
+  color: var(--navy);
   border-radius: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .avatar {
@@ -1167,6 +1147,33 @@ html[data-theme='dark'] .purpose-toggle .seg-opt-active {
 
 /* Free / permit-covered spot: reassure before the user starts a session. */
 .start-hint.free { color: var(--green); font-weight: 600; }
+
+/* A cheaper zone next door, said while the driver can still walk to it. */
+.cheaper-nearby {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field);
+  text-align: center;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cheaper-nearby:active { background: var(--pill-bg); }
+
+.cheaper-nearby strong { color: var(--green); }
+
+.cheaper-nearby-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
 
 /* ─── Scrollable content area ────────────────────────────────── */
 .content {
@@ -2234,4 +2241,50 @@ html[data-theme='dark'] .prompt-pct { color: var(--yellow); }
   display: flex; align-items: center; justify-content: center;
   background: rgba(45, 158, 90, 0.1);
   color: var(--green);
+}
+
+/* Month-as-CSV, under the budget card it describes. */
+.export-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.export-row .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  padding: 9px 16px;
+}
+
+.export-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Name of the zone the driver is standing in, drawn on the polygon itself. */
+.zone-here-label {
+  background: var(--navy);
+  color: var(--white);
+  border: 0;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px var(--shadow);
+  white-space: nowrap;
+}
+
+.zone-here-label::before { display: none; }
+
+/* A zone singled out from the cheaper-neighbour hint, not the one you are in. */
+.zone-focus-label {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px dashed var(--navy);
 }
