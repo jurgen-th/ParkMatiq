@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet'
 import { getProfile, getActiveSession, getSettings, saveSettings, getLastPos, setLastPos } from '../../../services/storage'
 import { rateForSession, rateForZone, nearbyZones, zoneForPoint, formatEuro } from '../../../services/tariffs'
 import { loadZones } from '../../../utils/zones'
-import { tariffHint } from '../../../utils/tariffText'
+import { tariffHint, PAY_YOURSELF } from '../../../utils/tariffText'
 import { searchZones } from '../../../utils/zoneSearch'
 import { chargePointsAvailable } from '../../../services/charging'
 import { geocode } from '../../../services/geolocation'
@@ -449,8 +449,9 @@ export default function Home() {
               disabled={starting}
             >
               <IconPlay size={16} />
-              {starting ? 'Bezig…' : 'Start parkeren'}
+              {starting ? 'Bezig…' : 'Start timer'}
             </button>
+            <p className="start-hint">{PAY_YOURSELF}</p>
             {!locEnabled && (
               <p className="start-hint">Locatie staat uit — het tarief kan niet worden bepaald.</p>
             )}

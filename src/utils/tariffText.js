@@ -1,5 +1,10 @@
 import { formatEuro, formatWhen } from '../services/tariffs'
 
+// ParkMatiq times a stay and estimates its cost; it pays nobody. Shown wherever
+// a timer starts or runs, so a running timer is never mistaken for paid parking.
+export const PAY_YOURSELF =
+  'ParkMatiq betaalt niet voor je. Moet je hier betalen? Doe dat zelf bij de automaat of in je parkeerapp.'
+
 // What parking here costs *right now*, said plainly. Paid hours end in the
 // evening and on Sunday in most of the country, so a zone being paid at all is
 // not the same as it being paid at this moment.

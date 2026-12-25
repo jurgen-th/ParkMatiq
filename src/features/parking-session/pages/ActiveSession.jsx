@@ -4,6 +4,7 @@ import { MapContainer, TileLayer, Marker } from 'react-leaflet'
 import { getActiveSession } from '../../../services/storage'
 import { costOf, rateAt, paidUntil, nextPaidStart, dayCapReached, formatEuro, formatWhen } from '../../../services/tariffs'
 import { TILE_URL, TILE_ATTRIBUTION, parkIcon } from '../../../utils/map'
+import { PAY_YOURSELF } from '../../../utils/tariffText'
 import PlateBadge from '../../../components/common/PlateBadge'
 import { purposeLabel } from '../../../utils/purpose'
 import BottomNav from '../../../components/layout/BottomNav'
@@ -76,7 +77,7 @@ export default function ActiveSession() {
 
         <div className="statuscard">
           <div className="sc-toprow">
-            <span className="sc-label">Parkeren actief</span>
+            <span className="sc-label">Timer actief</span>
             <span className="sc-pill"><span className="sc-dot" />LIVE</span>
           </div>
 
@@ -84,7 +85,7 @@ export default function ActiveSession() {
           <div className="sc-sub">
             Gestart om {startStr}
             {session.purpose && ` · ${purposeLabel(session.purpose)}`}
-            {' · '}{paid ? 'meter loopt' : 'geen kosten'}
+            {' · '}{paid ? 'betaalde uren' : 'geen kosten'}
           </div>
 
           <div className="sc-tiles">
@@ -98,7 +99,7 @@ export default function ActiveSession() {
             <div className="sc-tile">
               <div className="sc-tile-label">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-                Kosten
+                Schatting
               </div>
               <div className="sc-tile-val accent">{formatEuro(cost)}</div>
             </div>
@@ -116,7 +117,7 @@ export default function ActiveSession() {
                 {{
                   paid:    capped
                     ? `Dagmaximum bereikt · ${formatEuro(session.dayCap)}`
-                    : until ? `Meter loopt tot ${formatWhen(until.getTime())}` : 'Tarief uit zone · indicatief',
+                    : until ? `Betaalde uren tot ${formatWhen(until.getTime())}` : 'Tarief uit zone · indicatief',
                   evening: resume ? `Buiten betaalde uren · tarief vanaf ${formatWhen(resume.getTime())}` : 'Buiten betaalde uren',
                   permit:  'Bewonersvergunning · geen kosten',
                   free:    'Geen betaalde zone hier',
@@ -153,8 +154,9 @@ export default function ActiveSession() {
             disabled={stopping}
           >
             <IconStop size={16} />
-            {stopping ? 'Stoppen…' : 'Stop parkeren'}
+            {stopping ? 'Stoppen…' : 'Stop timer'}
           </button>
+          <p className="start-hint">{PAY_YOURSELF}</p>
         </div>
 
       </div>

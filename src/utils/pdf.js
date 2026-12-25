@@ -12,8 +12,8 @@ function tariffBasis(session) {
     case 'evening': return sessionCost(session) > 0
       ? `${formatEuro(session.rate)}/uur, deels buiten betaalde uren`
       : 'Buiten betaalde uren — geen kosten'
-    case 'unknown': return 'Tarief onbekend — niets in rekening gebracht'
-    default:        return `${formatEuro(session.rate)}/uur, per minuut afgerekend`
+    case 'unknown': return 'Tarief onbekend — geen bedrag berekend'
+    default:        return `${formatEuro(session.rate)}/uur, per minuut berekend`
   }
 }
 
@@ -53,7 +53,7 @@ export function generateReceipt(session) {
 
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(11)
-  doc.text(purpose ? `Parkeerbewijs · ${purpose}` : 'Parkeerbewijs', 105, 30, { align: 'center' })
+  doc.text(purpose ? `Kostenschatting · ${purpose}` : 'Kostenschatting', 105, 30, { align: 'center' })
 
   // Divider
   doc.setDrawColor(200, 210, 240)
@@ -67,7 +67,8 @@ export function generateReceipt(session) {
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(10)
   doc.setTextColor(120, 120, 120)
-  doc.text('Totaalbedrag', 22, 68)
+  doc.text('Geschat bedrag · niet betaald via ParkMatiq', 22, 68)
+  doc.text('Dit is geen betaalbewijs en geen parkeerrecht.', 22, 74)
 
   const location = session.lat != null && session.lon != null
     ? `${session.lat.toFixed(5)}, ${session.lon.toFixed(5)}`

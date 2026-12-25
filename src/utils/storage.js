@@ -10,7 +10,6 @@ const DEFAULT_SETTINGS = {
   location: true,
   theme: null,            // null = follow OS; 'light' | 'dark' = explicit
   onboardingDone: false,
-  paymentConnected: false,
   bluetoothConnected: false,
   // Resident permits are issued per parking zone, not per postcode. Each entry
   // is { areaid, desc, municipality } as resolved from the RDW zone data.

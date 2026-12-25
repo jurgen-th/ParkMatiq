@@ -12,7 +12,6 @@ const Ic = ({ d, size = 18 }) => (
 )
 const PinIcon  = <Ic d={<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></>} />
 const BellIcon = <Ic d={<><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9z"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></>} />
-const CardIcon = <Ic d={<><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></>} />
 const BtIcon   = <Ic d={<path d="M7 7l10 10-5 4V3l5 4L7 17"/>} />
 const CheckIcon = <Ic d={<path d="M20 6 9 17l-5-5"/>} size={16} />
 
@@ -23,7 +22,6 @@ export default function Onboarding() {
   // collected state
   const [locationOn, setLocationOn] = useState(getSettings().location)
   const [notifOn, setNotifOn]       = useState(false)
-  const [payOn, setPayOn]           = useState(false)
   const [permitOn, setPermitOn]     = useState(false)
   const [budgetOn, setBudgetOn]     = useState(false)
   const [budget, setBudget]         = useState('')
@@ -50,7 +48,6 @@ export default function Onboarding() {
     saveSettings({
       onboardingDone: true,
       location: locationOn,
-      paymentConnected: payOn,
       // The zone(s) the permit covers are picked in Settings — a permit is tied
       // to a parking zone, which we can only match against the RDW zone data.
       permitZones: [],
@@ -87,7 +84,7 @@ export default function Onboarding() {
               </div>
             </div>
             <h1 className="ob-title">Parkeren dat oplet, zodat jij dat niet hoeft.</h1>
-            <p className="ob-text">ParkMatiq merkt wanneer je parkeert en wanneer je wegrijdt, en vraagt het je — twee keer, en één tik is genoeg. Starten en stoppen doe jij, zodat je nooit betaalt voor een sessie die je niet wilde.</p>
+            <p className="ob-text">ParkMatiq merkt wanneer je parkeert en wanneer je wegrijdt, en vraagt het je — twee keer, en één tik is genoeg. Starten en stoppen doe jij.</p>
           </>
         )}
 
@@ -102,12 +99,10 @@ export default function Onboarding() {
 
         {step === 2 && (
           <>
-            <h1 className="ob-title">Verbind je essentials</h1>
-            <p className="ob-text">Tik om te koppelen. Een betaalmethode laat ParkMatiq de meter direct betalen.</p>
-            <ConnectRow color="#1a1f36" label="Betaalmethode" sub="Kaart · ●●●● 4291" icon={CardIcon} done={payOn} onTap={() => setPayOn(true)} />
+            <h1 className="ob-title">Betalen doe je zelf</h1>
+            <p className="ob-text">ParkMatiq houdt je tijd bij en schat wat parkeren kost. Betalen doe je zelf, bij de automaat of in je parkeerapp.</p>
             {/* A web app can't see the car's Bluetooth; this needs the native app. */}
             <ConnectRow color="#0a7d33" label="Bluetooth" sub="Detectie van wegrijden · komt met de app-versie" icon={BtIcon} soon />
-            <p className="ob-note">Demo — de echte betaal- en Bluetooth-koppeling komt bij de livegang.</p>
           </>
         )}
 
@@ -158,7 +153,7 @@ export default function Onboarding() {
         {step === 5 && (
           <>
             <h1 className="ob-title">Wanneer vragen we of je wilt stoppen?</h1>
-            <p className="ob-text">ParkMatiq stopt nooit uit zichzelf. Reageer je niet, dan loopt de sessie door — dat voorkomt een naheffing.</p>
+            <p className="ob-text">ParkMatiq stopt nooit uit zichzelf. Reageer je niet, dan loopt de timer door.</p>
             <RadioOpt sel={endPref === 'balanced'} onPick={() => setEndPref('balanced')} title="Gebalanceerd" sub="Vraag na een minuut rijden" />
             <RadioOpt sel={endPref === 'eager'} onPick={() => setEndPref('eager')} title="Elke cent sparen" sub="Vraag zodra ik wegrijd" />
             <RadioOpt sel={endPref === 'manual'} onPick={() => setEndPref('manual')} title="Nooit vragen" sub="Ik stop de sessie zelf" />

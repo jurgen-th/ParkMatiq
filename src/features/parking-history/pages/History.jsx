@@ -120,7 +120,7 @@ export default function History() {
               {isSameMonth(exportDate, now) ? 'Deze maand' : monthLabel(exportDate)} als CSV
             </button>
             <span className="export-hint">
-              {exportMsg || `${exportRows.length} sessie${exportRows.length === 1 ? '' : 's'} · ${formatEuro(exportTotals.total)}, waarvan ${formatEuro(exportTotals.business)} zakelijk`}
+              {exportMsg || `${exportRows.length} sessie${exportRows.length === 1 ? '' : 's'} · ${formatEuro(exportTotals.total)} geschat, waarvan ${formatEuro(exportTotals.business)} zakelijk`}
             </span>
           </div>
         )}

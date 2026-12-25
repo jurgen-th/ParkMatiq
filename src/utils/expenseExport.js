@@ -45,9 +45,11 @@ function rowsFor(sessions) {
     // What the line will say in the ledger. The zone and the plate are the two
     // things that make a parking charge recognisable months later.
     const where = s.zoneDesc || 'parkeersessie'
-    const omschrijving = s.plate
+    // The marker sits in the description because that is the one text field
+    // every importer keeps: the amount is our estimate, not a payment.
+    const omschrijving = 'Schatting, niet betaald via ParkMatiq: ' + (s.plate
       ? `Parkeren ${where} (${s.plate})`
-      : `Parkeren ${where}`
+      : `Parkeren ${where}`)
     return [
       isoDate(start),
       omschrijving,
@@ -115,7 +117,7 @@ export function exportMonth(sessions, date = new Date()) {
   const stamp = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
   download(
     new Blob([buildCsv(rows)], { type: 'text/csv;charset=utf-8' }),
-    `ParkMatiq_parkeerkosten_${stamp}.csv`,
+    `ParkMatiq_kostenschatting_${stamp}.csv`,
   )
   return rows.length
 }

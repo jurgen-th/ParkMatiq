@@ -5,7 +5,7 @@ import PlateBadge from '../../../components/common/PlateBadge'
 import PurposeToggle from './PurposeToggle'
 import VehiclePicker from './VehiclePicker'
 import { vehicleList, defaultPlate } from '../../../utils/vehicles'
-import { tariffHint } from '../../../utils/tariffText'
+import { tariffHint, PAY_YOURSELF } from '../../../utils/tariffText'
 import { onStartPrompt } from '../hooks/useDriveDetection'
 import { startSession } from '../startSession'
 
@@ -68,12 +68,12 @@ export default function StartPrompt() {
       >
         <div className="sheet-handle" />
         <h2 className="nav-sheet-title" id="start-prompt-title">
-          {prompt.reminder ? 'Nog steeds geparkeerd?' : 'Parkeren starten?'}
+          {prompt.reminder ? 'Nog steeds geparkeerd?' : 'Timer starten?'}
         </h2>
         <p className="nav-sheet-sub">
           {prompt.reminder
             ? 'Je staat er nog en er loopt geen sessie. Dit is de laatste herinnering — reageer je niet, dan start er niets.'
-            : 'Je lijkt geparkeerd. Reageer je niet, dan start er geen sessie en betaal je niets.'}
+            : 'Je lijkt geparkeerd. Reageer je niet, dan start er geen timer.'}
         </p>
         <div className="stop-prompt-session">
           <PlateBadge plate={plate} />
@@ -83,7 +83,8 @@ export default function StartPrompt() {
           <VehiclePicker vehicles={vehicles} value={plate} onChange={setPlate} />
         )}
         <PurposeToggle value={purpose} onChange={setPurpose} />
-        <button className="btn btn-yellow" onClick={start}>Ja, start parkeren</button>
+        <button className="btn btn-yellow" onClick={start}>Ja, start timer</button>
+        <p className="start-hint">{PAY_YOURSELF}</p>
         <button className="btn btn-ghost" onClick={() => setPrompt(null)}>
           Niet nu ({left})
         </button>

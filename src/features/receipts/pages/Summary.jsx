@@ -14,7 +14,7 @@ function tariffLabel(session) {
     // Started outside paid hours — but a car left overnight rolls into them.
     case 'evening': return sessionCost(session) > 0
       ? 'Deels binnen betaalde uren' : 'Buiten betaalde uren'
-    case 'unknown': return 'Onbekend · niet in rekening gebracht'
+    case 'unknown': return 'Onbekend · geen bedrag berekend'
     default:        return `${formatEuro(session.rate)}/uur`
   }
 }
@@ -46,6 +46,7 @@ export default function Summary() {
         <p className="summary-sub">{session.zoneDesc || 'Parkeersessie'}</p>
 
         <div className="summary-amount">{formatEuro(sessionCost(session))}</div>
+        <p className="summary-sub">Kostenschatting · niet betaald via ParkMatiq</p>
 
         <div className="summary-rows">
           <div className="summary-row"><span>Duur</span><span>{formatDuration(session.duration)}</span></div>
@@ -58,7 +59,7 @@ export default function Summary() {
         </div>
 
         <button className="btn btn-ghost" onClick={() => generateReceipt(session)}>
-          <IconDownload size={16} /> Download bewijs (PDF)
+          <IconDownload size={16} /> Download kostenschatting (PDF)
         </button>
         <button className="btn btn-yellow" onClick={() => navigate('/', { replace: true })}>
           Klaar

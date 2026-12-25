@@ -70,7 +70,7 @@ export default function StopPrompt() {
           <PlateBadge plate={session.plate} />
           <span>{session.zoneDesc || 'Parkeersessie'} · {formatEuro(costOf(session))}</span>
         </div>
-        <button className="btn btn-red" onClick={stop}>Ja, stop parkeren</button>
+        <button className="btn btn-red" onClick={stop}>Ja, stop timer</button>
         <button className="btn btn-ghost" onClick={decline}>Nee, ik parkeer nog ({left})</button>
       </div>
     </div>
