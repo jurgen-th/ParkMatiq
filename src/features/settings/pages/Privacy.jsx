@@ -6,8 +6,9 @@ import BottomNav from '../../../components/layout/BottomNav'
 // driver can exercise from inside the app. Written to match what the code
 // actually does — if the data flows change, change this text with them.
 //
-// NB this is a data statement, not a reviewed legal privacy policy: the hosting
-// party and the eventual payment provider still have to be named before launch.
+// Privacy.test.mjs fails when the source contacts a host this page doesn't name.
+//
+// NB this is a data statement, not a reviewed legal privacy policy.
 export default function Privacy() {
   const navigate = useNavigate()
 
@@ -23,10 +24,13 @@ export default function Privacy() {
           <h2 className="card-title">Wat we bewaren</h2>
           <ul className="prose-list">
             <li><strong>Je profiel</strong> — naam, kenteken en (bij een account) je e-mailadres.</li>
-            <li><strong>Je parkeersessies</strong> — begin- en eindtijd, duur, zone, tarief, kosten
-              en de coördinaten van je parkeerplek.</li>
+            <li><strong>Je parkeersessies</strong> — begin- en eindtijd, duur, zone, tarief,
+              geschatte kosten, kenteken, privé of zakelijk en de coördinaten van je parkeerplek.</li>
             <li><strong>Je instellingen</strong> — thema, budget, dagmaximum, vergunningszones en
               of locatie aanstaat.</li>
+            <li><strong>Alleen op dit apparaat</strong> — de laatst bekende plek voor de kaart
+              (afgerond op zo'n 100 meter) en of je op start- en stopvragen reageerde. Deze twee
+              blijven staan tot je de websitegegevens in je browser wist.</li>
           </ul>
         </div>
 
@@ -41,19 +45,26 @@ export default function Privacy() {
         </div>
 
         <div className="card">
-          <h2 className="card-title">Wat we aan derden vragen</h2>
+          <h2 className="card-title">Welke diensten we gebruiken</h2>
+          <p className="card-desc">
+            Elke dienst waarmee de app verbinding maakt, ziet je IP-adres.
+          </p>
           <ul className="prose-list">
-            <li><strong>Kaarten</strong> — kaarttegels komen van CARTO/OpenStreetMap. Die zien het
-              gebied dat je bekijkt.</li>
-            <li><strong>Zoeken</strong> — zoek je een adres, dan gaat die zoekterm naar OpenStreetMap
-              (Nominatim).</li>
+            <li><strong>Kaarten</strong> — de kaart komt van Esri (ArcGIS). Esri ziet het gebied dat
+              je bekijkt, en dat is vaak de buurt waar je bent.</li>
+            <li><strong>Zoeken</strong> — zoek je een adres, dan gaat die zoekterm naar PDOK, de
+              kaartdienst van de Nederlandse overheid. Vindt PDOK niets, dan gaat hij ook naar
+              Nominatim van OpenStreetMap.</li>
             <li><strong>Laadpunten</strong> — de laadpuntenlaag haalt locaties op bij Open Charge Map,
               met het kaartgebied als zoekvenster. Alleen als je de laag aanzet.</li>
+            <li><strong>Navigeren</strong> — tik je op Navigeer, dan openen we Google Maps, Apple
+              Kaarten of Waze met je bestemming. Alleen de app die je zelf kiest.</li>
+            <li><strong>Hosting</strong> — de app wordt geleverd via GitHub Pages.</li>
             <li><strong>Parkeertarieven</strong> — die zitten in de app zelf, uit open data van de RDW.
               Er gaat bij het bepalen van een tarief niets naar buiten.</li>
           </ul>
           <p className="card-desc">
-            We sturen je kenteken, naam of parkeergeschiedenis naar geen van deze partijen.
+            We sturen je kenteken, naam of parkeergeschiedenis naar geen van deze diensten.
           </p>
         </div>
 
