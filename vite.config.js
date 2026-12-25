@@ -44,6 +44,10 @@ export default defineConfig(({ mode }) => ({
         ]
       },
       workbox: {
+        // /demo/ sits inside this worker's scope but is a different build. Left
+        // out, an installed app answers for it and the page comes up blank. The
+        // demo's own worker must keep its fallback, hence the mode check.
+        navigateFallbackDenylist: mode === 'demo' ? [] : [/\/demo(\/|$)/],
         // woff2 is in here because the fonts are ours now: leaving them out
         // would make an offline launch fall back to system fonts.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],

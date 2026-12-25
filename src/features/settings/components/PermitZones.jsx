@@ -64,7 +64,7 @@ export default function PermitZones({ zones, onChange }) {
     const zones = data || await loadZones()
     if (!zones) { setStatus('Zonegegevens niet geladen — probeer het later opnieuw.'); return }
     const zone = zoneForPoint(pos[0], pos[1], zones)
-    if (!zone) { setStatus('Hier is geen betaalde parkeerzone — parkeren is al gratis.'); return }
+    if (!zone) { setStatus('Geen parkeerzone gevonden op deze plek. Zoek je zone op naam.'); return }
     setStatus('')
     add({ areaid: zone.areaid, desc: zone.desc, municipality: zone.municipality })
   }

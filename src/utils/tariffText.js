@@ -21,11 +21,12 @@ export function tariffHint(t) {
       return `Vergunning · gratis in ${t.zoneDesc}`
     case 'evening':
       return 'Gratis nu · betaalde zone' +
-        (t.nextPaid ? `, tarief vanaf ${formatWhen(t.nextPaid)}` : '')
-    case 'free':
-      return 'Gratis parkeren hier · geen betaalde zone'
+        (t.nextPaid ? `, tarief vanaf ${formatWhen(t.nextPaid)}` : '') +
+        // RDW's shopping-Sunday rows are not in our data, so a Sunday without
+        // paid hours is the one "gratis" we know can be wrong.
+        (new Date().getDay() === 0 ? ' · koopzondag kan afwijken, controleer het bord' : '')
     default:
-      // Close enough to a paid zone that "gratis" would be a guess. Name the
+      // Close enough to a paid zone that it may well be the answer. Name the
       // zone and its rate: the driver is standing next to the sign that settles
       // it, and that is a better answer than anything we can infer from a fix.
       if (t.nearZone) {
@@ -37,6 +38,6 @@ export function tariffHint(t) {
       }
       return t.zoneDesc
         ? `Betaalde zone · tarief onbekend, we rekenen niets`
-        : 'Tarief onbekend · we rekenen niets'
+        : 'Geen tariefgegevens · controleer het bord'
   }
 }

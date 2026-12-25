@@ -68,17 +68,14 @@ export function zoneForPoint(lat, lon, data) {
 
 const M_PER_DEG_LAT = 111320
 
-// How far a paid zone may sit from a point that resolved to no zone before we
-// stop calling that point free. This is not GPS error — it is the gap between
+// How far a paid zone may sit from a point that resolved to no zone and still be
+// named as the likely answer. This is not GPS error — it is the gap between
 // the RDW outlines and the kerb people actually park at, which the measurements
 // in rateForSession put in the tens of metres. A real fix's own accuracy is
 // taken on top of this, never below it.
 //
-// The two mistakes are not equally bad. Saying "we don't know" where parking is
-// in fact free costs the driver a glance at a sign they are standing next to;
-// saying "free" where it is not costs them a fine. So this is set generously:
-// on the Kop van Zuid it reclassifies about a third of the no-zone points,
-// while the median such point sits ~120 m from any paid zone and stays free.
+// Set generously: on the Kop van Zuid it covers about a third of the no-zone
+// points, while the median such point sits ~120 m from any paid zone.
 const ZONE_EDGE_SLACK_M = 75
 
 // A fix so vague that everything is "nearby" tells the driver nothing, and the
@@ -149,7 +146,7 @@ export function zoneKey(zone) {
 }
 
 // Nearby zones for the picker, ordered closest first. Wider than the slack that
-// decides 'free' vs 'unknown': a driver correcting us may be standing further
+// decides whether a zone is named: a driver correcting us may be standing further
 // from the outline than we would ever guess at on our own.
 export async function nearbyZones(lat, lon, maxMeters = 150, limit = 6) {
   const data = await loadZones()
@@ -241,12 +238,14 @@ export function effectiveDayCap(zoneCap, userCap) {
 
 // True when a resolved zone is covered by one of the user's resident permits.
 // Permits are issued per parking zone, and a single permit zone usually spans
-// several RDW areas that share a name, so a name+municipality match counts too.
+// several RDW areas that share a name, so a matching name counts too — but only
+// within the permit's own municipality: ids like 'C' are reused all over the
+// country, and a permit for one city is worth nothing in the next.
 export function zoneHasPermit(zone, permitZones) {
   if (!zone || !permitZones?.length) return false
   return permitZones.some(p =>
-    p.areaid === zone.areaid ||
-    (!!p.desc && p.desc === zone.desc && (p.municipality || '') === (zone.municipality || ''))
+    (p.municipality || '') === (zone.municipality || '') &&
+    (p.areaid === zone.areaid || (!!p.desc && p.desc === zone.desc))
   )
 }
 
@@ -254,14 +253,14 @@ export function zoneHasPermit(zone, permitZones) {
 // it is, so the UI can be honest instead of inventing a price:
 //   'paid'     — inside a mapped paid zone during its paid hours
 //   'permit'   — inside a zone the user holds a resident permit for, free
-//   'free'     — location known, no paid zone here, free
 //   'evening'  — inside a paid zone but outside its hours right now, free
 //   'unknown'  — no location fix, no zone data, a zone whose tariff RDW
-//                doesn't let us resolve, or a spot too close to a paid zone to
-//                call free (never charge on a guess, never promise free on one)
+//                doesn't let us resolve, or no mapped zone at this spot (never
+//                charge on a guess, never promise free on one)
+// Sessions recorded before 2026-12-25 may also carry 'free': no zone was found.
 //
 // `accuracy` is the fix's error radius in metres, straight from the Geolocation
-// API. It widens the "too close to call" check below; omit it and only the
+// API. It widens the search for a nearby zone below; omit it and only the
 // fixed slack applies.
 export async function rateForSession(
   lat, lon, permitZones = [], { accuracy = null, when = new Date() } = {}
@@ -279,14 +278,13 @@ export async function rateForSession(
     // stack: RDW outlines sit back from the kerb and leave gaps between blocks,
     // and the phone's own fix carries an error radius. Measured over the Kop van
     // Zuid, 63% of sampled points resolve to no zone at all, while a paid zone
-    // sits within 50 m of 23% of them and within 75 m of 34%. So only call it
-    // free when nothing paid is close enough to plausibly be the real answer;
-    // otherwise say we don't know. Either way nothing is charged — but only one
-    // of them tells the driver to read the sign.
+    // sits within 50 m of 23% of them and within 75 m of 34%. Further out the
+    // data is simply silent: RDW lists paid zones, never free ones, and we can't
+    // tell a free street from one the municipality never filed. So this is
+    // always 'unknown'; a zone close enough to be the real answer is named.
     const reach = Math.min(Math.max(accuracy ?? 0, ZONE_EDGE_SLACK_M), MAX_REACH_M)
     const [near] = zonesWithin(lat, lon, data, reach, 1)
-    if (near) return { ...none, tariff: 'unknown', nearZone: near }
-    return { ...none, tariff: 'free' }
+    return { ...none, tariff: 'unknown', ...(near && { nearZone: near }) }
   }
 
   return rateForZone(zone, permitZones, { when })

@@ -39,7 +39,7 @@ const PICKER_RADIUS_M = 150
 const PICKER_WIDE_M = 750
 
 // States in which starting a session costs nothing (shown in green).
-const FREE_STATES = new Set(['permit', 'free', 'evening'])
+const FREE_STATES = new Set(['permit', 'evening'])
 
 
 // Resolves to { pos, accuracy } — the error radius travels with the fix because
@@ -327,7 +327,7 @@ export default function Home() {
           <span><i style={{ background: '#FB923C' }} />€2,50–4</span>
           <span><i style={{ background: '#E5484D' }} />€4+</span>
           <span><i style={{ background: '#9AA3B8' }} />onbekend</span>
-          <em>Tarieven indicatief · demo</em>
+          <em>Tarieven indicatief</em>
         </div>
       </div>
 

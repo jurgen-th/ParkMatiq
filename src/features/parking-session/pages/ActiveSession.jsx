@@ -67,6 +67,7 @@ export default function ActiveSession() {
     ? (rate > 0 ? 'paid' : 'evening')
     : (session.tariff || 'paid')
   const paid   = state === 'paid'
+  const noData = state === 'unknown' || state === 'free'
   const until  = paid && session.windows ? paidUntil(session.windows, now) : null
   const resume = state === 'evening' && session.windows ? nextPaidStart(session.windows, now) : null
   const capped = dayCapReached(session)
@@ -85,7 +86,7 @@ export default function ActiveSession() {
           <div className="sc-sub">
             Gestart om {startStr}
             {session.purpose && ` · ${purposeLabel(session.purpose)}`}
-            {' · '}{paid ? 'betaalde uren' : 'geen kosten'}
+            {' · '}{paid ? 'betaalde uren' : noData ? 'tarief onbekend' : 'geen kosten'}
           </div>
 
           <div className="sc-tiles">
@@ -111,7 +112,7 @@ export default function ActiveSession() {
               <div className="sc-detail-primary">
                 {paid
                   ? `${formatEuro(rate)}/uur`
-                  : state === 'unknown' ? 'Onbekend' : 'Gratis'}
+                  : noData ? 'Onbekend' : 'Gratis'}
               </div>
               <div className="sc-detail-secondary">
                 {{
@@ -120,8 +121,8 @@ export default function ActiveSession() {
                     : until ? `Betaalde uren tot ${formatWhen(until.getTime())}` : 'Tarief uit zone · indicatief',
                   evening: resume ? `Buiten betaalde uren · tarief vanaf ${formatWhen(resume.getTime())}` : 'Buiten betaalde uren',
                   permit:  'Bewonersvergunning · geen kosten',
-                  free:    'Geen betaalde zone hier',
-                  unknown: 'Tarief niet bepaald · we rekenen niets',
+                  free:    'Geen tariefgegevens · controleer het bord',
+                  unknown: 'Geen tariefgegevens · controleer het bord',
                 }[state]}
               </div>
             </div>

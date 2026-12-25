@@ -100,7 +100,7 @@ function zonePopupContent(feature, { onNavigate, onPark, getAt }) {
   const note = document.createElement('span')
   note.style.color = '#8B92A8'
   note.style.fontSize = '11px'
-  note.textContent = 'Tarief indicatief · demo'
+  note.textContent = 'Tarief indicatief'
 
   const content = document.createElement('div')
   content.append(

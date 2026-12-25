@@ -8,16 +8,8 @@ import { installFakeGeolocation } from './fakeGeo'
 import DevPanel from './DevPanel'
 import DemoToasts from './DemoToasts'
 import { installDemoNotifications } from './fakeNotify'
+import { KEYS } from '../utils/storage'
 import './demo.css'
-
-const KEYS = {
-  profile: 'pw_profile',
-  sessions: 'pw_sessions',
-  settings: 'pw_settings',
-  prompts: 'pw_prompts',
-  active: 'pw_active',
-  lastPos: 'pw_last_pos',
-}
 
 function seed() {
   const { sessions, prompts } = buildMonth(new Date())

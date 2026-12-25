@@ -8,7 +8,7 @@ import { purposeLabel } from './purpose'
 function tariffBasis(session) {
   switch (session.tariff || 'paid') {
     case 'permit':  return 'Bewonersvergunning — geen kosten'
-    case 'free':    return 'Geen betaalde zone — geen kosten'
+    case 'free':    return 'Geen tariefgegevens — geen bedrag berekend'
     case 'evening': return sessionCost(session) > 0
       ? `${formatEuro(session.rate)}/uur, deels buiten betaalde uren`
       : 'Buiten betaalde uren — geen kosten'
@@ -84,7 +84,7 @@ export function generateReceipt(session) {
     // A zone the driver named themselves is marked as such: this receipt may be
     // used to claim money back or to contest a fine, and it should not present
     // their correction as something we measured.
-    ['Zone',       (session.zoneDesc || 'Geen betaalde zone') +
+    ['Zone',       (session.zoneDesc || 'Niet bepaald') +
                    (session.zonePicked ? ' (zelf gekozen)' : '')],
     ['Tarief',     tariffBasis(session)],
     ['Locatie',    location],

@@ -10,7 +10,7 @@ import { IconDownload } from '../../../components/common/Icons'
 function tariffLabel(session) {
   switch (session.tariff || 'paid') {
     case 'permit':  return 'Bewonersvergunning · gratis'
-    case 'free':    return 'Geen betaalde zone · gratis'
+    case 'free':    return 'Geen tariefgegevens'
     // Started outside paid hours — but a car left overnight rolls into them.
     case 'evening': return sessionCost(session) > 0
       ? 'Deels binnen betaalde uren' : 'Buiten betaalde uren'

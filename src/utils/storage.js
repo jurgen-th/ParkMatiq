@@ -1,10 +1,15 @@
-const PROFILE_KEY = 'pw_profile'
-const SESSIONS_KEY = 'pw_sessions'
-const ACTIVE_KEY = 'pw_active'
-const SETTINGS_KEY = 'pw_settings'
+// The presentation build is served from the same origin as the app (/demo/), and
+// browsers keep one localStorage per origin. Its own prefix is what stops the
+// demo from overwriting a real driver's history.
+const PREFIX = import.meta.env?.VITE_DEMO ? 'pwdemo_' : 'pw_'
+
+const PROFILE_KEY = PREFIX + 'profile'
+const SESSIONS_KEY = PREFIX + 'sessions'
+const ACTIVE_KEY = PREFIX + 'active'
+const SETTINGS_KEY = PREFIX + 'settings'
 // Which account the data in this browser belongs to. Absent means nobody has
 // claimed it: guest mode, or a build from before this stamp existed.
-const OWNER_KEY = 'pw_owner'
+const OWNER_KEY = PREFIX + 'owner'
 
 const DEFAULT_SETTINGS = {
   location: true,
@@ -130,7 +135,7 @@ export function clearAllData() {
 // leaves a session that is eventually stopped by hand. Without a log of its own
 // the history screen could only ever report prompts that were acted on, which
 // would make "acted on" a permanent 100%.
-const PROMPTS_KEY = 'pw_prompts'
+const PROMPTS_KEY = PREFIX + 'prompts'
 export const MAX_PROMPTS = 1000
 
 // Where the map should open before this session's fix arrives, so the app
@@ -140,7 +145,7 @@ export const MAX_PROMPTS = 1000
 // are mirrored to the server, and the driver's whereabouts are not something
 // to upload for the sake of a nicer first paint. Rounded to ~100 m for the
 // same reason — it only has to pick the right town.
-const LAST_POS_KEY = 'pw_last_pos'
+const LAST_POS_KEY = PREFIX + 'last_pos'
 
 export function getLastPos() {
   const v = read(LAST_POS_KEY, null)
@@ -177,4 +182,14 @@ export function markPromptActed(kind, withinMs) {
   prompts[i] = { ...prompts[i], acted: true }
   localStorage.setItem(PROMPTS_KEY, JSON.stringify(prompts))
   return true
+}
+
+// For the presentation build, which seeds and wipes its own copy directly.
+export const KEYS = {
+  profile: PROFILE_KEY,
+  sessions: SESSIONS_KEY,
+  settings: SETTINGS_KEY,
+  prompts: PROMPTS_KEY,
+  active: ACTIVE_KEY,
+  lastPos: LAST_POS_KEY,
 }
